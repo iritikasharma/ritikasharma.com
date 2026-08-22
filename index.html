@@ -200,6 +200,54 @@
     }
     .btn-outline:hover { border-color: var(--text); background: var(--glass); }
     .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    /* ── Liquid Glass Button ─────────────────────────── */
+    .btn-liquid {
+      position: relative;
+      border-radius: 9999px !important;
+      border: none !important;
+      background: transparent !important;
+      overflow: visible;
+      isolation: isolate;
+    }
+    .btn-liquid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: -1;
+      pointer-events: none;
+      backdrop-filter: blur(10px) saturate(1.6);
+      -webkit-backdrop-filter: blur(10px) saturate(1.6);
+      box-shadow:
+        0 0 8px rgba(0,0,0,0.03),
+        0 2px 6px rgba(0,0,0,0.08),
+        inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09),
+        inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85),
+        inset 1px 1px 1px -0.5px rgba(255,255,255,0.6),
+        inset -1px -1px 1px -0.5px rgba(255,255,255,0.6),
+        inset 0 0 6px 6px rgba(255,255,255,0.12),
+        inset 0 0 2px 2px rgba(255,255,255,0.06),
+        0 0 14px rgba(0,0,0,0.18);
+    }
+    [data-theme="light"] .btn-liquid::before {
+      box-shadow:
+        0 0 6px rgba(0,0,0,0.03),
+        0 2px 6px rgba(0,0,0,0.08),
+        inset 3px 3px 0.5px -3px rgba(0,0,0,0.9),
+        inset -3px -3px 0.5px -3px rgba(0,0,0,0.85),
+        inset 1px 1px 1px -0.5px rgba(0,0,0,0.5),
+        inset -1px -1px 1px -0.5px rgba(0,0,0,0.5),
+        inset 0 0 6px 6px rgba(0,0,0,0.1),
+        inset 0 0 2px 2px rgba(0,0,0,0.06),
+        0 0 12px rgba(255,255,255,0.15);
+    }
+    .btn-liquid:hover {
+      border-color: transparent !important;
+      background: transparent !important;
+      transform: scale(1.05);
+    }
+    .btn-liquid:hover::before { backdrop-filter: blur(12px) saturate(1.8); -webkit-backdrop-filter: blur(12px) saturate(1.8); }
+    .btn-liquid:active { transform: scale(0.97); }
     .scroll-indicator {
       position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -430,29 +478,32 @@
       inset: 0;
       pointer-events: none;
       overflow: hidden;
+      perspective: 1100px;
+      perspective-origin: 50% 52%;
     }
     .sciart-card {
       position: absolute;
       left: 50%;
-      top: 62%;
+      top: 52%;
       width: clamp(88px, 10.5vw, 155px);
       height: clamp(112px, 13.5vw, 198px);
       border-radius: 7px;
       overflow: hidden;
       will-change: transform, opacity;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45);
     }
     @keyframes sciart-fly-r {
-      0%   { transform: translate(-50%,-50%) scale(0.05) rotate(0deg); opacity: 0; }
-      5%   { opacity: 0.95; }
-      88%  { opacity: 0.85; }
-      100% { transform: translate(-50%,-50%) translate(28vw,-36vh) scale(1.4) rotate(15deg); opacity: 0; }
+      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.05) rotateY(0deg);  opacity: 0; }
+      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.07) rotateY(0deg);  opacity: 1; }
+      88%  { transform: translate(-50%,-50%) translateX(23vw) translateY(-22vh) scale(1.25) rotateY(-26deg); opacity: 0.85; }
+      100% { transform: translate(-50%,-50%) translateX(28vw) translateY(-28vh) scale(1.38) rotateY(-30deg); opacity: 0; }
     }
     @keyframes sciart-fly-l {
-      0%   { transform: translate(-50%,-50%) scale(0.05) rotate(0deg); opacity: 0; }
-      5%   { opacity: 0.95; }
-      88%  { opacity: 0.85; }
-      100% { transform: translate(-50%,-50%) translate(-28vw,-36vh) scale(1.4) rotate(-15deg); opacity: 0; }
+      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.05) rotateY(0deg);  opacity: 0; }
+      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.07) rotateY(0deg);  opacity: 1; }
+      88%  { transform: translate(-50%,-50%) translateX(-23vw) translateY(-22vh) scale(1.25) rotateY(26deg); opacity: 0.85; }
+      100% { transform: translate(-50%,-50%) translateX(-28vw) translateY(-28vh) scale(1.38) rotateY(30deg); opacity: 0; }
     }
     .sciart-hero-text {
       position: absolute;
@@ -1141,7 +1192,7 @@
     </p>
     <div class="hero-ctas" id="hero-ctas">
       <a href="#projects" class="btn-primary">Explore Work</a>
-      <a href="#connect" class="btn-outline">Get in Touch</a>
+      <a href="#connect" class="btn-outline btn-liquid">Get in Touch</a>
     </div>
   </div>
   <div class="scroll-indicator" id="scroll-indicator">
@@ -1348,7 +1399,7 @@
 
     </div>
     <div style="margin-top:2.5rem; text-align:center;" class="reveal">
-      <a href="publications.html" class="btn-outline">View All Publications</a>
+      <a href="publications.html" class="btn-outline btn-liquid">View All Publications</a>
     </div>
   </div>
 </section>
@@ -1462,7 +1513,7 @@
 
     </div>
     <div style="margin-top:2.5rem; text-align:center;" class="reveal">
-      <a href="sciart.html" class="btn-outline">View Full Gallery</a>
+      <a href="sciart.html" class="btn-outline btn-liquid">View Full Gallery</a>
     </div>
   </div>
   </div><!-- /sciart-gallery-section -->
@@ -1633,7 +1684,7 @@
 
     </div>
     <div style="margin-top:2.5rem; text-align:center;" class="reveal">
-      <a href="writing.html" class="btn-outline">Read the Blog</a>
+      <a href="writing.html" class="btn-outline btn-liquid">Read the Blog</a>
     </div>
   </div>
 </section>
@@ -2262,30 +2313,37 @@ statNums.forEach(n => statObserver.observe(n));
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var scene = document.getElementById('sciart-scene');
     if (!scene) return;
-    var CARDS = 9, SPEED = 22;
-    var gradients = [
-      'linear-gradient(135deg,#0d1b2a 0%,#1e3a5f 60%,#060d1a 100%)',
-      'linear-gradient(135deg,#1a0a2e 0%,#3d1a5e 60%,#0a0614 100%)',
-      'linear-gradient(135deg,#0a1a28 0%,#0d4f4f 60%,#040d0a 100%)',
-      'linear-gradient(135deg,#1a1204 0%,#4a380a 60%,#0d0a04 100%)',
-      'linear-gradient(135deg,#0a0a1e 0%,#1a1a5e 60%,#06060e 100%)',
-      'linear-gradient(135deg,#1e0a0a 0%,#5e1a1a 60%,#0e0606 100%)',
-      'linear-gradient(135deg,#0a1e0a 0%,#1a5e2e 60%,#04100a 100%)',
-      'linear-gradient(135deg,#1e1a0a 0%,#5e4e1a 60%,#0e0c04 100%)',
-      'linear-gradient(135deg,#0e0a1e 0%,#2a1a5e 60%,#080614 100%)',
+    var CARDS = 9, SPEED = 24;
+    // Science-art themed Unsplash images (space, cells, chemistry, light phenomena)
+    var images = [
+      'https://images.unsplash.com/photo-1446776899648-aa78eefe8ed0?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1464802686167-b939a6910659?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1628863353691-0071c8c1874c?w=320&h=420&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=320&h=420&fit=crop&q=80',
     ];
+    function makeCard(anim, delay, src) {
+      var card = document.createElement('div');
+      card.className = 'sciart-card';
+      card.style.cssText = 'animation:' + anim + ' ' + SPEED + 's ' + delay + 's linear infinite;';
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+      card.appendChild(img);
+      return card;
+    }
     for (var i = 0; i < CARDS; i++) {
       var rDelay = (-(i / CARDS) * SPEED).toFixed(2);
-      var cr = document.createElement('div');
-      cr.className = 'sciart-card';
-      cr.style.cssText = 'background:' + gradients[i] + ';animation:sciart-fly-r ' + SPEED + 's ' + rDelay + 's linear infinite;';
-      scene.appendChild(cr);
-
+      scene.appendChild(makeCard('sciart-fly-r', rDelay, images[i % images.length]));
       var lDelay = (-((i + 0.5) / CARDS) * SPEED).toFixed(2);
-      var cl = document.createElement('div');
-      cl.className = 'sciart-card';
-      cl.style.cssText = 'background:' + gradients[(i + 4) % CARDS] + ';animation:sciart-fly-l ' + SPEED + 's ' + lDelay + 's linear infinite;';
-      scene.appendChild(cl);
+      scene.appendChild(makeCard('sciart-fly-l', lDelay, images[(i + 4) % images.length]));
     }
   })();
 
