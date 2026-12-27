@@ -15,97 +15,7 @@
   <meta name="description" content="Research publications by Ritika Sharma in nanoscience and science communication.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    @media (prefers-reduced-motion:reduce){ *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
-    .container { max-width:1100px; margin:0 auto; padding:0 2rem; }
-    .section-label { font-size:.7rem; letter-spacing:.25em; text-transform:uppercase; color:var(--accent-text); font-weight:600; margin-bottom:1rem; display:flex; align-items:center; gap:.75rem; }
-    .section-label::before { content:''; display:block; width:32px; height:1px; background:var(--crimson); }
-    .reveal { opacity:0; transform:translateY(30px); }
-
-    .page-hero { padding:10rem 0 5rem; background:var(--bg); position:relative; overflow:hidden; }
-    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 20% 50%,rgba(163,28,27,0.088) 0%,transparent 70%); }
-    .page-hero-label { font-size:.7rem; letter-spacing:.35em; text-transform:uppercase; color:var(--accent-text); font-weight:600; margin-bottom:1.5rem; }
-    .page-hero-title { font-family:var(--ff-head); font-size:clamp(3.5rem,8vw,7rem); font-weight:400; line-height:.95; letter-spacing:-.02em; margin-bottom:2rem; }
-    .page-hero-title em { font-style:italic; color:var(--accent-text); }
-    .page-hero-sub { font-size:1.1rem; color:var(--muted); line-height:1.8; max-width:560px; }
-
-    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--border); border-radius:6px; overflow:hidden; margin:4rem 0; }
-    .stat-cell { padding:2rem; border-right:1px solid var(--border); text-align:center; }
-    .stat-cell:last-child { border-right:none; }
-    .stat-num { font-family:var(--ff-head); font-size:2.5rem; color:var(--accent-text); font-weight:400; line-height:1; }
-    .stat-lbl { font-size:.7rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-top:.5rem; }
-
-    .pub-controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:3rem; }
-    .filters { display:flex; gap:.5rem; flex-wrap:wrap; }
-    .filter-btn { padding:.45rem 1.1rem; border:1px solid var(--border); border-radius:20px; background:transparent; color:var(--muted); font-family:var(--ff-body); font-size:.75rem;  transition:all .2s; }
-    .filter-btn.active, .filter-btn:hover { border-color:var(--crimson); color:var(--accent-text); }
-    .scholar-link { display:flex; align-items:center; gap:.5rem; color:var(--muted); font-size:.8rem; text-decoration:none;  transition:color .2s; padding:.5rem 1rem; border:1px solid var(--border); border-radius:20px; }
-    .scholar-link:hover { color:var(--text); border-color:var(--crimson); }
-    .profile-links { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:2rem; }
-    .profile-link { display:inline-flex; align-items:center; gap:.45rem; padding:.4rem .95rem; border:1px solid var(--border); border-radius:20px; color:var(--muted); font-size:.75rem; text-decoration:none; transition:all .2s; letter-spacing:.04em;  white-space:nowrap; }
-    .profile-link:hover { color:var(--text); border-color:var(--crimson); }
-    .profile-link svg { width:13px; height:13px; flex-shrink:0; }
-
-    .pub-year-group { margin-bottom:3rem; }
-    .pub-year-heading { font-family:var(--ff-head); font-size:1.5rem; color:var(--accent-text); font-style:italic; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
-    .pub-item { display:grid; grid-template-columns:auto 1fr auto; gap:2rem; align-items:start; padding:2rem 0; border-bottom:1px solid var(--border);  transition:all .2s; position:relative; }
-    .pub-item:first-child { border-top:1px solid var(--border); }
-    .pub-item:hover { padding-left:.5rem; }
-    .pub-num { font-family:var(--ff-head); font-size:1rem; color:var(--accent-text); font-style:italic; min-width:2.5rem; padding-top:3px; }
-    .pub-title { font-family:var(--ff-head); font-size:1.15rem; font-weight:500; color:var(--text); line-height:1.4; margin-bottom:.5rem; transition:color .2s; }
-    .pub-item:hover .pub-title { color:var(--accent-text); }
-    .pub-authors { font-size:.82rem; color:var(--muted); margin-bottom:.4rem; }
-    .pub-authors strong { color:var(--text); }
-    .pub-venue { font-size:.82rem; color:var(--muted); }
-    .pub-venue em { font-style:italic; color:var(--blue); }
-    .pub-links { display:flex; gap:.5rem; margin-top:.75rem; flex-wrap:wrap; }
-    .pub-link { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; padding:.25rem .65rem; border:1px solid var(--border); border-radius:2px; color:var(--muted); text-decoration:none;  transition:all .2s; }
-    .pub-link:hover { border-color:var(--crimson); color:var(--accent-text); }
-    .pub-badge { font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; padding:.3rem .7rem; border-radius:20px; font-weight:600; white-space:nowrap; align-self:start; flex-shrink:0; }
-    .badge-journal { background:rgba(163,28,27,0.22); color:var(--blue); border:1px solid rgba(163,28,27,0.44); }
-    .badge-conf { background:rgba(163,28,27,0.22); color:var(--accent-text); border:1px solid rgba(163,28,27,0.44); }
-    .badge-preprint { background:rgba(185,181,174,0.1); color:var(--muted); border:1px solid var(--border); }
-    .badge-book { background:rgba(163,28,27,0.176); color:var(--accent-text); border:1px solid rgba(163,28,27,0.33); }
-
-    .cta-band { background:var(--bg-1); border-top:1px solid var(--border); padding:5rem 0; text-align:center; }
-    .cta-band h2 { font-family:var(--ff-head); font-size:clamp(2rem,4vw,3rem); margin-bottom:1rem; }
-    .cta-band h2 em { font-style:italic; color:var(--accent-text); }
-    .cta-band p { color:var(--muted); max-width:500px; margin:.75rem auto 2rem; }
-
-    @media (max-width:900px) {
-      .stats-row { grid-template-columns:1fr 1fr; }
-      .stats-row .stat-cell:nth-child(2) { border-right:none; }
-      .stats-row .stat-cell:nth-child(3) { border-top:1px solid var(--border); }
-      .pub-item { grid-template-columns:auto 1fr; }
-      .pub-badge { position:absolute; top:2rem; right:0; }
-    }
-
-    #overview-modal { position:fixed; inset:0; z-index:2000; background:rgba(6,17,12,0.78); backdrop-filter:blur(12px); display:none; align-items:center; justify-content:center; padding:1.5rem; }
-    #overview-modal.open { display:flex; }
-    .overview-card { background:var(--bg-1); border:1px solid var(--border); border-radius:6px; max-width:600px; width:100%; padding:2.5rem; }
-    .overview-card-label { font-size:.6rem; letter-spacing:.25em; text-transform:uppercase; color:var(--accent-text); margin-bottom:.75rem; }
-    .overview-card-title { font-family:var(--ff-head); font-size:1.05rem; color:var(--text); line-height:1.5; margin-bottom:1.25rem; }
-    .overview-card-text { color:var(--muted); line-height:1.9; font-size:.92rem; margin-bottom:1.75rem; }
-    .overview-card-actions { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; }
-    .overview-close { background:none; border:1px solid var(--border); color:var(--muted); padding:.4rem 1rem; border-radius:2px; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:all .2s; font-family:var(--ff-body); }
-    .overview-close:hover { border-color:var(--text); color:var(--text); }
-    .overview-doi { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; padding:.45rem 1.3rem; background:var(--crimson); color:var(--text); border-radius:2px; text-decoration:none; transition:background .2s; font-weight:600;  }
-    .overview-doi:hover { background:var(--crimson); }
-    .badge-research { background:rgba(163,28,27,0.22); color:var(--blue); border:1px solid rgba(163,28,27,0.44); }
-    .badge-journal { background:rgba(163,28,27,0.22); color:var(--accent-text); border:1px solid rgba(163,28,27,0.44); }
-    .badge-book { background:rgba(163,28,27,0.22); color:var(--accent-text); border:1px solid rgba(163,28,27,0.44); }
-    .badge-conf { background:rgba(163,28,27,0.22); color:var(--accent-text); border:1px solid rgba(163,28,27,0.44); }
-    .badge-poster { background:rgba(163,28,27,0.22); color:var(--accent-text); border:1px solid rgba(163,28,27,0.44); }
-    .feat-card { background:linear-gradient(135deg,rgba(163,28,27,0.154) 0%,rgba(163,28,27,0.044) 100%); border:1px solid rgba(163,28,27,0.3); border-radius:6px; padding:2.5rem; margin-bottom:3rem; position:relative; overflow:hidden; }
-    .feat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--crimson),transparent); }
-    .feat-label { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent-text); font-weight:700; margin-bottom:.85rem; }
-    .feat-title { font-family:var(--ff-head); font-size:1.35rem; color:var(--text); line-height:1.4; margin-bottom:.65rem; }
-    .feat-meta { font-size:.85rem; color:var(--muted); margin-bottom:1.5rem; }
-    .chev { width: 9px; height: 9px; margin-top: 1px; transition: transform .22s; opacity: .4; flex-shrink: 0; }
-      .pub-link.overview-btn { color:var(--accent-text); border-color:var(--crimson); }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -131,36 +41,30 @@
     </li>
     <li><a href="adapt.html">Book</a></li>
     <li><a href="index.html#shop">Shop</a></li>
-    <li class="nav-mobile-only"><a href="index.html#connect">Let's Connect</a></li>
+    <li class="nav-mobile-only"><a href="index.html#connect">Contact</a></li>
   </ul>
-  <a href="index.html#connect" class="nav-cta">Let's Connect</a>
+  <a href="index.html#connect" class="nav-cta">Contact</a>
   <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 
 <section class="page-hero">
   <div class="container">
-    <p class="page-hero-label reveal">Research</p>
-    <h1 class="page-hero-title reveal">Publications &amp;<br><em>writing.</em></h1>
-    <p class="page-hero-sub reveal">From electron transfer in metalloenzymes to photocatalytic nanomaterials built for real-world problems — my work spans redox biochemistry, materials chemistry, and biophysics. Research articles, conference papers, and preprints, alongside writing aimed at people who'd rather not wade through a methods section.</p>
-    <div class="profile-links reveal">
+    <h1 class="page-hero-title" data-letters>Publications</h1>
+    <p class="page-hero-sub">Research articles, book chapters, conference presentations and posters on metalloenzymes, nanomaterials and photocatalysis.</p>
+    <div class="profile-links">
       <a href="https://scholar.google.com/citations?user=4iq6z48AAAAJ&hl=en" class="profile-link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 0 1 .665 6.479A11.952 11.952 0 0 0 12 20.055a11.952 11.952 0 0 0-6.824-2.998 12.078 12.078 0 0 1 .665-6.479L12 14z"/></svg>
         Google Scholar
       </a>
       <a href="https://www.webofscience.com/wos/author/record/PGL-6380-2026" class="profile-link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
         Web of Science
       </a>
       <a href="https://www.scopus.com/authid/detail.uri?authorId=60254037600" class="profile-link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         Scopus
       </a>
       <a href="https://orcid.org/0000-0001-9266-0476" class="profile-link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 7h1.5a2.5 2.5 0 0 1 0 5H8V7z"/><line x1="8" y1="17" x2="8" y2="12"/></svg>
         ORCID
       </a>
       <a href="https://www.researchgate.net/profile/Ritika-Sharma-41" class="profile-link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
         ResearchGate
       </a>
     </div>
@@ -168,22 +72,16 @@
 </section>
 
 <div class="container">
-  <div class="stats-row reveal">
+  <div class="stats-row">
     <div class="stat-cell"><div class="stat-num" data-count="27">27+</div><div class="stat-lbl">Publications</div></div>
     <div class="stat-cell"><div class="stat-num" data-count="443">443</div><div class="stat-lbl">Citations</div></div>
     <div class="stat-cell"><div class="stat-num" data-count="11">11</div><div class="stat-lbl">h-index</div></div>
     <div class="stat-cell"><div class="stat-num" data-count="13">13</div><div class="stat-lbl">i10-index</div></div>
   </div>
 
-  <!-- Featured Publication -->
-  <div class="feat-card reveal">
-    <div class="feat-label">★ Highlight Paper · 2026</div>
-    <div class="feat-title">Mechanistic insights into dinitrogen reduction to ammonia in light-controlled nanocrystal:nitrogenase complexes</div>
-    <div class="feat-meta"><em>Accounts of Chemical Research</em>, 59, 1609–1620 · <strong>Sharma, R.</strong>; Mus, F.; Pellows, L. M.; Dahl, P. J.; Mulder, D. W.; Yang, Z.-Y.; King, P. W.; Dukovic, G.; Seefeldt, L. C.; Peters, J. W.</div>
-    <a href="https://doi.org/10.1021/acs.accounts.5c00763" class="btn-primary" style="font-size:.72rem;padding:.65rem 1.75rem;" target="_blank" rel="noopener">Read Paper →</a>
-  </div>
+    
 
-  <div class="pub-controls reveal">
+  <div class="pub-controls">
     <div class="filters">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="research">Research Articles</button>
@@ -195,7 +93,7 @@
   </div>
 
   <!-- 2026 -->
-  <div class="pub-year-group reveal" id="yr-2026">
+  <div class="pub-year-group" id="yr-2026">
     <div class="pub-year-heading">2026</div>
 
     <div class="pub-item" data-category="journal">
@@ -205,8 +103,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Pellows, L. M.; Dahl, P. J.; Mulder, D. W.; Yang, Z.-Y.; King, P. W.; Dukovic, G.; Seefeldt, L. C.; Peters, J. W.</div>
         <div class="pub-venue"><em>Accounts of Chemical Research</em>, 59, 1609–1620</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Mechanistic insights into dinitrogen reduction to ammonia" data-overview="Nitrogen fixation — converting atmospheric N₂ to ammonia — is one of nature's most energy-demanding reactions, and bacteria do it effortlessly at room temperature. This paper couples quantum dot nanocrystals to nitrogenase to deliver photogenerated electrons directly to the enzyme, revealing step-by-step how the FeMo-cofactor handles the reduction and where the bottlenecks actually are." data-doi="https://doi.org/10.1021/acs.accounts.5c00763">TL;DR</button>
-          <a href="https://doi.org/10.1021/acs.accounts.5c00763" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Mechanistic insights into dinitrogen reduction to ammonia" data-overview="Nitrogen fixation — converting atmospheric N₂ to ammonia — is one of nature's most energy-demanding reactions, and bacteria do it effortlessly at room temperature. This paper couples quantum dot nanocrystals to nitrogenase to deliver photogenerated electrons directly to the enzyme, revealing step-by-step how the FeMo-cofactor handles the reduction and where the bottlenecks actually are." data-doi="https://doi.org/10.1021/acs.accounts.5c00763">Summary</button>
+          <a href="https://doi.org/10.1021/acs.accounts.5c00763" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -219,7 +117,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>Gordon Research Conference, Metallocofactors 2026</em> — Oral Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Light-controlled electron delivery (GRC Oral)" data-overview="Oral talk at GRC Metallocofactors — one of the most selective venues in the field. Presented results on how quantum dot surface chemistry controls when and how electrons reach the FeMo-cofactor in nitrogenase, giving mechanistic insight into the rate-limiting steps of biological nitrogen fixation.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Light-controlled electron delivery (GRC Oral)" data-overview="Oral talk at GRC Metallocofactors — one of the most selective venues in the field. Presented results on how quantum dot surface chemistry controls when and how electrons reach the FeMo-cofactor in nitrogenase, giving mechanistic insight into the rate-limiting steps of biological nitrogen fixation.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-conf">Conference</span>
@@ -232,7 +130,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>Gordon Research Seminar, Metallocofactors 2026</em> — Oral Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Light-mediated electron partitioning (GRS Oral)" data-overview="Oral at the Gordon Research Seminar — the early-career companion to the GRC. Showed how controlling the quantum dot surface ligands changes which electrons reach the enzyme active site, with implications for understanding how biological nitrogen fixation is regulated.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Light-mediated electron partitioning (GRS Oral)" data-overview="Oral at the Gordon Research Seminar — the early-career companion to the GRC. Showed how controlling the quantum dot surface ligands changes which electrons reach the enzyme active site, with implications for understanding how biological nitrogen fixation is regulated.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-conf">Conference</span>
@@ -245,7 +143,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>ACS 67th Pentasectional Meeting</em> — Oral Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Interfacial ligand control of electron partitioning" data-overview="Oral talk showing how the molecular ligands coating a quantum dot's surface act as a control valve for electron flow into nitrogenase. Change the ligand chemistry, change the catalytic output — a clean demonstration of interfacial chemistry governing biological reactivity.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Interfacial ligand control of electron partitioning" data-overview="Oral talk showing how the molecular ligands coating a quantum dot's surface act as a control valve for electron flow into nitrogenase. Change the ligand chemistry, change the catalytic output — a clean demonstration of interfacial chemistry governing biological reactivity.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-conf">Conference</span>
@@ -258,7 +156,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>American Chemical Society, Fall Meeting 2026</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Electron delivery and redox gating (ACS Fall Poster)" data-overview="Poster presenting spectroscopic and kinetic evidence for how electrons are delivered to nitrogenase under light excitation and how the enzyme gates redox access. The experimental data behind the mechanistic story.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Electron delivery and redox gating (ACS Fall Poster)" data-overview="Poster presenting spectroscopic and kinetic evidence for how electrons are delivered to nitrogenase under light excitation and how the enzyme gates redox access. The experimental data behind the mechanistic story.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -271,7 +169,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>Gordon Research Conference, Metallocofactors 2026</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="FeMo-cofactor electron delivery (GRC Poster)" data-overview="Poster companion to the GRC oral — more experimental detail on the binding interactions and spectroscopic signatures that underpin the electron delivery conclusions presented in the talk.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="FeMo-cofactor electron delivery (GRC Poster)" data-overview="Poster companion to the GRC oral — more experimental detail on the binding interactions and spectroscopic signatures that underpin the electron delivery conclusions presented in the talk.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -284,7 +182,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>Gordon Research Seminar, Metallocofactors 2026</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Light-mediated electron partitioning (GRS Poster)" data-overview="Poster at the Gordon Research Seminar on how light mediates which electrons go where in the nanocrystal-nitrogenase hybrid — accessible version of the core science for the early-career audience at the seminar.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Light-mediated electron partitioning (GRS Poster)" data-overview="Poster at the Gordon Research Seminar on how light mediates which electrons go where in the nanocrystal-nitrogenase hybrid — accessible version of the core science for the early-career audience at the seminar.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -297,7 +195,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>IPDC Graduate Research Showcase</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Ligand-controlled electron delivery (IPDC Poster)" data-overview="Graduate Research Showcase poster on how the molecular coating of a quantum dot surface determines electron flow into nitrogenase — an accessible summary of the interfacial chemistry driving the project, presented for a broad departmental audience.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Ligand-controlled electron delivery (IPDC Poster)" data-overview="Graduate Research Showcase poster on how the molecular coating of a quantum dot surface determines electron flow into nitrogenase — an accessible summary of the interfacial chemistry driving the project, presented for a broad departmental audience.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -305,7 +203,7 @@
   </div>
 
   <!-- 2024 -->
-  <div class="pub-year-group reveal" id="yr-2024">
+  <div class="pub-year-group" id="yr-2024">
     <div class="pub-year-heading">2024</div>
 
     <div class="pub-item" data-category="research">
@@ -315,8 +213,8 @@
         <div class="pub-authors">Jagilinki, B. P.; Willis, M. A.; Mus, F.; <strong>Sharma, R.</strong>; Pellows, L. M.; Mulder, D. W.; Yang, Z. Y.; Seefeldt, L. C.; King, P. W.; Dukovic, G.; Peters, J. W.</div>
         <div class="pub-venue"><em>Bio-protocol</em>, 14(15): e5041</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="MST for binding interactions in oxygen-sensitive biohybrids" data-overview="Microscale thermophoresis measures how molecules move along a temperature gradient — when two molecules bind, that migration changes measurably. This protocol describes exactly how to use MST to study binding in oxygen-sensitive biohybrid systems where conventional assays break down." data-doi="https://doi.org/10.21769/BioProtoc.5041">TL;DR</button>
-          <a href="https://doi.org/10.21769/BioProtoc.5041" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="MST for binding interactions in oxygen-sensitive biohybrids" data-overview="Microscale thermophoresis measures how molecules move along a temperature gradient — when two molecules bind, that migration changes measurably. This protocol describes exactly how to use MST to study binding in oxygen-sensitive biohybrid systems where conventional assays break down." data-doi="https://doi.org/10.21769/BioProtoc.5041">Summary</button>
+          <a href="https://doi.org/10.21769/BioProtoc.5041" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-research">Research</span>
@@ -329,8 +227,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Borah, S. J.; Bhawna; Gupta, A.; Jhajharia, P.; Dubey, K. K.; Kumar, V.</div>
         <div class="pub-venue"><em>Journal of Photochemistry and Photobiology A: Chemistry</em>, 456: 115800</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="AgCl-SnO₂ nanocomposite for dye degradation and antibacterial activity" data-overview="AgCl and SnO₂ turn out to be a productive photocatalytic partnership. Under light, their composite breaks down industrial azo dyes efficiently — and the same mechanism that destroys the dye also kills bacteria. This paper maps the degradation pathways and identifies why both properties co-occur from the same photochemical event." data-doi="https://doi.org/10.1016/j.jphotochem.2024.115800">TL;DR</button>
-          <a href="https://doi.org/10.1016/j.jphotochem.2024.115800" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="AgCl-SnO₂ nanocomposite for dye degradation and antibacterial activity" data-overview="AgCl and SnO₂ turn out to be a productive photocatalytic partnership. Under light, their composite breaks down industrial azo dyes efficiently — and the same mechanism that destroys the dye also kills bacteria. This paper maps the degradation pathways and identifies why both properties co-occur from the same photochemical event." data-doi="https://doi.org/10.1016/j.jphotochem.2024.115800">Summary</button>
+          <a href="https://doi.org/10.1016/j.jphotochem.2024.115800" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-research">Research</span>
@@ -343,8 +241,8 @@
         <div class="pub-authors">Aslam, M.; Rani, A.; Khan, J.; <strong>Sharma, R.</strong>; Pant, B. N.; Singh, P.; Kumar, V.; Pandey, G.; Bhawna.</div>
         <div class="pub-venue"><em>Sustainable Chemistry and Pharmacy</em>, 40: 101630</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Advances in metallopolymers" data-overview="Metallopolymers — polymers with metal atoms woven into the backbone or side chains — have unusual electronic and optical properties that make them attractive for catalysis and environmental cleanup. This review covers how they're synthesized, what makes them catalytically active, and where the open questions are." data-doi="https://doi.org/10.1016/j.scp.2024.101630">TL;DR</button>
-          <a href="https://doi.org/10.1016/j.scp.2024.101630" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Advances in metallopolymers" data-overview="Metallopolymers — polymers with metal atoms woven into the backbone or side chains — have unusual electronic and optical properties that make them attractive for catalysis and environmental cleanup. This review covers how they're synthesized, what makes them catalytically active, and where the open questions are." data-doi="https://doi.org/10.1016/j.scp.2024.101630">Summary</button>
+          <a href="https://doi.org/10.1016/j.scp.2024.101630" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -357,8 +255,8 @@
         <div class="pub-authors">Bhawna; <strong>Sharma, R.</strong>; Kumar, S.; Vishvakarma, V. K.; Pandey, G.; Kumar, V.</div>
         <div class="pub-venue"><em>ACS Symposium Series 1468</em>, pp. 241–254 · Towards Sustainable and Green Hydrogen Production by Photocatalysis (Vol. 2), American Chemical Society</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Bismuth oxyhalide photocatalysts for hydrogen generation" data-overview="Bismuth oxyhalides have a layered crystal structure that creates a built-in internal electric field — this field separates photogenerated charges efficiently, making them competitive light absorbers for hydrogen production. This chapter covers the design principles, the electronic structure argument, and current benchmarks in the field." data-doi="https://doi.org/10.1021/bk-2024-1468.ch009">TL;DR</button>
-          <a href="https://doi.org/10.1021/bk-2024-1468.ch009" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Bismuth oxyhalide photocatalysts for hydrogen generation" data-overview="Bismuth oxyhalides have a layered crystal structure that creates a built-in internal electric field — this field separates photogenerated charges efficiently, making them competitive light absorbers for hydrogen production. This chapter covers the design principles, the electronic structure argument, and current benchmarks in the field." data-doi="https://doi.org/10.1021/bk-2024-1468.ch009">Summary</button>
+          <a href="https://doi.org/10.1021/bk-2024-1468.ch009" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-book">Book Chapter</span>
@@ -371,7 +269,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Mus, F.; Peters, J. W.</div>
         <div class="pub-venue"><em>Departmental Graduate Research Showcase 2024</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Decoding molecular interactions in nitrogen reduction" data-overview="Departmental poster presenting the biophysical toolkit — MST, transient absorption spectroscopy — used to decode what's happening at the interface between quantum dots and nitrogenase. The methods story behind the mechanistic conclusions.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Decoding molecular interactions in nitrogen reduction" data-overview="Departmental poster presenting the biophysical toolkit — MST, transient absorption spectroscopy — used to decode what's happening at the interface between quantum dots and nitrogenase. The methods story behind the mechanistic conclusions.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -379,7 +277,7 @@
   </div>
 
   <!-- 2023 -->
-  <div class="pub-year-group reveal" id="yr-2023">
+  <div class="pub-year-group" id="yr-2023">
     <div class="pub-year-heading">2023</div>
 
     <div class="pub-item" data-category="research">
@@ -389,8 +287,8 @@
         <div class="pub-authors">Bhawna; <strong>Sharma, R.</strong>; Kumar, S.; Kumar, R.; Sahu, P. K.; Kumari, V.; Mishra, A. K.; Kumar, V.</div>
         <div class="pub-venue"><em>Separations</em>, 10(6): 322</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="N-doped SnO₂ for photocatalytic dye degradation" data-overview="Doping tin oxide with nitrogen shifts its light absorption into the visible range, making it a far more practical photocatalyst for solar-driven applications. This paper tests N-doped SnO₂ against carcinogenic textile dyes and works through what the doping actually does to the band structure and reactive surface sites." data-doi="https://doi.org/10.3390/separations10060322">TL;DR</button>
-          <a href="https://doi.org/10.3390/separations10060322" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="N-doped SnO₂ for photocatalytic dye degradation" data-overview="Doping tin oxide with nitrogen shifts its light absorption into the visible range, making it a far more practical photocatalyst for solar-driven applications. This paper tests N-doped SnO₂ against carcinogenic textile dyes and works through what the doping actually does to the band structure and reactive surface sites." data-doi="https://doi.org/10.3390/separations10060322">Summary</button>
+          <a href="https://doi.org/10.3390/separations10060322" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-research">Research</span>
@@ -403,8 +301,8 @@
         <div class="pub-authors">Borah, S. J.; Gupta, A. K.; Gupta, A.; Bhawna; Kumar, S.; <strong>Sharma, R.</strong>; Kumar, R.; Kumar, P.; Dubey, K. K.; Kaushik, S.; Mishra, A. K.; Kumar, V.</div>
         <div class="pub-venue"><em>Journal of Materials Science</em>, 58: 12899–12928</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Microplastics: environmental implications and remediation" data-overview="Microplastics are in the ocean, drinking water, and by now, probably in your bloodstream. This review traces where they come from, how they move through ecosystems, what they do when they arrive, and what the realistic cleanup options actually look like — a comprehensive map of a problem that keeps getting bigger." data-doi="https://doi.org/10.1007/s10853-023-08806-8">TL;DR</button>
-          <a href="https://doi.org/10.1007/s10853-023-08806-8" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Microplastics: environmental implications and remediation" data-overview="Microplastics are in the ocean, drinking water, and by now, probably in your bloodstream. This review traces where they come from, how they move through ecosystems, what they do when they arrive, and what the realistic cleanup options actually look like — a comprehensive map of a problem that keeps getting bigger." data-doi="https://doi.org/10.1007/s10853-023-08806-8">Summary</button>
+          <a href="https://doi.org/10.1007/s10853-023-08806-8" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -417,8 +315,8 @@
         <div class="pub-authors">Bhawna; Kumar, S.; <strong>Sharma, R.</strong>; Bohra, S. J.; Gupta, A.; Gupta, M. K.; Kumar, R.; Dubey, K. K.; Mishra, Y. K.; Kumar, V.</div>
         <div class="pub-venue"><em>Sustainable Energy and Fuels</em>, 7: 4354–4395</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Catalytic heterostructures for CO₂ conversion to fuels" data-overview="Catalytic heterostructures — layered materials where the interface between two components is where all the chemistry happens — are being engineered to convert CO₂ into usable fuels using sunlight. A deep review of how these materials are designed, what performance has been achieved, and where the efficiency gaps still are." data-doi="https://doi.org/10.1039/D3SE00516J">TL;DR</button>
-          <a href="https://doi.org/10.1039/D3SE00516J" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Catalytic heterostructures for CO₂ conversion to fuels" data-overview="Catalytic heterostructures — layered materials where the interface between two components is where all the chemistry happens — are being engineered to convert CO₂ into usable fuels using sunlight. A deep review of how these materials are designed, what performance has been achieved, and where the efficiency gaps still are." data-doi="https://doi.org/10.1039/D3SE00516J">Summary</button>
+          <a href="https://doi.org/10.1039/D3SE00516J" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -431,8 +329,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Borah, S. J.; Bhawna; Kumar, S.; Gupta, A.; Kumari, V.; Kumar, R.; Dubey, K. K.; Kumar, V.</div>
         <div class="pub-venue"><em>Materials Advances</em>, 4: 3091–3113</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Nano-based antidiabetic therapeutics" data-overview="Nanoparticles as drug delivery vehicles for diabetes isn't as far-fetched as it sounds — better insulin carriers, glucose-responsive release systems, oral formulations that survive the gut. This review maps what's been tried, what's worked in animal models, and what's heading toward clinical testing." data-doi="https://doi.org/10.1039/D3MA00159H">TL;DR</button>
-          <a href="https://doi.org/10.1039/D3MA00159H" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Nano-based antidiabetic therapeutics" data-overview="Nanoparticles as drug delivery vehicles for diabetes isn't as far-fetched as it sounds — better insulin carriers, glucose-responsive release systems, oral formulations that survive the gut. This review maps what's been tried, what's worked in animal models, and what's heading toward clinical testing." data-doi="https://doi.org/10.1039/D3MA00159H">Summary</button>
+          <a href="https://doi.org/10.1039/D3MA00159H" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -445,8 +343,8 @@
         <div class="pub-authors">Bhawna; <strong>Sharma, R.</strong>; Kumar, S.; Sahu, P. K.; Gupta, A.; Kumar, V.</div>
         <div class="pub-venue"><em>Progress in Optical Science and Photonics, Vol. 27</em>, Springer, Singapore · Advanced Functional Materials for Optical and Hazardous Sensing</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Metallopolymer nanomaterials in optoelectronic sensing" data-overview="Metallopolymers give you precise control over optical and electronic properties that's hard to achieve with conventional polymers. This chapter covers how that control is being applied to build sensors for hazardous compounds — specifically in optoelectronic detection systems where sensitivity and selectivity matter most." data-doi="https://doi.org/10.1007/978-981-99-6014-9_11">TL;DR</button>
-          <a href="https://doi.org/10.1007/978-981-99-6014-9_11" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Metallopolymer nanomaterials in optoelectronic sensing" data-overview="Metallopolymers give you precise control over optical and electronic properties that's hard to achieve with conventional polymers. This chapter covers how that control is being applied to build sensors for hazardous compounds — specifically in optoelectronic detection systems where sensitivity and selectivity matter most." data-doi="https://doi.org/10.1007/978-981-99-6014-9_11">Summary</button>
+          <a href="https://doi.org/10.1007/978-981-99-6014-9_11" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-book">Book Chapter</span>
@@ -459,8 +357,8 @@
         <div class="pub-authors">Bhawna; Borah, S. J.; Kumar, S.; <strong>Sharma, R.</strong>; Kumari, J.; Dheer, N.; Gupta, A.; Kumar, V.; Kumar, D.</div>
         <div class="pub-venue"><em>Organic Light Emitting Diode (OLED) Toward Smart Lighting and Displays Technologies</em>, 1st ed., CRC Press</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Organic small molecules for OLEDs" data-overview="The organic small molecules behind OLED displays — how they're designed, what controls their emission color and quantum efficiency, and where the remaining materials science challenges are for brighter and longer-lasting displays. A chapter in a broader OLED reference covering the full stack from chemistry to device." data-doi="https://doi.org/10.1201/9781003260417-6">TL;DR</button>
-          <a href="https://doi.org/10.1201/9781003260417-6" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Organic small molecules for OLEDs" data-overview="The organic small molecules behind OLED displays — how they're designed, what controls their emission color and quantum efficiency, and where the remaining materials science challenges are for brighter and longer-lasting displays. A chapter in a broader OLED reference covering the full stack from chemistry to device." data-doi="https://doi.org/10.1201/9781003260417-6">Summary</button>
+          <a href="https://doi.org/10.1201/9781003260417-6" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-book">Book Chapter</span>
@@ -473,8 +371,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Kumar, V.</div>
         <div class="pub-venue"><em>American Chemical Society, Fall Meeting 2023</em> — Oral Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Engineered nanocomposite for photocatalysis and antimicrobial activity" data-overview="Oral presentation at ACS Fall 2023 on a nanocomposite engineered for dual function: degrading synthetic dyes under light while simultaneously inhibiting bacterial growth. The key finding — both properties arise from the same photochemical mechanism, which makes the material more useful and the design logic cleaner." data-doi="https://doi.org/10.1021/scimeetings.3c10119">TL;DR</button>
-          <a href="https://doi.org/10.1021/scimeetings.3c10119" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Engineered nanocomposite for photocatalysis and antimicrobial activity" data-overview="Oral presentation at ACS Fall 2023 on a nanocomposite engineered for dual function: degrading synthetic dyes under light while simultaneously inhibiting bacterial growth. The key finding — both properties arise from the same photochemical mechanism, which makes the material more useful and the design logic cleaner." data-doi="https://doi.org/10.1021/scimeetings.3c10119">Summary</button>
+          <a href="https://doi.org/10.1021/scimeetings.3c10119" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-conf">Conference</span>
@@ -482,7 +380,7 @@
   </div>
 
   <!-- 2022 -->
-  <div class="pub-year-group reveal" id="yr-2022">
+  <div class="pub-year-group" id="yr-2022">
     <div class="pub-year-heading">2022</div>
 
     <div class="pub-item" data-category="journal">
@@ -492,7 +390,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Borah, S. J.; Dubey, K. K.; Kumar, P.; Kumar, V.</div>
         <div class="pub-venue"><em>SMC Bulletin</em>, 13(2): 48–54</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Metal chalcogenides in photocatalysis" data-overview="Metal chalcogenides — sulfides, selenides, and tellurides — keep showing up in photocatalysis research, and for good reason. This short communication covers the key optical and electronic properties that make them useful and the main directions the field is currently taking.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Metal chalcogenides in photocatalysis" data-overview="Metal chalcogenides — sulfides, selenides, and tellurides — keep showing up in photocatalysis research, and for good reason. This short communication covers the key optical and electronic properties that make them useful and the main directions the field is currently taking.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-journal">Journal</span>
@@ -505,8 +403,8 @@
         <div class="pub-authors">Singh, M. B.; <strong>Sharma, R.</strong>; Kumar, D.; Khanna, P.; Mansi; Khanna, L.; Kumar, V.; Kumari, K.; Gupta, A.; Chaudhary, P.; Kaushik, N.; Choi, E. H.; Kaushik, N. K.; Singh, P.</div>
         <div class="pub-venue"><em>Journal of Infection and Public Health</em>, 15(11): 1326–1349</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Molecular dynamics for COVID-19 drug candidates" data-overview="When SARS-CoV-2 emerged, computational chemists went looking for drug candidates by simulating how small molecules dock into the viral main protease. This review covers what those simulations found, what's been validated experimentally, and what the early computational scramble for antivirals actually looked like." data-doi="https://doi.org/10.1016/j.jiph.2022.10.013">TL;DR</button>
-          <a href="https://doi.org/10.1016/j.jiph.2022.10.013" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Molecular dynamics for COVID-19 drug candidates" data-overview="When SARS-CoV-2 emerged, computational chemists went looking for drug candidates by simulating how small molecules dock into the viral main protease. This review covers what those simulations found, what's been validated experimentally, and what the early computational scramble for antivirals actually looked like." data-doi="https://doi.org/10.1016/j.jiph.2022.10.013">Summary</button>
+          <a href="https://doi.org/10.1016/j.jiph.2022.10.013" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -519,8 +417,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Borah, S. J.; Bhawna; Kumar, S.; Gupta, A.; Singh, P.; Goel, V. K.; Kumar, R.; Kumar, V.</div>
         <div class="pub-venue"><em>ACS Omega</em>, 7(41): 36092–36107</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Peptide nanoparticles for targeted cancer therapy" data-overview="Peptide-based nanoparticles can be engineered to recognize and bind cancer cells specifically — using the same molecular recognition logic that biology runs on. This review covers the main design strategies, how different formulations compare in preclinical models, and where the translation to clinical use still falls short." data-doi="https://doi.org/10.1021/acsomega.2c03974">TL;DR</button>
-          <a href="https://doi.org/10.1021/acsomega.2c03974" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Peptide nanoparticles for targeted cancer therapy" data-overview="Peptide-based nanoparticles can be engineered to recognize and bind cancer cells specifically — using the same molecular recognition logic that biology runs on. This review covers the main design strategies, how different formulations compare in preclinical models, and where the translation to clinical use still falls short." data-doi="https://doi.org/10.1021/acsomega.2c03974">Summary</button>
+          <a href="https://doi.org/10.1021/acsomega.2c03974" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -533,8 +431,8 @@
         <div class="pub-authors">Kumar, S.; Bhawna; <strong>Sharma, R.</strong>; Gupta, A.; Dubey, K. K.; Khan, A. M.; Singhal, R.; Bharti, A.; Kumar, V.</div>
         <div class="pub-venue"><em>Science of the Total Environment</em>, 845: 157221</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="TiO₂ photocatalytic membranes for pharmaceutical removal" data-overview="Pharmaceutical contaminants pass through conventional water treatment mostly intact and accumulate downstream. TiO₂ photocatalytic membranes break drug molecules apart using light — this review covers how they're built, what pollutants they remove, and how their performance compares to standard treatment across different water matrices." data-doi="https://doi.org/10.1016/j.scitotenv.2022.157221">TL;DR</button>
-          <a href="https://doi.org/10.1016/j.scitotenv.2022.157221" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="TiO₂ photocatalytic membranes for pharmaceutical removal" data-overview="Pharmaceutical contaminants pass through conventional water treatment mostly intact and accumulate downstream. TiO₂ photocatalytic membranes break drug molecules apart using light — this review covers how they're built, what pollutants they remove, and how their performance compares to standard treatment across different water matrices." data-doi="https://doi.org/10.1016/j.scitotenv.2022.157221">Summary</button>
+          <a href="https://doi.org/10.1016/j.scitotenv.2022.157221" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -547,8 +445,8 @@
         <div class="pub-authors">Kumar, S.; <strong>Sharma, R.</strong>; Bhawna; Gupta, A.; Singh, P.; Kalia, S.; Thakur, P.; Kumar, V.</div>
         <div class="pub-venue"><em>ACS Omega</em>, 7(26): 22073–22088</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Nanostructured biosensors for viral detection" data-overview="Functionalized nanostructures can detect specific viruses faster and at lower cost than many conventional diagnostics. This review covers the main surface functionalization strategies, what biological targets they can hit, and what that means for point-of-care diagnostics and pandemic preparedness." data-doi="https://doi.org/10.1021/acsomega.2c01033">TL;DR</button>
-          <a href="https://doi.org/10.1021/acsomega.2c01033" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Nanostructured biosensors for viral detection" data-overview="Functionalized nanostructures can detect specific viruses faster and at lower cost than many conventional diagnostics. This review covers the main surface functionalization strategies, what biological targets they can hit, and what that means for point-of-care diagnostics and pandemic preparedness." data-doi="https://doi.org/10.1021/acsomega.2c01033">Summary</button>
+          <a href="https://doi.org/10.1021/acsomega.2c01033" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -561,8 +459,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Kumar, S.; Bhawna; Gupta, A.; Dheer, N.; Jain, P.; Singh, P.; Kumar, V.</div>
         <div class="pub-venue"><em>Tissue Engineering and Regenerative Medicine</em>, 1–34</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Nanomaterials in tissue engineering" data-overview="Nanomaterials are going into tissue scaffolds to improve mechanical strength, guide cell adhesion, deliver drugs locally, and more closely mimic the extracellular matrix. This review covers fabrication approaches, the nanomaterial families being used, and where they've made it into real clinical applications." data-doi="https://doi.org/10.1007/s13770-022-00459-z">TL;DR</button>
-          <a href="https://doi.org/10.1007/s13770-022-00459-z" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Nanomaterials in tissue engineering" data-overview="Nanomaterials are going into tissue scaffolds to improve mechanical strength, guide cell adhesion, deliver drugs locally, and more closely mimic the extracellular matrix. This review covers fabrication approaches, the nanomaterial families being used, and where they've made it into real clinical applications." data-doi="https://doi.org/10.1007/s13770-022-00459-z">Summary</button>
+          <a href="https://doi.org/10.1007/s13770-022-00459-z" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -575,8 +473,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Verma, B.; Kumar, S.; Gupta, A.; Sahu, P. K.; Singh, P.; Kumar, V.</div>
         <div class="pub-venue"><em>Journal of Iranian Chemical Society</em>, 19: 3215–3228</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Ionic liquids in biomedical sciences" data-overview="Ionic liquids — salts that stay liquid at room temperature — have properties that make them surprisingly useful in biomedicine: drug delivery vehicles, antimicrobial coatings, contrast agents for bioimaging. This review covers the latest applications and the structural features that make them work where conventional solvents don't." data-doi="https://doi.org/10.1007/s13738-022-02544-5">TL;DR</button>
-          <a href="https://doi.org/10.1007/s13738-022-02544-5" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Ionic liquids in biomedical sciences" data-overview="Ionic liquids — salts that stay liquid at room temperature — have properties that make them surprisingly useful in biomedicine: drug delivery vehicles, antimicrobial coatings, contrast agents for bioimaging. This review covers the latest applications and the structural features that make them work where conventional solvents don't." data-doi="https://doi.org/10.1007/s13738-022-02544-5">Summary</button>
+          <a href="https://doi.org/10.1007/s13738-022-02544-5" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -589,8 +487,8 @@
         <div class="pub-authors">Bhawna; Kumar, S.; <strong>Sharma, R.</strong>; Gupta, A.; Tyagi, A.; Singh, P.; Kumar, A.; Kumar, V.</div>
         <div class="pub-venue"><em>New Journal of Chemistry</em>, 46: 4014–4048</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="SnO₂ nanoparticles for H₂ generation and pesticide remediation" data-overview="Two very different environmental problems — hydrogen production and pesticide contamination in water — both tackled with engineered tin oxide nanoparticles. This review covers what material modifications matter for each use case and where the underlying chemistry actually overlaps." data-doi="https://doi.org/10.1039/D1NJ05808H">TL;DR</button>
-          <a href="https://doi.org/10.1039/D1NJ05808H" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="SnO₂ nanoparticles for H₂ generation and pesticide remediation" data-overview="Two very different environmental problems — hydrogen production and pesticide contamination in water — both tackled with engineered tin oxide nanoparticles. This review covers what material modifications matter for each use case and where the underlying chemistry actually overlaps." data-doi="https://doi.org/10.1039/D1NJ05808H">Summary</button>
+          <a href="https://doi.org/10.1039/D1NJ05808H" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -603,7 +501,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Gupta, A.; Kumar, V.</div>
         <div class="pub-venue"><em>Recent Advances in Nano Medical Sciences 2022</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Nanoformulation of anti-diabetic drugs" data-overview="Poster comparing nanoformulation strategies for antidiabetic drugs — looking at particle types suited for oral vs. injectable delivery of insulin and other glucose-lowering agents, and what controls bioavailability in each case.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Nanoformulation of anti-diabetic drugs" data-overview="Poster comparing nanoformulation strategies for antidiabetic drugs — looking at particle types suited for oral vs. injectable delivery of insulin and other glucose-lowering agents, and what controls bioavailability in each case.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -616,7 +514,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Gupta, A.; Kumar, V.</div>
         <div class="pub-venue"><em>International Conference on Advances in Chemical Sciences and Nanocomposites 2022</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Peptide nanoparticles for anti-cancer therapeutics" data-overview="Poster on surface functionalization strategies for peptide-based nanoparticles designed to find and bind cancer cells — covering targeting ligand selection, particle stability under physiological conditions, and in vitro cytotoxicity results.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Peptide nanoparticles for anti-cancer therapeutics" data-overview="Poster on surface functionalization strategies for peptide-based nanoparticles designed to find and bind cancer cells — covering targeting ligand selection, particle stability under physiological conditions, and in vitro cytotoxicity results.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -624,7 +522,7 @@
   </div>
 
   <!-- 2021 -->
-  <div class="pub-year-group reveal" id="yr-2021">
+  <div class="pub-year-group" id="yr-2021">
     <div class="pub-year-heading">2021</div>
 
     <div class="pub-item" data-category="journal">
@@ -634,8 +532,8 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Bhawna; Kumar, S.; Singh, P.; Gupta, A.; Kumar, V.</div>
         <div class="pub-venue"><em>Nano LIFE</em>, 11(3): 2130008</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Layered double hydroxide nanomaterials in biomedicine" data-overview="Layered double hydroxides are 2D materials with tunable chemistry that have attracted real attention in nanomedicine — drug delivery, gene therapy, bioimaging. This review covers what's been achieved so far, the material properties that make them useful, and the challenges standing between them and clinical use." data-doi="https://doi.org/10.1142/S1793984421300089">TL;DR</button>
-          <a href="https://doi.org/10.1142/S1793984421300089" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Layered double hydroxide nanomaterials in biomedicine" data-overview="Layered double hydroxides are 2D materials with tunable chemistry that have attracted real attention in nanomedicine — drug delivery, gene therapy, bioimaging. This review covers what's been achieved so far, the material properties that make them useful, and the challenges standing between them and clinical use." data-doi="https://doi.org/10.1142/S1793984421300089">Summary</button>
+          <a href="https://doi.org/10.1142/S1793984421300089" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -648,7 +546,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Gupta, A.; Kumar, R.; Singh, P.; Kumar, V.</div>
         <div class="pub-venue"><em>SMC Bulletin</em>, 11(2): 88–96</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Nanotechnology in COVID-19 vaccine development" data-overview="Nanotechnology's role in COVID-19 vaccines goes well beyond the lipid nanoparticles in mRNA shots. This paper reviews the broader landscape of nano-based vaccine delivery approaches that emerged during the pandemic — from polymeric carriers to virus-like particles — and what each brings to the table.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Nanotechnology in COVID-19 vaccine development" data-overview="Nanotechnology's role in COVID-19 vaccines goes well beyond the lipid nanoparticles in mRNA shots. This paper reviews the broader landscape of nano-based vaccine delivery approaches that emerged during the pandemic — from polymeric carriers to virus-like particles — and what each brings to the table.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-journal">Journal</span>
@@ -661,8 +559,8 @@
         <div class="pub-authors">Verma, V.; Maity, J.; Maikhuri, V. K.; <strong>Sharma, R.</strong>; Ganguly, H. K.; Prasad, A. K.</div>
         <div class="pub-venue"><em>Beilstein Journal of Organic Chemistry</em>, 17(1): 1392–1439</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Double-headed nucleosides: synthesis and applications" data-overview="A nucleoside with two bases on the same sugar scaffold behaves very differently from anything in natural DNA or RNA. This comprehensive review covers how double-headed nucleosides are synthesized, why their chemistry is chemically unusual, and their applications ranging from antiviral drugs to molecular recognition probes." data-doi="https://doi.org/10.3762/bjoc.17.98">TL;DR</button>
-          <a href="https://doi.org/10.3762/bjoc.17.98" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Double-headed nucleosides: synthesis and applications" data-overview="A nucleoside with two bases on the same sugar scaffold behaves very differently from anything in natural DNA or RNA. This comprehensive review covers how double-headed nucleosides are synthesized, why their chemistry is chemically unusual, and their applications ranging from antiviral drugs to molecular recognition probes." data-doi="https://doi.org/10.3762/bjoc.17.98">Summary</button>
+          <a href="https://doi.org/10.3762/bjoc.17.98" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-journal">Review</span>
@@ -675,7 +573,7 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Gupta, A.; Kumar, V.</div>
         <div class="pub-venue"><em>BARC and SMC, DAE Symposium on Current Trends in Theoretical Chemistry 2021</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Natural antivirals as SARS-CoV-2 inhibitors (in silico)" data-overview="Poster on an in silico screening study using natural compounds as candidate inhibitors for SARS-CoV-2 — computationally docking them against the viral main protease to identify what might be worth testing in the lab. An early pandemic study asking whether plants might have already found parts of the answer.">TL;DR</button>
+          <button class="pub-link overview-btn" data-title="Natural antivirals as SARS-CoV-2 inhibitors (in silico)" data-overview="Poster on an in silico screening study using natural compounds as candidate inhibitors for SARS-CoV-2 — computationally docking them against the viral main protease to identify what might be worth testing in the lab. An early pandemic study asking whether plants might have already found parts of the answer.">Summary</button>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
@@ -688,24 +586,24 @@
         <div class="pub-authors"><strong>Sharma, R.</strong>; Kumar, S.; Kumar, V.</div>
         <div class="pub-venue"><em>American Chemical Society, Spring Meeting 2020</em> — Poster Presentation</div>
         <div class="pub-links">
-          <button class="pub-link overview-btn" data-title="Functionalized nanomaterials for biosensing" data-overview="Poster at ACS Spring 2020 on using functionalized nanostructures as biosensors for detecting viruses and other biological threats. An early look at nanoplatforms that would become central to rapid diagnostic development during the pandemic." data-doi="https://doi.org/10.1021/scimeetings.1c00247">TL;DR</button>
-          <a href="https://doi.org/10.1021/scimeetings.1c00247" class="pub-link" target="_blank" rel="noopener">DOI →</a>
+          <button class="pub-link overview-btn" data-title="Functionalized nanomaterials for biosensing" data-overview="Poster at ACS Spring 2020 on using functionalized nanostructures as biosensors for detecting viruses and other biological threats. An early look at nanoplatforms that would become central to rapid diagnostic development during the pandemic." data-doi="https://doi.org/10.1021/scimeetings.1c00247">Summary</button>
+          <a href="https://doi.org/10.1021/scimeetings.1c00247" class="pub-link" target="_blank" rel="noopener">DOI</a>
         </div>
       </div>
       <span class="pub-badge badge-poster">Poster</span>
     </div>
   </div>
 
-  <div class="reveal" style="text-align:center;padding:2rem 0 5rem;">
+  <div>
     <a href="https://scholar.google.com/citations?user=4iq6z48AAAAJ&hl=en" class="btn-outline" target="_blank" rel="noopener">View Full List on Google Scholar</a>
   </div>
 </div>
 
 <section class="cta-band">
   <div class="container">
-    <h2 class="reveal">Interested in <em>collaborating?</em></h2>
-    <p class="reveal">Open to research partnerships, co-authorship, and peer review invitations across nanoscience and science communication.</p>
-    <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <h2>Interested in collaborating?</h2>
+    <p>Open to research partnerships, co-authorship, and peer review invitations across nanoscience and science communication.</p>
+    <div>
       <a href="index.html#connect" class="btn-primary">Get in Touch</a>
       <a href="projects.html" class="btn-outline">View Projects</a>
     </div>
@@ -733,16 +631,12 @@
     <p class="overview-card-text" id="modal-text"></p>
     <div class="overview-card-actions">
       <button class="overview-close" id="modal-close-btn">Close</button>
-      <a class="overview-doi" id="modal-doi" href="#" target="_blank" rel="noopener">Read the full paper →</a>
+      <a class="overview-doi" id="modal-doi" href="#" target="_blank" rel="noopener">Read the full paper</a>
     </div>
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script>
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray('.reveal').forEach(el=>{ gsap.to(el,{ opacity:1, y:0, duration:.9, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 88%', toggleActions:'play none none none' } }); });
   // Filter
   document.querySelectorAll('.filter-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
@@ -781,8 +675,8 @@
     const doi=item.querySelector('a.pub-link[href]');
     if(doi){ item.style.cursor='pointer'; item.addEventListener('click',e=>{ if(!e.target.closest('button')&&!e.target.closest('a')) window.open(doi.href,'_blank','noopener'); }); }
   });
-  document.querySelectorAll('.stat-num').forEach(el=>{ const obs=new IntersectionObserver(entries=>{ if(entries[0].isIntersecting){ const txt=el.textContent,num=parseInt(txt),suf=txt.replace(/[0-9]/g,''); let c=0,step=num/40; const t=setInterval(()=>{ c=Math.min(c+step,num); el.textContent=Math.floor(c)+suf; if(c>=num)clearInterval(t); },30); obs.unobserve(el); } },{threshold:.5}); obs.observe(el); });
 </script>
 <script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

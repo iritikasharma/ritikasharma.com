@@ -16,165 +16,9 @@
   <meta name="theme-color" content="#171717">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    img { max-width: 100%; height: auto; display: block; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
-    .band { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
-    .tint, .dark { background: var(--forest); }
-
-    h1, h2, h3 { font-family: var(--ff-head); font-weight: 500; }
-    h2 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04; text-wrap: balance; }
-    h2 em { font-style: italic; color:var(--accent-text); }
-    .dark h2 em { color:var(--accent-text); }
-    .section-label { margin-bottom: 1.1rem; }
-    .lead { font-size: 1.1rem; color:var(--muted); max-width: 58ch; }
-    .dark .lead { color:rgba(243,240,234,0.76); }
-    .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 3rem; }
-    .text-link {
-      display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color:var(--text);
-      font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
-    }
-    .text-link span { border-bottom:1px solid var(--crimson); padding-bottom: 3px; }
-    .text-link:hover { color:var(--accent-text); }
-    .dark .text-link { color:var(--text); }
-    .dark .text-link:hover { color:var(--accent-text); }
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
-    .js .reveal.in { opacity: 1; transform: none; }
-
-    /* ── Hero ─────────────────────────────── */
-    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; min-height: min(100svh, 880px); padding-top: calc(76px + 3rem); padding-bottom: 3rem; }
-    .hero h1 { font-size: clamp(4rem, 10.5vw, 9rem); line-height: .9; letter-spacing: -.015em; margin: 1.25rem 0 2rem; }
-    .hero h1 span { display: block; }
-    .hero h1 span + span { font-style: italic; padding-left: .6em; }
-    .hero-tagline { font-size: 1.15rem; color:var(--muted); max-width: 44ch; }
-    .hero-tagline strong { color:var(--text); font-weight: 700; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
-    .portrait { position: relative; justify-self: end; width: 100%; max-width: 440px; }
-    .portrait::before { content: ""; position: absolute; inset: -14px -14px 14px 14px; border:1px solid var(--crimson); border-radius:999px 999px 0 0; }
-    .portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5.3; object-fit: cover; object-position: 50% 12%; border-radius:999px 999px 0 0; }
-    .portrait figcaption { margin-top: 1.9rem; font-family: var(--ff-head); font-style: italic; font-size: 1.15rem; color:var(--muted); text-align: right; }
-
-    /* ── Stats ────────────────────────────── */
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
-    .stats > div { padding: 2.75rem 1rem; }
-    .stats > div + div { border-left:1px solid var(--line); }
-    .stat-num { font-family: var(--ff-head); font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; color:var(--accent-text); }
-    .stat-label { margin-top: .6rem; font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color:rgba(243,240,234,0.72); }
-
-    /* ── About ────────────────────────────── */
-    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-    .about-copy p { font-family: var(--ff-head); font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.38; margin-bottom: 1.5rem; }
-    .about-copy p + p { font-family: var(--ff-body); font-size: 1.05rem; line-height: 1.75; color:var(--muted); max-width: 60ch; }
-
-    /* ── Research ─────────────────────────── */
-    .feature { background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--crimson); padding: clamp(1.75rem, 4vw, 3rem); margin-bottom: 1rem; }
-    .feature h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; max-width: 30ch; margin-bottom: .9rem; }
-    .feature p { color:var(--muted); font-size: .92rem; margin-bottom: 1.75rem; }
-    .rows { list-style: none; border-top:1px solid var(--line-strong); }
-    .rows li { border-bottom:1px solid var(--line); }
-    .row { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline; padding: 1.6rem .25rem; color:inherit; text-decoration: none; transition: background .2s, padding .2s; }
-    a.row:hover { background:var(--surface); padding-left: 1rem; padding-right: 1rem; }
-    .row-key { font-family: var(--ff-head); font-style: italic; font-size: 1.15rem; color:var(--accent-text); }
-    .row-title { display: block; font-family: var(--ff-head); font-size: 1.45rem; line-height: 1.25; }
-    .row-sub { display: block; margin-top: .35rem; font-size: .88rem; color:var(--muted); max-width: 70ch; }
-    .row-tag { font-size: .66rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color:var(--muted); white-space: nowrap; }
-
-    /* ── Sci-art corridor (images travel downward) ── */
-    #sciart { padding-top: clamp(4.5rem, 9vw, 7.5rem); overflow: hidden; text-align: center; }
-    #sciart .text-link { margin-top: 1.25rem; }
-    .corridor { --drop: clamp(130px, 17vw, 250px); position: relative; margin-top: -1.5rem; height: clamp(360px, 46vw, 620px); overflow: hidden; }
-    .sciart-scene { position: absolute; inset: 0; pointer-events: none; overflow: hidden; perspective: 1100px; perspective-origin: 50% 24%; }
-    .sciart-card { position: absolute; left: 50%; top: 22%; width: clamp(88px, 10.5vw, 155px); height: clamp(112px, 13.5vw, 198px); overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 32px rgba(0,0,0,.5); will-change: transform, opacity; }
-    .sciart-card img { filter: saturate(.75); }
-    @keyframes sciart-fly-r {
-      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.05) rotateY(0deg); opacity: 0; }
-      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.07) rotateY(0deg); opacity: 1; }
-      88%  { transform: translate(-50%,-50%) translateX(23vw) translateY(var(--drop)) scale(1.25) rotateY(-26deg); opacity: .9; }
-      100% { transform: translate(-50%,-50%) translateX(28vw) translateY(calc(var(--drop) * 1.25)) scale(1.38) rotateY(-30deg); opacity: 0; }
-    }
-    @keyframes sciart-fly-l {
-      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.05) rotateY(0deg); opacity: 0; }
-      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.07) rotateY(0deg); opacity: 1; }
-      88%  { transform: translate(-50%,-50%) translateX(-23vw) translateY(var(--drop)) scale(1.25) rotateY(26deg); opacity: .9; }
-      100% { transform: translate(-50%,-50%) translateX(-28vw) translateY(calc(var(--drop) * 1.25)) scale(1.38) rotateY(30deg); opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) { .corridor { display: none; } #sciart { padding-bottom: 4.5rem; } }
-
-    /* ── Journal ──────────────────────────── */
-    .journal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
-    .journal-cover { justify-self: center; width: min(100%, 360px); box-shadow:0 34px 60px -22px rgba(0,0,0,0.45); }
-    .journal .lead { margin: 1.5rem 0 2rem; }
-
-    /* ── Newsletters ──────────────────────── */
-    .nl-intro { margin-top: 1rem; }
-    .nl-carousel { position: relative; display: flex; flex-direction: column; align-items: center; outline:none; }
-    .nl-carousel-track { position: relative; height: 250px; margin-top: -1.5rem; width: 100%; }
-    .nl-cc-card { position: absolute; left: 50%; top: 50%; width: 208px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem 1.3rem; border:1px solid var(--line); background:var(--surface); color:var(--text); text-align: left; font-family: var(--ff-body); cursor: pointer; will-change: transform, opacity; backface-visibility: hidden; }
-    .nl-cc-card.is-active { border-color:var(--crimson); box-shadow:0 24px 48px -20px rgba(0,0,0,0.3); }
-    .nl-cc-day { font-size: .6rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color:var(--accent-text); }
-    .nl-cc-name { font-family: var(--ff-head); font-size: 1.3rem; line-height: 1.15; margin-top: .6rem; }
-    .nl-cc-desc { margin-top: .4rem; font-size: .7rem; line-height: 1.55; color:var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .nl-cc-li { width: 14px; height: 14px; margin-top: .6rem; color:var(--muted); }
-    .nl-carousel-detail { width: 100%; max-width: 540px; min-height: 250px; padding: 2rem 0 1.25rem; text-align: center; }
-    .nl-detail-anim { animation: nlFade .4s ease both; }
-    @keyframes nlFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .nl-detail-name { font-family: var(--ff-head); font-size: 2rem; margin-bottom: .6rem; }
-    .nl-detail-desc { color:var(--muted); margin-bottom: 1.25rem; }
-    .nl-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-    .nl-topic { border:1px solid var(--line); padding: .3rem .75rem; font-size: .75rem; color:var(--muted); }
-    .nl-detail-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.5rem; }
-    .nl-subs { font-size: .82rem; color:var(--muted); }
-    .nl-subs strong { color:var(--text); }
-    .nl-cc-card:not(.is-active) { background:var(--bg); }
-    .nl-cc-card:not(.is-active) > * { opacity: .45; }
-    .nl-sub-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.5rem; background:var(--forest); color:var(--text); text-decoration: none; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .nl-sub-btn:hover { background:var(--crimson); }
-    .nl-carousel-controls { display: flex; align-items: center; gap: .5rem; }
-    .nl-ctrl-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border:1px solid var(--line); background:transparent; color:var(--text); cursor: pointer; }
-    .nl-ctrl-btn:hover { border-color:var(--line-strong); }
-    .nl-dots-row { display: flex; align-items: center; }
-    .nl-dot { position: relative; width: 24px; height: 44px; border:0; background:none; cursor: pointer; }
-    .nl-dot::after { content: ""; position: absolute; left: 9px; top: 19px; width: 6px; height: 6px; background:var(--line); border-radius:3px; }
-    .nl-dot.is-active::after { left: 2px; width: 20px; background:var(--crimson); }
-    .nl-subs-store { display: none; }
-
-    /* ── Contact ──────────────────────────── */
-    .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); }
-    .contact h2 { margin-bottom: 1.5rem; }
-    .email { display: inline-flex; align-items: center; min-height: 48px; margin: 1.75rem 0 1rem; font-family: var(--ff-head); font-size: clamp(1.4rem, 3vw, 2rem); color:var(--accent-text); text-underline-offset: 6px; overflow-wrap: anywhere; }
-    .social { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .social a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border:1px solid var(--line); color:var(--text); transition: color .2s, border-color .2s; }
-    .social a:hover { color:var(--accent-text); border-color:var(--crimson); }
-    .social svg { width: 20px; height: 20px; }
-    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-content: start; }
-    .field { display: flex; flex-direction: column; gap: .35rem; }
-    .field.full, .contact-form .btn-primary, .contact-form .form-note { grid-column: 1 / -1; }
-    .field label { font-size: .66rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color:rgba(243,240,234,0.72); }
-    .field input, .field textarea { width: 100%; min-height: 48px; padding: .6rem 0; background:transparent; color:var(--text); border:0; border-bottom:1px solid rgba(243,240,234,0.34); border-radius:0; font: inherit; font-size: 1rem; }
-    .field textarea { min-height: 120px; resize: vertical; }
-    .field input:focus, .field textarea:focus { border-bottom-color:var(--crimson); }
-    .contact-form .btn-primary { justify-self: start; }
-    .contact-form .form-note { color:rgba(243,240,234,0.76); }
-
-    @media (max-width: 860px) {
-      .hero, .split, .journal, .contact { grid-template-columns: minmax(0, 1fr); }
-      .hero { min-height: 0; padding-top: calc(76px + 2rem); gap: 3.5rem; }
-      .portrait { justify-self: center; max-width: 360px; }
-      .portrait::before { inset: -10px -10px 10px 10px; }
-      .portrait figcaption { text-align: center; }
-      .row { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
-    }
-    @media (max-width: 560px) {
-      .stats > div { padding: 1.75rem .35rem; }
-      .stat-label { letter-spacing: .08em; font-size: .6rem; }
-      .contact-form { grid-template-columns: minmax(0, 1fr); }
-      .nl-cc-card { width: 180px; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -200,207 +44,180 @@
     </li>
     <li><a href="adapt.html">Book</a></li>
     <li><a href="#shop">Shop</a></li>
-    <li class="nav-mobile-only"><a href="#connect">Let's Connect</a></li>
+    <li class="nav-mobile-only"><a href="#connect">Contact</a></li>
   </ul>
-  <a href="#connect" class="nav-cta">Let's Connect</a>
+  <a href="#connect" class="nav-cta">Contact</a>
   <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 
 <main id="main">
-  <!-- ══ HERO ══ -->
-  <section id="top">
-    <div class="wrap hero">
+
+  <section id="top" class="hero">
+    <div class="wrap">
       <div>
-        <p class="section-label">Researcher · Sci-Artist · Speaker · Creator</p>
-        <h1><span>Ritika</span> <span>Sharma</span></h1>
-        <p class="hero-tagline">Bridging <strong>science</strong> and <strong>art</strong> — turning complex ideas into visual stories, publishing research that matters, and building community at the intersection of curiosity and creativity.</p>
-        <div class="hero-ctas">
-          <a href="#publications" class="btn-primary">Explore the research</a>
+        <h1 data-letters><span>Ritika</span><span>Sharma</span></h1>
+        <p class="hero-thesis">Light in. <em>Ammonia and hydrogen out.</em></p>
+        <p class="hero-sub">I study how quantum dots can power nitrogenase, the enzyme that turns nitrogen from air into ammonia. It makes hydrogen too, so much of the light ends up there.</p>
+        <div class="actions">
+          <a href="#publications" class="btn-outline">Read the research</a>
           <a href="#connect" class="btn-outline">Get in touch</a>
         </div>
       </div>
-      <figure class="portrait">
-        <img src="assets/portrait.jpg" alt="Ritika Sharma seated in a patterned armchair" width="1100" height="1609" fetchpriority="high">
-        <figcaption>Based in India &amp; beyond</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ══ NUMBERS ══ -->
-  <div class="dark">
-    <div class="wrap stats">
-      <div>
-        <div class="stat-num">27+</div>
-        <div class="stat-label">Publications</div>
-      </div>
-      <div>
-        <div class="stat-num">30+</div>
-        <div class="stat-label">Talks Given</div>
-      </div>
-      <div>
-        <div class="stat-num">5K+</div>
-        <div class="stat-label">Community</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══ ABOUT ══ -->
-  <section id="about" class="band">
-    <div class="wrap split">
-      <div class="reveal">
-        <p class="section-label">About</p>
-        <h2>Where <em>science</em> meets story.</h2>
-      </div>
-      <div class="about-copy reveal">
-        <p>I'm Ritika Sharma — a researcher, science communicator, and visual artist who believes the most powerful ideas deserve the most compelling presentation.</p>
-        <p>My work spans nanoscience research, data-driven science art, academic publishing, and public education. I write, I speak, I create — always with the goal of making complex science feel human and beautiful.</p>
-        <a href="about.html" class="text-link"><span>More about me</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ RESEARCH ══ -->
-  <section id="publications" class="band tint">
-    <div class="wrap">
-      <div class="head-row reveal">
-        <div>
-          <p class="section-label">Research</p>
-          <h2>Publications &amp; <em>work</em></h2>
+      <div class="stage">
+        <canvas id="reaction" role="img" aria-label="Animated schematic: light excites a quantum dot, which passes electrons one at a time to nitrogenase. Some electrons escape as hydrogen. The rest turn one nitrogen molecule into two molecules of ammonia."></canvas>
+        <div class="hud">
+          <button type="button" class="btn-primary" id="send-light">Send light</button>
+          <p id="reaction-status" aria-live="polite">Send light to the quantum dot.</p>
+          <div class="tally">
+            <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span>NH₃ made: <strong id="ammonia-count">0</strong></span>
+            <span>H₂ made: <strong id="hydrogen-count">0</strong></span>
+          </div>
         </div>
-        <a href="publications.html" class="text-link"><span>All publications</span></a>
       </div>
-      <article class="feature reveal">
-        <p class="section-label">Featured · Accounts of Chemical Research, 2026</p>
-        <h3>Mechanistic insights into dinitrogen reduction to ammonia in light-controlled nanocrystal:nitrogenase complexes</h3>
-        <p>Sharma R. et al.</p>
-        <a href="https://doi.org/10.1021/acs.accounts.5c00763" class="btn-primary" target="_blank" rel="noopener">Read the paper</a>
-      </article>
-      <ul class="rows reveal">
+    </div>
+  </section>
+
+  <section id="about" class="statement">
+    <div class="wrap">
+      <div>
+        <p class="statement-text" data-lit>I’m a chemist who draws. In the lab I push electrons into an enzyme with light. Outside it I turn research into pictures, essays and talks.</p>
+        <div class="actions"><a href="about.html" class="text-link">More about me</a></div>
+      </div>
+      <figure data-progress><img src="assets/portrait.jpg" alt="Ritika Sharma seated in a patterned armchair" width="1100" height="1609"></figure>
+    </div>
+  </section>
+
+  <section id="publications" class="paper">
+    <div class="wrap">
+      <h2>Research</h2>
+      <ul class="rows">
+        <li><a class="row" href="https://doi.org/10.1021/acs.accounts.5c00763" target="_blank" rel="noopener">
+          <span class="row-key">2026</span>
+          <span><span class="row-title">Mechanistic insights into dinitrogen reduction to ammonia in light-controlled nanocrystal:nitrogenase complexes</span><span class="row-sub"><em>Accounts of Chemical Research</em> · Sharma R. et al.</span></span>
+        </a></li>
         <li><a class="row" href="https://doi.org/10.21769/BioProtoc.5041" target="_blank" rel="noopener">
           <span class="row-key">2024</span>
           <span><span class="row-title">Microscale thermophoresis (MST) as a tool to study binding interactions of oxygen-sensitive biohybrids</span><span class="row-sub"><em>Bio-protocol</em> · Jagilinki B. P., Willis M. A., Mus F., Sharma R. et al.</span></span>
-          <span class="row-tag">Protocol</span>
         </a></li>
         <li><a class="row" href="https://doi.org/10.1016/j.jphotochem.2024.115800" target="_blank" rel="noopener">
           <span class="row-key">2024</span>
           <span><span class="row-title">Investigating AgCl-SnO₂ nanocomposite photocatalytic degradation of azo dye, associated reaction pathways, and its antibacterial activity</span><span class="row-sub"><em>Journal of Photochemistry and Photobiology A: Chemistry</em> · Sharma R. et al.</span></span>
-          <span class="row-tag">Research</span>
         </a></li>
         <li><a class="row" href="https://doi.org/10.1016/j.scp.2024.101630" target="_blank" rel="noopener">
           <span class="row-key">2024</span>
           <span><span class="row-title">Advances in metallopolymers: synthesis strategies, catalytic insights, and environmental remediation applications</span><span class="row-sub"><em>Sustainable Chemistry and Pharmacy</em> · Aslam M., Rani A., Sharma R. et al.</span></span>
-          <span class="row-tag">Review</span>
         </a></li>
         <li><a class="row" href="https://doi.org/10.1021/bk-2024-1468.ch009" target="_blank" rel="noopener">
           <span class="row-key">2024</span>
           <span><span class="row-title">Bismuth oxyhalide photocatalysts: pioneering efficiency in hydrogen generation</span><span class="row-sub"><em>ACS Symposium Series 1468</em> · Bhawna, Sharma R. et al.</span></span>
-          <span class="row-tag">Book chapter</span>
         </a></li>
       </ul>
+      <div class="actions">
+        <a href="publications.html" class="text-link">All publications</a>
+        <div class="count">
+          <div class="stat-num">27+</div>
+          <div class="stat-label">Publications</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ══ SCI-ART ══ -->
+  <section id="speaking" class="rail">
+    <div class="rail-pin">
+      <div class="wrap"><h2>Recent talks and posters</h2></div>
+      <div>
+        <div class="rail-track">
+          <article class="talk">
+            <span class="talk-num">Oral Presentation</span>
+            <h3 class="talk-title">Light-controlled electron delivery to the FeMo-cofactor in light-driven nitrogenase-quantum dot biohybrids</h3>
+            <p class="talk-venue">Gordon Research Conference, Metallocofactors 2026</p>
+          </article>
+          <article class="talk">
+            <span class="talk-num">Oral Presentation</span>
+            <h3 class="talk-title">Light-mediated control of electron partitioning in light-driven nitrogenase-quantum dot biohybrids</h3>
+            <p class="talk-venue">Gordon Research Seminar, Metallocofactors 2026</p>
+          </article>
+          <article class="talk">
+            <span class="talk-num">Oral Presentation</span>
+            <h3 class="talk-title">Interfacial ligand control of electron partitioning in light-driven nitrogenase-quantum dot biohybrids</h3>
+            <p class="talk-venue">ACS 67th Pentasectional Meeting</p>
+          </article>
+          <article class="talk">
+            <span class="talk-num">Poster Presentation</span>
+            <h3 class="talk-title">Light-driven probing of electron delivery and redox gating in nanocrystal-nitrogenase biohybrids</h3>
+            <p class="talk-venue">American Chemical Society, Fall Meeting 2026</p>
+          </article>
+        </div>
+      </div>
+      <div class="wrap rail-foot"><a href="speaking.html" class="text-link">Invite me to speak</a></div>
+    </div>
+  </section>
+
   <section id="sciart">
-    <div class="wrap reveal">
-      <p class="section-label">Sci-Art &amp; Posters</p>
-      <h2>Science as <em>art</em></h2>
-      <a href="sciart.html" class="text-link"><span>View the gallery</span></a>
+    <div class="wrap">
+      <h2>Science art</h2>
+      <a href="sciart.html" class="text-link">View the gallery</a>
     </div>
     <div class="corridor">
       <div class="sciart-scene" id="sciart-scene" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- ══ PROJECTS ══ -->
-  <section id="projects" class="band tint">
-    <div class="wrap">
-      <div class="head-row reveal">
-        <div>
-          <p class="section-label">Projects</p>
-          <h2>Research &amp; <em>initiatives</em></h2>
-        </div>
-        <a href="projects.html" class="text-link"><span>All projects</span></a>
-      </div>
-      <ul class="rows reveal">
-        <li><a class="row" href="projects.html">
-          <span class="row-key">Flagship</span>
-          <span><span class="row-title">Neural Plasticity &amp; Cognitive Mapping</span><span class="row-sub">Investigating how the brain reorganizes spatial memory networks under stress — combining fMRI data with behavioral paradigms to reveal hidden patterns of neural adaptation.</span></span>
-          <span class="row-tag">Research</span>
-        </a></li>
-        <li><a class="row" href="projects.html">
-          <span class="row-key">Initiative</span>
-          <span><span class="row-title">Visualizing the Invisible</span><span class="row-sub">A public science initiative turning peer-reviewed research into accessible visual narratives — posters, reels, and interactive media.</span></span>
-          <span class="row-tag">Science communication</span>
-        </a></li>
-        <li><a class="row" href="projects.html">
-          <span class="row-key">Platform</span>
-          <span><span class="row-title">The Science Shelf</span><span class="row-sub">Curating science literature, research tools, and educational resources, with monthly reading lists across nanoscience, materials science, and biophysics.</span></span>
-          <span class="row-tag">Knowledge</span>
-        </a></li>
-        <li><a class="row" href="projects.html">
-          <span class="row-key">Workshop</span>
-          <span><span class="row-title">Science Art Bootcamp</span><span class="row-sub">Teaching researchers how to create publication-quality visual abstracts, infographics, and science posters that actually get noticed.</span></span>
-          <span class="row-tag">Education</span>
-        </a></li>
-        <li><a class="row" href="projects.html">
-          <span class="row-key">Network</span>
-          <span><span class="row-title">Early Researcher Network</span><span class="row-sub">A peer support community for students and early-career researchers navigating academia — mentorship, resources, and real talk.</span></span>
-          <span class="row-tag">Community</span>
-        </a></li>
-      </ul>
+  <section id="projects">
+    <div class="wrap"><h2>Projects</h2></div>
+    <div class="stack">
+      <article class="panel">
+        <a href="projects.html">
+          <div class="wrap">
+            <h3 class="panel-title">Quantum Dot Synthesis &amp; Optical Characterisation</h3>
+            <div><p class="panel-desc">Investigating the size-dependent optical properties of semiconductor quantum dots synthesised via colloidal chemistry.</p><span class="panel-go">Read about it</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="panel">
+        <a href="projects.html">
+          <div class="wrap">
+            <h3 class="panel-title">Visualising the Invisible</h3>
+            <div><p class="panel-desc">A public science initiative turning peer-reviewed research into accessible visual narratives — posters, reels, and interactive media that reach beyond the journal page.</p><span class="panel-go">Read about it</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="panel">
+        <a href="projects.html">
+          <div class="wrap">
+            <h3 class="panel-title">The Science Shelf</h3>
+            <div><p class="panel-desc">Monthly curations of the best in science literature, research tools, and educational resources — building a library for curious minds across nanoscience, materials science, and biophysics.</p><span class="panel-go">Read about it</span></div>
+          </div>
+        </a>
+      </article>
+      <article class="panel">
+        <a href="projects.html">
+          <div class="wrap">
+            <h3 class="panel-title">Science Art Bootcamp</h3>
+            <div><p class="panel-desc">Teaching researchers how to create publication-quality visual abstracts, infographics, and science posters.</p><span class="panel-go">Read about it</span></div>
+          </div>
+        </a>
+      </article>
     </div>
   </section>
 
-  <!-- ══ SHOP ══ -->
-  <section id="shop" class="band">
+  <section id="shop">
     <div class="wrap journal">
-      <img class="journal-cover reveal" src="assets/journal-cover.jpg" alt="Cover of Small Promises, Steady Steps: The 75-Day Journal" width="1224" height="1584" loading="lazy">
-      <div class="reveal">
-        <p class="section-label">Journal · Coming soon</p>
-        <h2>Small Promises, <em>Steady Steps</em></h2>
-        <p class="lead">An undated 75-day journal for keeping realistic promises to yourself, without restarts or perfect streaks.</p>
-        <a class="btn-primary" href="mailto:contact@ritikasharma.com?subject=Tell%20me%20when%20the%20journal%20is%20out">Email me to hear first</a>
+      <img class="journal-cover" data-tilt src="assets/journal-cover.jpg" alt="Cover of Small Promises, Steady Steps: The 75-Day Journal" width="1224" height="1584" loading="lazy">
+      <div>
+        <h2>Small Promises, Steady Steps</h2>
+        <p class="lead">An undated 75-day journal for keeping realistic promises to yourself, without restarts or perfect streaks. Coming soon.</p>
+        <div class="actions"><a class="btn-primary" href="mailto:contact@ritikasharma.com?subject=Tell%20me%20when%20the%20journal%20is%20out">Email me to hear first</a></div>
       </div>
     </div>
   </section>
 
-  <!-- ══ SPEAKING ══ -->
-  <section id="speaking" class="band tint">
+  <section id="newsletters">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div>
-          <p class="section-label">Speaking</p>
-          <h2>On stage &amp; <em>on record</em></h2>
-        </div>
-        <a href="speaking.html" class="text-link"><span>Book a talk</span></a>
-      </div>
-      <ul class="rows reveal">
-        <li><div class="row"><span class="row-key">2024</span><span><span class="row-title">TED-Style Talk: Science in the Age of Distraction</span><span class="row-sub">BioComm Global Summit · Bangalore, India</span></span><span class="row-tag">Science communication</span></div></li>
-        <li><div class="row"><span class="row-key">2024</span><span><span class="row-title">The Art of the Visual Abstract</span><span class="row-sub">ResearchGate Academic Conference · Online</span></span><span class="row-tag">Science art</span></div></li>
-        <li><div class="row"><span class="row-key">2023</span><span><span class="row-title">Keynote: Building Science Communities Online</span><span class="row-sub">SciCommIndia · Mumbai</span></span><span class="row-tag">Community building</span></div></li>
-        <li><div class="row"><span class="row-key">2023</span><span><span class="row-title">Panel: Women in Nanoscience Research</span><span class="row-sub">MRS International Conference on Nanoscience</span></span><span class="row-tag">Nanoscience</span></div></li>
-        <li><div class="row"><span class="row-key">2022</span><span><span class="row-title">Workshop: Storytelling for Researchers</span><span class="row-sub">Indian Institute of Science · Bengaluru</span></span><span class="row-tag">Research skills</span></div></li>
-        <li><div class="row"><span class="row-key">2022</span><span><span class="row-title">Talk: Social Media as a Science Tool</span><span class="row-sub">National Science Communicators Meet</span></span><span class="row-tag">Digital science</span></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ══ WRITING ══ -->
-  <section id="newsletters" class="band">
-    <div class="wrap">
-      <div class="head-row reveal">
-        <div>
-          <p class="section-label">Blog · LinkedIn newsletters</p>
-          <h2>Weekly <em>dispatches</em></h2>
-          <p class="lead nl-intro">Five newsletters. Five lenses on science, ambition, and the future. Delivered to your LinkedIn feed — pick the ones that match your obsessions.</p>
-        </div>
-        <div>
-          <a href="writing.html" class="text-link"><span>Visit the blog</span></a>
-          &nbsp;&nbsp;&nbsp;
-          <a href="https://www.youtube.com/@iritikasharma1" class="text-link" target="_blank" rel="noopener"><span>YouTube channel</span></a>
-        </div>
-      </div>
+      <h2>Five newsletters</h2>
+      <p class="lead">One for most days of the week, on LinkedIn.</p>
+      <div class="actions"><a href="writing.html" class="text-link">Blog</a><a href="https://www.youtube.com/@iritikasharma1" class="text-link" target="_blank" rel="noopener">YouTube channel</a></div>
       <!-- Subscriber count store: hidden spans updated by CI workflow -->
       <div class="nl-subs-store" aria-hidden="true">
         <span data-nl="bench-to-brain">—</span>
@@ -421,13 +238,11 @@
     </div>
   </section>
 
-  <!-- ══ CONTACT ══ -->
-  <section id="connect" class="band dark">
+  <section id="connect" data-progress>
+    <div class="wrap"><h2 class="shout">Write to me</h2></div>
     <div class="wrap contact">
-      <div class="reveal">
-        <p class="section-label">Contact</p>
-        <h2>Let's <em>connect.</em></h2>
-        <p class="lead">Whether you're looking for a speaker, a collaborator, a workshop facilitator, or just want to talk science and art — my inbox is open.</p>
+      <div>
+                <p class="lead">For talks, workshops, collaborations or questions about my research.</p>
         <a href="mailto:contact@ritikasharma.com" class="email">contact@ritikasharma.com</a>
         <div class="social">
           <a href="https://www.linkedin.com/in/iritikasharma1/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -436,7 +251,7 @@
           <a href="https://scholar.google.com/citations?user=4iq6z48AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
         </div>
       </div>
-      <form class="contact-form reveal" data-mailto data-subject="Website enquiry">
+      <form class="contact-form" data-mailto data-subject="Website enquiry">
         <div class="field"><label for="c-name">Name</label><input id="c-name" type="text" aria-label="Name" autocomplete="name" required></div>
         <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" aria-label="Email" autocomplete="email" required></div>
         <div class="field full"><label for="c-subject">Subject</label><input id="c-subject" type="text" aria-label="Subject"></div>
@@ -463,17 +278,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/reaction.js"></script>
 <script>
-(function () {
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  items.forEach(function (el) { io.observe(el); });
-})();
-
-  // ── Newsletter Circular Carousel ─────────────────────────
+// ── Newsletter Circular Carousel ─────────────────────────
   (function initNLCarousel() {
     const LI_ICON = '<svg class="nl-cc-li" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
 
@@ -583,7 +391,7 @@
           </div>
           <div class="nl-detail-footer">
             ${/\d/.test(subs) ? `<span class="nl-subs"><strong>${subs}</strong> subscribers</span>` : ""}
-            <a href="${item.url}" class="nl-sub-btn" target="_blank" rel="noopener">Subscribe →</a>
+            <a href="${item.url}" class="nl-sub-btn" target="_blank" rel="noopener">Subscribe</a>
           </div>
         </div>`;
     }

@@ -15,58 +15,7 @@
   <meta name="description" content="Research projects and initiatives by Ritika Sharma.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    @media (prefers-reduced-motion:reduce){ *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
-    .container { max-width:1200px; margin:0 auto; padding:0 2rem; }
-    .section-label { font-size:.7rem; letter-spacing:.25em; text-transform:uppercase; color:var(--accent-text); font-weight:600; margin-bottom:1rem; display:flex; align-items:center; gap:.75rem; }
-    .section-label::before { content:''; display:block; width:32px; height:1px; background:var(--crimson); }
-    .reveal { opacity:0; transform:translateY(30px); }
-
-    .page-hero { padding:10rem 0 5rem; background:var(--bg); position:relative; overflow:hidden; }
-    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(163,28,27,0.088) 0%,transparent 70%); }
-    .page-hero-label { font-size:.7rem; letter-spacing:.35em; text-transform:uppercase; color:var(--accent-text); font-weight:600; margin-bottom:1.5rem; }
-    .page-hero-title { font-family:var(--ff-head); font-size:clamp(3.5rem,8vw,7rem); font-weight:400; line-height:.95; letter-spacing:-.02em; margin-bottom:2rem; }
-    .page-hero-title em { font-style:italic; color:var(--accent-text); }
-    .page-hero-sub { font-size:1.1rem; color:var(--muted); line-height:1.8; max-width:560px; }
-
-    .filters { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:3rem; }
-    .filter-btn { padding:.5rem 1.25rem; border:1px solid var(--border); border-radius:20px; background:transparent; color:var(--muted); font-family:var(--ff-body); font-size:.78rem; letter-spacing:.08em;  transition:all .2s; }
-    .filter-btn.active, .filter-btn:hover { border-color:var(--crimson); color:var(--accent-text); background:rgba(163,28,27,0.11); }
-
-    .projects-main { padding:6rem 0; }
-    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-    .project-card { background:var(--bg-2); border:1px solid var(--border); border-radius:6px; padding:2.25rem;  transition:border-color .3s,transform .2s; position:relative; overflow:hidden; }
-    .project-card::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--crimson),var(--crimson)); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
-    .project-card:hover::after { transform:scaleX(1); }
-    .project-card:hover { border-color:rgba(163,28,27,0.55); transform:translateY(-4px); }
-    .project-card.featured { grid-column:span 2; background:linear-gradient(135deg,var(--bg-2) 0%,rgba(6,17,12,0.3) 100%); }
-    .project-status { display:inline-flex; align-items:center; gap:.4rem; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; font-weight:600; padding:.3rem .75rem; border-radius:20px; margin-bottom:1.25rem; }
-    .status-active { background:rgba(163,28,27,0.22); color:var(--blue); border:1px solid rgba(163,28,27,0.44); }
-    .status-completed { background:rgba(163,28,27,0.22); color:var(--accent-text); border:1px solid rgba(163,28,27,0.44); }
-    .status-ongoing { background:rgba(185,181,174,0.1); color:var(--muted); border:1px solid var(--border); }
-    .status-dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
-    .card-tag { font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; color:var(--blue); font-weight:600; margin-bottom:.75rem; }
-    .card-title { font-family:var(--ff-head); font-size:1.35rem; font-weight:500; color:var(--text); line-height:1.25; margin-bottom:.75rem; }
-    .card-desc { font-size:.9rem; color:var(--muted); line-height:1.7; margin-bottom:1.5rem; }
-    .card-meta { display:flex; flex-wrap:wrap; gap:.5rem; padding-top:1.25rem; border-top:1px solid var(--border); }
-    .meta-tag { font-size:.65rem; letter-spacing:.08em; text-transform:uppercase; padding:.25rem .6rem; border:1px solid var(--border); color:var(--muted); border-radius:2px; }
-    .card-arrow { display:inline-flex; align-items:center; gap:.5rem; color:var(--accent-text); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; margin-top:1.25rem; transition:gap .2s;  }
-    .card-arrow:hover { gap:.75rem; }
-    .card-arrow svg { width:14px; height:14px; stroke:currentColor; }
-
-    .collab-band { background:var(--bg-1); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:5rem 0; text-align:center; }
-    .collab-band h2 { font-family:var(--ff-head); font-size:clamp(2rem,4vw,3rem); margin-bottom:1rem; }
-    .collab-band h2 em { font-style:italic; color:var(--accent-text); }
-    .collab-band p { color:var(--muted); max-width:500px; margin:.75rem auto 2rem; }
-
-    @media (max-width:900px) {
-      .projects-grid { grid-template-columns:1fr; }
-      .project-card.featured { grid-column:auto; }
-    }
-    .chev { width: 9px; height: 9px; margin-top: 1px; transition: transform .22s; opacity: .4; flex-shrink: 0; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -92,34 +41,27 @@
     </li>
     <li><a href="adapt.html">Book</a></li>
     <li><a href="index.html#shop">Shop</a></li>
-    <li class="nav-mobile-only"><a href="index.html#connect">Let's Connect</a></li>
+    <li class="nav-mobile-only"><a href="index.html#connect">Contact</a></li>
   </ul>
-  <a href="index.html#connect" class="nav-cta">Let's Connect</a>
+  <a href="index.html#connect" class="nav-cta">Contact</a>
   <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 
 <section class="page-hero">
   <div class="container">
-    <p class="page-hero-label reveal">Work</p>
-    <h1 class="page-hero-title reveal">Projects &amp;<br><em>initiatives.</em></h1>
-    <p class="page-hero-sub reveal">Research programs, science communication projects, and community initiatives — all built around the belief that great ideas deserve great execution.</p>
+    <h1 class="page-hero-title" data-letters>Projects</h1>
+    <p class="page-hero-sub">Research, science communication and community projects.</p>
   </div>
 </section>
 
 <section class="projects-main">
   <div class="container">
-    <div class="filters reveal">
-      <button class="filter-btn active">All</button>
-      <button class="filter-btn">Research</button>
-      <button class="filter-btn">Science Comm</button>
-      <button class="filter-btn">Education</button>
-      <button class="filter-btn">Community</button>
-    </div>
+    
 
     <div class="projects-grid">
 
-      <div class="project-card featured reveal">
-        <span class="project-status status-active"><span class="status-dot"></span>Active</span>
+      <div class="project-card featured">
+        <span class="project-status status-active">Active</span>
         <div class="card-tag">Flagship Research</div>
         <h3 class="card-title">Quantum Dot Synthesis &amp; Optical Characterisation</h3>
         <p class="card-desc">Investigating the size-dependent optical properties of semiconductor quantum dots synthesised via colloidal chemistry. The project focuses on tuning emission wavelengths for bioimaging applications and developing rapid characterisation protocols using UV-Vis and fluorescence spectroscopy. Current phase involves systematic surface passivation studies to improve photoluminescence quantum yield.</p>
@@ -129,11 +71,11 @@
           <span class="meta-tag">Spectroscopy</span>
           <span class="meta-tag">Bioimaging</span>
         </div>
-        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Quantum%20Dot%20Synthesis" class="card-arrow">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Quantum%20Dot%20Synthesis" class="card-arrow">Ask about this</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-active"><span class="status-dot"></span>Active</span>
+      <div class="project-card">
+        <span class="project-status status-active">Active</span>
         <div class="card-tag">Science Communication</div>
         <h3 class="card-title">Visualising the Invisible</h3>
         <p class="card-desc">A public science initiative turning peer-reviewed research into accessible visual narratives — posters, reels, and interactive media that reach beyond the journal page.</p>
@@ -142,11 +84,11 @@
           <span class="meta-tag">Social Media</span>
           <span class="meta-tag">Education</span>
         </div>
-        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Visualising%20the%20Invisible" class="card-arrow">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Visualising%20the%20Invisible" class="card-arrow">Ask about this</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-active"><span class="status-dot"></span>Active</span>
+      <div class="project-card">
+        <span class="project-status status-active">Active</span>
         <div class="card-tag">Knowledge Platform</div>
         <h3 class="card-title">The Science Shelf</h3>
         <p class="card-desc">Monthly curations of the best in science literature, research tools, and educational resources — building a library for curious minds across nanoscience, materials science, and biophysics.</p>
@@ -154,11 +96,11 @@
           <span class="meta-tag">Curation</span>
           <span class="meta-tag">Community</span>
         </div>
-        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20The%20Science%20Shelf" class="card-arrow">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20The%20Science%20Shelf" class="card-arrow">Ask about this</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-active"><span class="status-dot"></span>Active</span>
+      <div class="project-card">
+        <span class="project-status status-active">Active</span>
         <div class="card-tag">Workshop Series</div>
         <h3 class="card-title">Science Art Bootcamp</h3>
         <p class="card-desc">Teaching researchers how to create publication-quality visual abstracts, infographics, and science posters. Delivered online and in-person, with 400+ researchers trained to date.</p>
@@ -167,11 +109,11 @@
           <span class="meta-tag">Design</span>
           <span class="meta-tag">Workshop</span>
         </div>
-        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Science%20Art%20Bootcamp" class="card-arrow">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Science%20Art%20Bootcamp" class="card-arrow">Ask about this</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-active"><span class="status-dot"></span>Active</span>
+      <div class="project-card">
+        <span class="project-status status-active">Active</span>
         <div class="card-tag">Community</div>
         <h3 class="card-title">Early Researcher Network</h3>
         <p class="card-desc">A peer support community for students and early-career researchers navigating academia — mentorship, resources, and real talk about building a career in science.</p>
@@ -179,11 +121,11 @@
           <span class="meta-tag">Mentorship</span>
           <span class="meta-tag">Community</span>
         </div>
-        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Early%20Researcher%20Network" class="card-arrow">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Early%20Researcher%20Network" class="card-arrow">Ask about this</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-completed"><span class="status-dot"></span>Completed</span>
+      <div class="project-card">
+        <span class="project-status status-completed">Completed</span>
         <div class="card-tag">Research</div>
         <h3 class="card-title">Nanoparticle Surface Functionalisation Study</h3>
         <p class="card-desc">A systematic study of surface ligand effects on colloidal stability and cellular uptake of gold nanoparticles. Published findings in ACS Nano, 2022.</p>
@@ -191,11 +133,11 @@
           <span class="meta-tag">Gold NPs</span>
           <span class="meta-tag">ACS Nano</span>
         </div>
-        <a href="publications.html" class="card-arrow">See Publication <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="publications.html" class="card-arrow">See Publication</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-ongoing"><span class="status-dot"></span>Ongoing</span>
+      <div class="project-card">
+        <span class="project-status status-ongoing">Ongoing</span>
         <div class="card-tag">Science Communication</div>
         <h3 class="card-title">100 Days of Nanoscience</h3>
         <p class="card-desc">A daily social media series breaking down one concept from nanoscience into a single, beautifully designed card. Garnered 50K+ impressions across platforms.</p>
@@ -203,11 +145,11 @@
           <span class="meta-tag">Social Media</span>
           <span class="meta-tag">Design</span>
         </div>
-        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20100%20Days%20of%20Nanoscience" class="card-arrow">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20100%20Days%20of%20Nanoscience" class="card-arrow">Ask about this</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-completed"><span class="status-dot"></span>Completed</span>
+      <div class="project-card">
+        <span class="project-status status-completed">Completed</span>
         <div class="card-tag">Education</div>
         <h3 class="card-title">NanoExplained — YouTube Series</h3>
         <p class="card-desc">A 12-episode explainer series on YouTube covering foundational nanoscience concepts for undergraduate students and science enthusiasts. 80K+ total views.</p>
@@ -215,11 +157,11 @@
           <span class="meta-tag">YouTube</span>
           <span class="meta-tag">Education</span>
         </div>
-        <a href="https://www.youtube.com/@iritikasharma1" class="card-arrow" target="_blank" rel="noopener">Visit the YouTube channel <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="https://www.youtube.com/@iritikasharma1" class="card-arrow" target="_blank" rel="noopener">Visit the YouTube channel</a>
       </div>
 
-      <div class="project-card reveal">
-        <span class="project-status status-ongoing"><span class="status-dot"></span>Ongoing</span>
+      <div class="project-card">
+        <span class="project-status status-ongoing">Ongoing</span>
         <div class="card-tag">Outreach</div>
         <h3 class="card-title">Women in Nanoscience Initiative</h3>
         <p class="card-desc">Spotlighting women researchers across India working in nano and materials science — interviews, profiles, and a growing open-access directory of role models.</p>
@@ -227,7 +169,7 @@
           <span class="meta-tag">DEI</span>
           <span class="meta-tag">Outreach</span>
         </div>
-        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Women%20in%20Nanoscience%20Initiative" class="card-arrow">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a href="mailto:contact@ritikasharma.com?subject=About%3A%20Women%20in%20Nanoscience%20Initiative" class="card-arrow">Ask about this</a>
       </div>
 
     </div>
@@ -236,9 +178,9 @@
 
 <section class="collab-band">
   <div class="container">
-    <h2 class="reveal">Have a <em>collaboration</em> in mind?</h2>
-    <p class="reveal">I'm open to research partnerships, science communication collaborations, workshop invitations, and community projects.</p>
-    <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <h2>Have a collaboration in mind?</h2>
+    <p>I'm open to research partnerships, science communication collaborations, workshop invitations, and community projects.</p>
+    <div>
       <a href="index.html#connect" class="btn-primary">Get in Touch</a>
       <a href="publications.html" class="btn-outline">View Publications</a>
     </div>
@@ -258,14 +200,9 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script>
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray('.reveal').forEach(el=>{ gsap.to(el,{ opacity:1, y:0, duration:.9, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 88%', toggleActions:'play none none none' } }); });
-  // Filter buttons (visual only)
-  document.querySelectorAll('.filter-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }); });
 </script>
 <script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

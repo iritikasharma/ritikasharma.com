@@ -15,103 +15,7 @@
   <meta name="description" content="Science art, visual abstracts, and research posters by Ritika Sharma.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    @media (prefers-reduced-motion:reduce){ *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
-    .container { max-width:1200px; margin:0 auto; padding:0 2rem; }
-    .reveal { opacity:0; transform:translateY(30px); }
-
-    .page-hero { padding:10rem 0 5rem; background:var(--bg); position:relative; overflow:hidden; }
-    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(163,28,27,0.11) 0%,transparent 60%); }
-    .page-hero-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
-    .page-hero-label { font-size:.7rem; letter-spacing:.35em; text-transform:uppercase; color:var(--accent-text); font-weight:600; margin-bottom:1.5rem; }
-    .page-hero-title { font-family:var(--ff-head); font-size:clamp(3rem,7vw,6rem); font-weight:400; line-height:.95; letter-spacing:-.02em; margin-bottom:2rem; }
-    .page-hero-title em { font-style:italic; color:var(--accent-text); }
-    .page-hero-sub { font-size:1rem; color:var(--muted); line-height:1.8; }
-    .hero-art-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
-    .hero-art-item { border-radius:4px; overflow:hidden; border:1px solid var(--border); }
-    .hero-art-item.tall { grid-row:span 2; }
-    .art-thumb { aspect-ratio:1; }
-    .art-thumb.tall { aspect-ratio:auto; height:100%; min-height:200px; }
-
-    .gallery-section { padding:5rem 0; }
-    .gallery-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:3rem; }
-    .filters { display:flex; gap:.5rem; flex-wrap:wrap; }
-    .filter-btn { padding:.45rem 1.1rem; border:1px solid var(--border); border-radius:20px; background:transparent; color:var(--muted); font-family:var(--ff-body); font-size:.75rem;  transition:all .2s; }
-    .filter-btn.active, .filter-btn:hover { border-color:var(--crimson); color:var(--accent-text); }
-
-    .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
-    .g-item { position:relative; overflow:hidden; border-radius:6px; background:var(--bg-2); border:1px solid var(--border);  }
-    .g-item.wide { grid-column:span 2; }
-    .g-item.tall { grid-row:span 2; }
-    .g-item.large { grid-column:span 2; grid-row:span 2; }
-    .g-thumb { width:100%; height:100%; min-height:220px; display:flex; align-items:center; justify-content:center; }
-    .g-item.tall .g-thumb { min-height:460px; }
-    .g-item.large .g-thumb { min-height:460px; }
-    .g-item.wide .g-thumb { min-height:220px; }
-    .g-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(6,17,12,0.95) 0%,transparent 55%); opacity:0; transition:opacity .3s; display:flex; align-items:flex-end; padding:1.5rem; }
-    .g-item:hover .g-overlay { opacity:1; }
-    .g-info { transform:translateY(8px); transition:transform .3s; }
-    .g-item:hover .g-info { transform:translateY(0); }
-    .g-type { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent-text); font-weight:600; margin-bottom:.35rem; }
-    .g-title { font-family:var(--ff-head); font-size:1rem; color:var(--text); line-height:1.3; }
-    .g-year { font-size:.75rem; color:var(--muted); margin-top:.25rem; }
-    .g-zoom { position:absolute; top:1rem; right:1rem; width:34px; height:34px; border-radius:50%; background:rgba(6,17,12,0.7); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(.8); transition:opacity .3s,transform .3s; }
-    .g-item:hover .g-zoom { opacity:1; transform:scale(1); }
-    .g-zoom svg { width:14px; height:14px; stroke:var(--text); }
-    .c1 { background:linear-gradient(135deg,var(--surface),var(--surface)); }
-    .c2 { background:linear-gradient(135deg,var(--forest),var(--surface)); }
-    .c3 { background:linear-gradient(135deg,var(--forest),var(--surface)); }
-    .c4 { background:linear-gradient(135deg,var(--forest),var(--surface)); }
-    .c5 { background:linear-gradient(135deg,var(--forest),var(--surface)); }
-    .c6 { background:linear-gradient(135deg,var(--forest),var(--surface)); }
-    .c7 { background:linear-gradient(135deg,var(--forest),var(--surface)); }
-    .c8 { background:linear-gradient(135deg,var(--forest),var(--surface)); }
-    .c9 { background:linear-gradient(135deg,var(--forest),var(--forest)); }
-
-    .about-art { background:var(--bg-1); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:6rem 0; }
-    .about-art-inner { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
-    .about-art h2 { font-family:var(--ff-head); font-size:clamp(2rem,4vw,3.2rem); margin-bottom:1.25rem; }
-    .about-art h2 em { font-style:italic; color:var(--accent-text); }
-    .about-art p { color:var(--muted); font-size:1rem; line-height:1.8; margin-bottom:1rem; }
-    .about-art strong { color:var(--text); font-weight:500; }
-    .process-steps { display:flex; flex-direction:column; gap:1.25rem; margin-top:2rem; }
-    .process-step { display:flex; gap:1.25rem; align-items:flex-start; }
-    .step-num { font-family:var(--ff-head); font-size:2rem; color:rgba(163,28,27,0.3); font-style:italic; line-height:1; min-width:2.5rem; }
-    .step-title { font-size:.9rem; color:var(--text); font-weight:500; margin-bottom:.25rem; }
-    .step-desc { font-size:.82rem; color:var(--muted); line-height:1.6; }
-    .commissions-box { background:var(--bg-2); border:1px solid var(--border); border-radius:6px; padding:2.5rem; }
-    .commissions-box h3 { font-family:var(--ff-head); font-size:1.5rem; margin-bottom:1rem; }
-    .commissions-box h3 em { font-style:italic; color:var(--accent-text); }
-    .commissions-box p { color:var(--muted); font-size:.9rem; line-height:1.75; margin-bottom:1.5rem; }
-    .commissions-list { display:flex; flex-direction:column; gap:.6rem; margin-bottom:1.75rem; }
-    .commission-item { display:flex; gap:.75rem; align-items:center; font-size:.85rem; color:var(--muted); }
-    .commission-item::before { content:''; width:4px; height:4px; border-radius:50%; background:var(--crimson); flex-shrink:0; }
-
-    .cta-band { padding:5rem 0; text-align:center; border-top:1px solid var(--border); }
-    .cta-band h2 { font-family:var(--ff-head); font-size:clamp(2rem,4vw,3rem); margin-bottom:1rem; }
-    .cta-band h2 em { font-style:italic; color:var(--accent-text); }
-
-    @media (max-width:900px) {
-      .page-hero-inner { grid-template-columns:1fr; }
-      .gallery-grid { grid-template-columns:1fr 1fr; }
-      .g-item.wide, .g-item.large { grid-column:span 2; }
-      .g-item.tall, .g-item.large { grid-row:auto; }
-      .about-art-inner { grid-template-columns:1fr; gap:3rem; }
-    }
-    @media (max-width:600px) {
-      .gallery-grid { grid-template-columns:1fr; }
-      .g-item.wide, .g-item.large { grid-column:auto; }
-    }
-    .chev { width: 9px; height: 9px; margin-top: 1px; transition: transform .22s; opacity: .4; flex-shrink: 0; }
-      /* captions sit on an onyx scrim */
-    .g-title { color:var(--text); }
-    .g-type { color:var(--accent-text); }
-    .g-year { color:rgba(243,240,234,0.76); }
-    .step-num { color:var(--accent-text); }
-    .g-item:focus-within .g-overlay { opacity:1; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -137,9 +41,9 @@
     </li>
     <li><a href="adapt.html">Book</a></li>
     <li><a href="index.html#shop">Shop</a></li>
-    <li class="nav-mobile-only"><a href="index.html#connect">Let's Connect</a></li>
+    <li class="nav-mobile-only"><a href="index.html#connect">Contact</a></li>
   </ul>
-  <a href="index.html#connect" class="nav-cta">Let's Connect</a>
+  <a href="index.html#connect" class="nav-cta">Contact</a>
   <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 
@@ -147,15 +51,10 @@
   <div class="container">
     <div class="page-hero-inner">
       <div>
-        <p class="page-hero-label reveal">Sci-Art &amp; Posters</p>
-        <h1 class="page-hero-title reveal">Science<br>as <em>art.</em></h1>
-        <p class="page-hero-sub reveal">Where the electron microscope meets the paintbrush — visual abstracts, research posters, and original digital art made from the stuff of nanoscience.</p>
+        <h1 class="page-hero-title" data-letters>Science art</h1>
+        <p class="page-hero-sub">Visual abstracts, research posters, infographics and digital art.</p>
       </div>
-      <div class="hero-art-grid reveal">
-        <div class="hero-art-item tall"><div class="art-thumb tall c1"></div></div>
-        <div class="hero-art-item"><div class="art-thumb c2"></div></div>
-        <div class="hero-art-item"><div class="art-thumb c3"></div></div>
-      </div>
+      
     </div>
   </div>
 </section>
@@ -163,19 +62,15 @@
 <section class="gallery-section">
   <div class="container">
     <div class="gallery-header">
-      <div class="filters reveal">
-        <button class="filter-btn active">All</button>
-        <button class="filter-btn">Digital Art</button>
-        <button class="filter-btn">Research Posters</button>
-        <button class="filter-btn">Visual Abstracts</button>
-        <button class="filter-btn">Infographics</button>
-      </div>
+      
     </div>
 
+    <h2>Selected pieces</h2>
+    <!-- To show artwork, put an <img> inside its "g-thumb" div. -->
     <div class="gallery-grid">
 
-      <div class="g-item large c1 reveal">
-        <div class="g-thumb large"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info">
             <div class="g-type">Digital Art</div>
@@ -183,71 +78,62 @@
             <div class="g-year">2024</div>
           </div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item c2 reveal">
-        <div class="g-thumb c2"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Visual Abstract</div><div class="g-title">Quantum Dot Photoluminescence</div><div class="g-year">ACS Nano · 2024</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item c3 reveal">
-        <div class="g-thumb c3"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Research Poster</div><div class="g-title">Nanostructure Mapping via TEM</div><div class="g-year">MRS Spring · 2024</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item wide c4 reveal">
-        <div class="g-thumb wide c4"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Infographic</div><div class="g-title">The Nano Scale: From Atoms to Applications</div><div class="g-year">2024</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item tall c5 reveal">
-        <div class="g-thumb tall c5"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Digital Art</div><div class="g-title">Surface Waves — Plasmonic Resonance Series</div><div class="g-year">2023</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item c6 reveal">
-        <div class="g-thumb c6"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Visual Abstract</div><div class="g-title">Gold Nanoparticle Surface Ligands</div><div class="g-year">Nanoscale · 2023</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item c7 reveal">
-        <div class="g-thumb c7"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Research Poster</div><div class="g-title">Photocatalysis Under Visible Light</div><div class="g-year">ICONN · 2023</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item wide c8 reveal">
-        <div class="g-thumb wide c8"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Digital Art</div><div class="g-title">Carbon Allotropes — A Visual Taxonomy</div><div class="g-year">2022</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
-      <div class="g-item c9 reveal">
-        <div class="g-thumb c9"></div>
+      <div class="g-item">
+        <div class="g-thumb"></div>
         <div class="g-overlay">
           <div class="g-info"><div class="g-type">Infographic</div><div class="g-title">How Biosensors Work</div><div class="g-year">2022</div></div>
         </div>
-        <div class="g-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
       </div>
 
     </div>
@@ -257,9 +143,8 @@
 <section class="about-art">
   <div class="container">
     <div class="about-art-inner">
-      <div class="reveal">
-        <div style="font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent-text);font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;"><span style="display:block;width:32px;height:1px;background:var(--crimson);"></span>The Process</div>
-        <h2>Art born from <em>data</em></h2>
+      <div>
+        <h2>How I work</h2>
         <p>Every piece starts in the lab — with real experimental data, microscope images, or published research. I translate the raw material of science into visual language that communicates <strong>without requiring a PhD to appreciate.</strong></p>
         <p>Science art isn't decoration. It's a communication tool, a teaching aid, and an invitation for the curious.</p>
         <div class="process-steps">
@@ -281,8 +166,8 @@
           </div>
         </div>
       </div>
-      <div class="commissions-box reveal">
-        <h3>Commission a <em>piece</em></h3>
+      <div class="commissions-box">
+        <h3>Commissions</h3>
         <p>I take on limited commissions for visual abstracts, research posters, and bespoke science art. If you have research worth visualising, let's make it beautiful.</p>
         <div class="commissions-list">
           <div class="commission-item">Visual Abstracts for journal submissions</div>
@@ -297,13 +182,13 @@
   </div>
 </section>
 
-<section class="cta-band">
+<section>
   <div class="container">
-    <h2 class="reveal">Want to learn to <em>make your own?</em></h2>
-    <p class="reveal" style="color:var(--muted);max-width:500px;margin:.75rem auto 2rem;">My Science Art Bootcamp teaches researchers to create stunning visual abstracts and posters from scratch.</p>
-    <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="projects.html" class="btn-primary">View the Bootcamp</a>
-      <a href="speaking.html" class="btn-outline">Workshop Enquiry</a>
+    <h2>Workshops</h2>
+    <p class="lead">My Science Art Bootcamp teaches researchers to make visual abstracts and posters.</p>
+    <div class="actions">
+      <a href="projects.html" class="text-link">About the bootcamp</a>
+      <a href="speaking.html#booking" class="text-link">Ask about a workshop</a>
     </div>
   </div>
 </section>
@@ -321,13 +206,9 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script>
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray('.reveal').forEach(el=>{ gsap.to(el,{ opacity:1, y:0, duration:.9, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 88%', toggleActions:'play none none none' } }); });
-  document.querySelectorAll('.filter-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }); });
 </script>
 <script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>
