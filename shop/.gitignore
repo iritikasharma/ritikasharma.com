@@ -1,0 +1,5 @@
+# Only the free sample may ever be committed. Full editions live with the checkout provider.
+*.pdf
+!downloads/small-promises-free-starter.pdf
+*.zip
+.env*

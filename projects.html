@@ -168,7 +168,14 @@
     }
     .dd-sep { border: none; border-top: 1px solid var(--border); margin: .5rem 0; }
     @media (max-width: 900px) { .nav-dropdown-menu { display: none; } }
-</style>
+    /* Eight nav items: tighten between the hamburger breakpoint and wide desktop. */
+    @media (min-width: 901px) and (max-width: 1240px) {
+      #navbar { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .nav-links { gap: .8rem; }
+      .nav-links a { font-size: .7rem; letter-spacing: .05em; white-space: nowrap; }
+      .nav-cta { padding-left: .7rem; padding-right: .7rem; white-space: nowrap; }
+    }
+  </style>
 </head>
 <body>
 <div id="cursor-dot"></div>
@@ -219,6 +226,7 @@
       </ul>
     </li>
     <li><a href="adapt.html">Book</a></li>
+    <li><a href="https://shop.ritikasharma.com/">Shop</a></li>
   </ul>
   <a href="index.html#connect" class="nav-cta">Let's Connect</a>
   <div class="theme-switcher" id="themeSwitcher">

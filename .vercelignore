@@ -1,0 +1,2 @@
+# The storefront deploys separately; keep it out of the main site.
+/shop
