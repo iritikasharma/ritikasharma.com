@@ -40,4 +40,4 @@ Payment Link does not send a file, so Stripe needs a separate delivery step.
 - [ ] Set both JSON-LD offers in `journal/index.html` to `https://schema.org/InStock`
 - [ ] Remove `noindex` (both pages and `_headers`) and allow crawling in `robots.txt`
 - [ ] `node shop/check.mjs` passes
-- [ ] Add the DNS record for `shop`, then merge the main-site "Shop" nav link
+- [ ] Add the DNS record for `shop`, then point the main-site "Shop" nav link (`index.html#shop` / `#shop` in all eight pages) to `https://shop.ritikasharma.com/`

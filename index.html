@@ -10,2170 +10,491 @@
     gtag('config', 'G-7P2XWWWSZB');
   </script>
   <meta charset="UTF-8">
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('rs-theme')||'dark');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ritika Sharma</title>
+  <title>Ritika Sharma — Researcher, Sci-Artist, Speaker</title>
   <meta name="description" content="Ritika Sharma — Researcher, Sci-Artist, Speaker & Creator">
+  <meta name="theme-color" content="#171717">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
-    /* ── Reset & Base ─────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+    .band { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
+    .tint, .dark { background: var(--forest); }
 
-    :root {
-      --bg:        #0a0a0a;
-      --bg-1:      #111111;
-      --bg-2:      #161616;
-      --text:      #f5f0e8;
-      --muted:     #8a8070;
-      --blue:      #4a9eff;
-      --blue-dim:  #1a3a5c;
-      --gold:      #d4af37;
-      --gold-dim:  #3a2e0a;
-      --border:    rgba(245,240,232,0.08);
-      --glass:     rgba(245,240,232,0.04);
-      --ff-head:   'Playfair Display', Georgia, serif;
-      --ff-body:   'Inter', system-ui, sans-serif;
+    h1, h2, h3 { font-family: var(--ff-head); font-weight: 500; }
+    h2 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04; text-wrap: balance; }
+    h2 em { font-style: italic; color:var(--accent-text); }
+    .dark h2 em { color:var(--accent-text); }
+    .section-label { margin-bottom: 1.1rem; }
+    .lead { font-size: 1.1rem; color:var(--muted); max-width: 58ch; }
+    .dark .lead { color:rgba(243,240,234,0.76); }
+    .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 3rem; }
+    .text-link {
+      display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color:var(--text);
+      font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
     }
+    .text-link span { border-bottom:1px solid var(--crimson); padding-bottom: 3px; }
+    .text-link:hover { color:var(--accent-text); }
+    .dark .text-link { color:var(--text); }
+    .dark .text-link:hover { color:var(--accent-text); }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
 
-    html { scroll-behavior: smooth; font-size: 16px; }
+    /* ── Hero ─────────────────────────────── */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; min-height: min(100svh, 880px); padding-top: calc(76px + 3rem); padding-bottom: 3rem; }
+    .hero h1 { font-size: clamp(4rem, 10.5vw, 9rem); line-height: .9; letter-spacing: -.015em; margin: 1.25rem 0 2rem; }
+    .hero h1 span { display: block; }
+    .hero h1 span + span { font-style: italic; padding-left: .6em; }
+    .hero-tagline { font-size: 1.15rem; color:var(--muted); max-width: 44ch; }
+    .hero-tagline strong { color:var(--text); font-weight: 700; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+    .portrait { position: relative; justify-self: end; width: 100%; max-width: 440px; }
+    .portrait::before { content: ""; position: absolute; inset: -14px -14px 14px 14px; border:1px solid var(--crimson); border-radius:999px 999px 0 0; }
+    .portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5.3; object-fit: cover; object-position: 50% 12%; border-radius:999px 999px 0 0; }
+    .portrait figcaption { margin-top: 1.9rem; font-family: var(--ff-head); font-style: italic; font-size: 1.15rem; color:var(--muted); text-align: right; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--ff-body);
-      font-weight: 400;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    @media (hover: hover) { body { cursor: none; } }
+    /* ── Stats ────────────────────────────── */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+    .stats > div { padding: 2.75rem 1rem; }
+    .stats > div + div { border-left:1px solid var(--line); }
+    .stat-num { font-family: var(--ff-head); font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; color:var(--accent-text); }
+    .stat-label { margin-top: .6rem; font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color:rgba(243,240,234,0.72); }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
+    /* ── About ────────────────────────────── */
+    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+    .about-copy p { font-family: var(--ff-head); font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.38; margin-bottom: 1.5rem; }
+    .about-copy p + p { font-family: var(--ff-body); font-size: 1.05rem; line-height: 1.75; color:var(--muted); max-width: 60ch; }
 
-    /* ── Skip link ───────────────────────────────────── */
-    .skip-link {
-      position: fixed; top: 1rem; left: 1rem; z-index: 9999;
-      padding: 0.6rem 1.2rem; background: var(--gold); color: var(--bg);
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; text-decoration: none; border-radius: 2px;
-      opacity: 0; pointer-events: none; transform: translateY(-4px);
-      transition: opacity 150ms, transform 150ms;
-    }
-    .skip-link:focus { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    /* ── Research ─────────────────────────── */
+    .feature { background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--crimson); padding: clamp(1.75rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .feature h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; max-width: 30ch; margin-bottom: .9rem; }
+    .feature p { color:var(--muted); font-size: .92rem; margin-bottom: 1.75rem; }
+    .rows { list-style: none; border-top:1px solid var(--line-strong); }
+    .rows li { border-bottom:1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline; padding: 1.6rem .25rem; color:inherit; text-decoration: none; transition: background .2s, padding .2s; }
+    a.row:hover { background:var(--surface); padding-left: 1rem; padding-right: 1rem; }
+    .row-key { font-family: var(--ff-head); font-style: italic; font-size: 1.15rem; color:var(--accent-text); }
+    .row-title { display: block; font-family: var(--ff-head); font-size: 1.45rem; line-height: 1.25; }
+    .row-sub { display: block; margin-top: .35rem; font-size: .88rem; color:var(--muted); max-width: 70ch; }
+    .row-tag { font-size: .66rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color:var(--muted); white-space: nowrap; }
 
-    /* ── Custom Cursor ───────────────────────────────── */
-    #cursor-dot {
-      position: fixed; top: 0; left: 0; z-index: 9999;
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--gold);
-      pointer-events: none;
-      transform: translate(-50%,-50%);
-      transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
-      box-shadow: 0 0 12px var(--gold), 0 0 24px rgba(212,175,55,0.4);
-    }
-    #cursor-ring {
-      position: fixed; top: 0; left: 0; z-index: 9998;
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid rgba(212,175,55,0.4);
-      pointer-events: none;
-      transform: translate(-50%,-50%);
-      transition: transform 0.18s cubic-bezier(.25,.46,.45,.94), width 0.3s, height 0.3s, border-color 0.3s;
-    }
-    body.cursor-hover #cursor-dot { width: 12px; height: 12px; background: var(--blue); box-shadow: 0 0 16px var(--blue); }
-    body.cursor-hover #cursor-ring { width: 52px; height: 52px; border-color: rgba(74,158,255,0.5); }
-
-    /* ── Navbar ──────────────────────────────────────── */
-    #navbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-      padding: 1.5rem 3rem;
-      display: flex; align-items: center; justify-content: space-between;
-      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
-    }
-    #navbar.scrolled {
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 1rem 3rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo img { height: 40px; filter: invert(1); opacity: 0.9; transition: opacity 0.2s; }
-    .nav-logo img:hover { opacity: 1; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.8rem;
-      letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
-      transition: color 150ms cubic-bezier(0.4,0,0.2,1); cursor: none;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
-    .nav-cta {
-      padding: 0.5rem 1.4rem; border: 1px solid var(--gold);
-      color: var(--gold); background: transparent; border-radius: 2px;
-      font-family: var(--ff-body); font-size: 0.75rem; letter-spacing: 0.12em;
-      text-transform: uppercase; cursor: none;
-      transition: background 200ms cubic-bezier(0.4,0,0.2,1), color 200ms cubic-bezier(0.4,0,0.2,1);
-    }
-    .nav-cta:hover { background: var(--gold); color: var(--bg); }
-    .nav-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .nav-hamburger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; min-width: 44px; min-height: 44px;
-      align-items: center; justify-content: center;
-      background: none; border: none; padding: 10px; margin: -10px;
-    }
-    .nav-hamburger span { width: 24px; height: 1px; background: var(--text); transition: transform 300ms cubic-bezier(0.4,0,0.2,1), opacity 200ms; display: block; }
-
-    /* ── Sections shared ─────────────────────────────── */
-    section { position: relative; overflow: hidden; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    .section-label {
-      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--gold); font-weight: 600; margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .section-label::before {
-      content: ''; display: block; width: 32px; height: 1px; background: var(--gold);
-    }
-    .section-title {
-      font-family: var(--ff-head); font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 500; line-height: 1.1; color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-    .section-title em { font-style: italic; color: var(--gold); }
-    .reveal { opacity: 0; transform: translateY(24px); }
-
-    /* ── Hero ────────────────────────────────────────── */
-    #hero {
-      width: 100%; height: 100vh; position: relative;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-    }
-    #hero-canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
-    }
-    .hero-content {
-      position: relative; z-index: 2; text-align: center;
-      padding: 0 2rem; max-width: 900px;
-    }
-    .hero-eyebrow {
-      font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1.5rem; opacity: 0;
-      font-weight: 500;
-    }
-    .hero-name {
-      font-family: var(--ff-head);
-      font-size: clamp(4rem, 10vw, 9rem);
-      font-weight: 400; line-height: 0.95;
-      letter-spacing: -0.02em; color: var(--text);
-      opacity: 0; margin-bottom: 2rem;
-    }
-    .hero-name .line { display: block; overflow: hidden; }
-    .hero-name .line span { display: inline-block; }
-    .hero-tagline {
-      font-size: clamp(0.9rem, 1.5vw, 1.1rem); color: var(--muted);
-      font-weight: 300; line-height: 1.8; max-width: 560px; margin: 0 auto 3rem;
-      opacity: 0;
-    }
-    .hero-tagline strong { color: var(--text); font-weight: 400; }
-    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; opacity: 0; }
-    .btn-primary {
-      padding: 0.85rem 2.2rem; background: var(--gold); color: var(--bg);
-      font-family: var(--ff-body); font-size: 0.8rem; letter-spacing: 0.12em;
-      text-transform: uppercase; font-weight: 600; border: none;
-      cursor: none; text-decoration: none; display: inline-block;
-      transition: background 220ms cubic-bezier(0.4,0,0.2,1), transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1);
-      border-radius: 2px; min-height: 44px; display: inline-flex; align-items: center;
-    }
-    .btn-primary:hover { background: #e8c84a; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(212,175,55,0.3); }
-    .btn-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .btn-outline {
-      padding: 0.85rem 2.2rem; background: transparent;
-      border: 1px solid var(--border); color: var(--text);
-      font-family: var(--ff-body); font-size: 0.8rem; letter-spacing: 0.12em;
-      text-transform: uppercase; font-weight: 500; cursor: none; text-decoration: none;
-      display: inline-flex; align-items: center;
-      transition: border-color 220ms cubic-bezier(0.4,0,0.2,1), background 220ms cubic-bezier(0.4,0,0.2,1);
-      border-radius: 2px; min-height: 44px;
-    }
-    .btn-outline:hover { border-color: var(--text); background: var(--glass); }
-    .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    /* ── Liquid Glass Button ─────────────────────────── */
-    .btn-liquid {
-      position: relative;
-      border-radius: 9999px !important;
-      border: none !important;
-      background: transparent !important;
-      overflow: visible;
-      isolation: isolate;
-    }
-    .btn-liquid::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      z-index: -1;
-      pointer-events: none;
-      backdrop-filter: blur(10px) saturate(1.6);
-      -webkit-backdrop-filter: blur(10px) saturate(1.6);
-      box-shadow:
-        0 0 8px rgba(0,0,0,0.03),
-        0 2px 6px rgba(0,0,0,0.08),
-        inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09),
-        inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85),
-        inset 1px 1px 1px -0.5px rgba(255,255,255,0.6),
-        inset -1px -1px 1px -0.5px rgba(255,255,255,0.6),
-        inset 0 0 6px 6px rgba(255,255,255,0.12),
-        inset 0 0 2px 2px rgba(255,255,255,0.06),
-        0 0 14px rgba(0,0,0,0.18);
-    }
-    [data-theme="light"] .btn-liquid::before {
-      box-shadow:
-        0 0 6px rgba(0,0,0,0.03),
-        0 2px 6px rgba(0,0,0,0.08),
-        inset 3px 3px 0.5px -3px rgba(0,0,0,0.9),
-        inset -3px -3px 0.5px -3px rgba(0,0,0,0.85),
-        inset 1px 1px 1px -0.5px rgba(0,0,0,0.5),
-        inset -1px -1px 1px -0.5px rgba(0,0,0,0.5),
-        inset 0 0 6px 6px rgba(0,0,0,0.1),
-        inset 0 0 2px 2px rgba(0,0,0,0.06),
-        0 0 12px rgba(255,255,255,0.15);
-    }
-    .btn-liquid:hover {
-      border-color: transparent !important;
-      background: transparent !important;
-      transform: scale(1.05);
-    }
-    .btn-liquid:hover::before { backdrop-filter: blur(12px) saturate(1.8); -webkit-backdrop-filter: blur(12px) saturate(1.8); }
-    .btn-liquid:active { transform: scale(0.97); }
-    .scroll-indicator {
-      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-      opacity: 0; z-index: 2;
-    }
-    .scroll-indicator span {
-      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .scroll-line {
-      width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
-    }
-    @keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(0.6)} }
-
-    /* ── About ───────────────────────────────────────── */
-    #about {
-      padding: 9rem 0;
-      background: var(--bg);
-    }
-    .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
-    }
-    .about-image-wrap {
-      position: relative;
-    }
-    .about-image-frame {
-      position: relative; display: inline-block; width: 100%;
-    }
-    .about-image-frame::before {
-      content: ''; position: absolute; inset: -16px; border: 1px solid var(--gold-dim);
-      border-radius: 4px; z-index: 0;
-    }
-    .about-image-frame::after {
-      content: ''; position: absolute; top: -8px; left: -8px; right: 8px; bottom: 8px;
-      border: 1px solid rgba(212,175,55,0.15); border-radius: 4px; z-index: 0;
-    }
-    .about-img {
-      width: 100%; max-width: 420px; border-radius: 4px; display: block;
-      position: relative; z-index: 1;
-      filter: grayscale(20%) contrast(1.05);
-      transition: filter 0.4s;
-    }
-    .about-image-frame:hover .about-img { filter: grayscale(0%) contrast(1.05); }
-    .about-tag {
-      position: absolute; bottom: -1.5rem; right: -1.5rem; z-index: 2;
-      background: var(--gold); color: var(--bg); padding: 0.75rem 1.25rem;
-      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
-    }
-    .about-text .section-title { margin-top: 0.5rem; }
-    .about-bio {
-      color: var(--muted); font-size: 1.05rem; line-height: 1.85; margin-bottom: 1.5rem;
-    }
-    .about-bio strong { color: var(--text); font-weight: 500; }
-    .about-stats {
-      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem;
-      padding-top: 2.5rem; border-top: 1px solid var(--border);
-    }
-    .stat-num {
-      font-family: var(--ff-head); font-size: 2.5rem; color: var(--gold); font-weight: 400;
-      line-height: 1;
-    }
-    .stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.4rem; }
-
-    /* ── Projects ────────────────────────────────────── */
-    #projects {
-      padding: 9rem 0;
-      background: var(--bg-1);
-    }
-    .section-header { margin-bottom: 4rem; }
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: auto auto;
-      gap: 1.25rem;
-    }
-    .bento-card {
-      background: var(--bg-2); border: 1px solid var(--border);
-      border-radius: 6px; padding: 2.25rem; cursor: none;
-      transition: border-color 0.3s, box-shadow 0.3s, transform 0.1s;
-      position: relative; overflow: hidden;
-      transform-style: preserve-3d;
-    }
-    .bento-card::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(212,175,55,0.04), transparent 60%);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .bento-card:hover::before { opacity: 1; }
-    .bento-card:hover { border-color: rgba(212,175,55,0.2); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
-    .bento-card.featured { grid-column: span 2; background: linear-gradient(135deg, var(--bg-2) 0%, rgba(26,58,92,0.3) 100%); }
-    .bento-card.tall { grid-row: span 2; }
-    .card-tag {
-      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--blue); font-weight: 600; margin-bottom: 1rem;
-    }
-    .card-title {
-      font-family: var(--ff-head); font-size: 1.4rem; font-weight: 500;
-      color: var(--text); line-height: 1.25; margin-bottom: 0.75rem;
-    }
-    .card-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
-    .card-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
-    }
-    .card-tech { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .tech-badge {
-      font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.25rem 0.6rem; border: 1px solid var(--border);
-      color: var(--muted); border-radius: 2px;
-    }
-    .card-arrow {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      transition: background 200ms cubic-bezier(0.4,0,0.2,1), border-color 200ms cubic-bezier(0.4,0,0.2,1);
-      flex-shrink: 0;
-    }
-    .bento-card:hover .card-arrow { background: var(--gold); border-color: var(--gold); }
-    .card-arrow svg { width: 14px; height: 14px; stroke: var(--muted); transition: stroke 200ms cubic-bezier(0.4,0,0.2,1); }
-    .bento-card:hover .card-arrow svg { stroke: var(--bg); }
-    .card-icon {
-      width: 48px; height: 48px; border-radius: 8px;
-      background: var(--glass); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
-    }
-    .card-icon svg { width: 22px; height: 22px; }
-
-    /* ── Publications ────────────────────────────────── */
-    #publications {
-      padding: 9rem 0;
-      background: var(--bg);
-    }
-    .pub-list { display: flex; flex-direction: column; gap: 0; }
-    .pub-item {
-      display: grid; grid-template-columns: auto 1fr auto;
-      gap: 2rem; align-items: start;
-      padding: 2rem 0; border-bottom: 1px solid var(--border);
-      cursor: none; transition: background 0.2s;
-      position: relative;
-    }
-    .pub-item:first-child { border-top: 1px solid var(--border); }
-    .pub-num {
-      font-family: var(--ff-head); font-size: 1rem; color: var(--gold);
-      font-style: italic; min-width: 2rem; padding-top: 2px;
-    }
-    .pub-body {}
-    .pub-title {
-      font-family: var(--ff-head); font-size: 1.15rem; font-weight: 500;
-      color: var(--text); line-height: 1.4; margin-bottom: 0.5rem;
-      transition: color 0.2s;
-    }
-    .pub-item:hover .pub-title { color: var(--gold); }
-    .pub-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
-    .pub-meta em { font-style: italic; color: var(--blue); }
-    .pub-badge {
-      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
-      padding: 0.3rem 0.7rem; border-radius: 20px; font-weight: 600;
-      white-space: nowrap; align-self: start;
-    }
-    .badge-journal { background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
-    .badge-conf { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid rgba(212,175,55,0.2); }
-    .badge-preprint { background: rgba(138,128,112,0.1); color: var(--muted); border: 1px solid var(--border); }
-
-    /* ── Sci-Art & Posters ───────────────────────────── */
-    #sciart {
-      padding: 0;
-      background: var(--bg-1);
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-top: 3rem;
-    }
-    .gallery-item {
-      position: relative; overflow: hidden; border-radius: 4px;
-      aspect-ratio: 3/4; background: var(--bg-2);
-      border: 1px solid var(--border); cursor: none;
-    }
-    .gallery-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
-    .gallery-item.tall { grid-row: span 2; aspect-ratio: 3/5; }
-    .gallery-placeholder {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 0.75rem;
-    }
-    .gallery-overlay {
-      position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, transparent 50%);
-      opacity: 0; transition: opacity 350ms cubic-bezier(0.4,0,0.2,1); display: flex; align-items: flex-end; padding: 1.5rem;
-    }
-    .gallery-item:hover .gallery-overlay { opacity: 1; }
-    .gallery-info { transform: translateY(10px); transition: transform 350ms cubic-bezier(0.16,1,0.3,1); }
-    .gallery-item:hover .gallery-info { transform: translateY(0); }
-    .gallery-item-title { font-family: var(--ff-head); font-size: 1rem; color: var(--text); }
-    .gallery-item-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
-    .gallery-zoom {
-      position: absolute; top: 1rem; right: 1rem;
-      width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(10,10,10,0.7); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 300ms cubic-bezier(0.4,0,0.2,1), transform 300ms cubic-bezier(0.16,1,0.3,1);
-      transform: scale(0.8);
-    }
-    .gallery-item:hover .gallery-zoom { opacity: 1; transform: scale(1); }
-    .gallery-zoom svg { width: 14px; height: 14px; stroke: var(--text); }
-    @media (hover: none) {
-      .gallery-overlay { opacity: 1; transition: none; }
-      .gallery-info { transform: translateY(0); }
-      .gallery-zoom { opacity: 1; transform: scale(1); }
-    }
-    /* placeholder color blocks for demo */
-    .gp-1 { background: linear-gradient(135deg, #0d1b2a 0%, #1e3a5f 50%, #0a0a0a 100%); }
-    .gp-2 { background: linear-gradient(135deg, #1a0a00 0%, #4a2000 50%, #0a0a0a 100%); }
-    .gp-3 { background: linear-gradient(135deg, #0a0f1a 0%, #162040 50%, #0a0a0a 100%); }
-    .gp-4 { background: linear-gradient(135deg, #1a1a00 0%, #3a3000 50%, #0a0a0a 100%); }
-    .gp-5 { background: linear-gradient(135deg, #0a1a0a 0%, #0f2a10 50%, #0a0a0a 100%); }
-    .gp-6 { background: linear-gradient(135deg, #1a0010 0%, #3a0030 50%, #0a0a0a 100%); }
-
-    /* ── Sci-Art Corridor Hero ───────────────────────── */
-    .sciart-hero-wrap {
-      position: relative;
-      height: clamp(300px, 34vw, 500px);
-      overflow: hidden;
-      background: var(--bg-1);
-    }
-    .sciart-scene {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      perspective: 1100px;
-      perspective-origin: 50% 52%;
-    }
-    .sciart-card {
-      position: absolute;
-      left: 50%;
-      top: 52%;
-      width: clamp(88px, 10.5vw, 155px);
-      height: clamp(112px, 13.5vw, 198px);
-      border-radius: 7px;
-      overflow: hidden;
-      will-change: transform, opacity;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.45);
-    }
+    /* ── Sci-art corridor (images travel downward) ── */
+    #sciart { padding-top: clamp(4.5rem, 9vw, 7.5rem); overflow: hidden; text-align: center; }
+    #sciart .text-link { margin-top: 1.25rem; }
+    .corridor { --drop: clamp(130px, 17vw, 250px); position: relative; margin-top: -1.5rem; height: clamp(360px, 46vw, 620px); overflow: hidden; }
+    .sciart-scene { position: absolute; inset: 0; pointer-events: none; overflow: hidden; perspective: 1100px; perspective-origin: 50% 24%; }
+    .sciart-card { position: absolute; left: 50%; top: 22%; width: clamp(88px, 10.5vw, 155px); height: clamp(112px, 13.5vw, 198px); overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 32px rgba(0,0,0,.5); will-change: transform, opacity; }
+    .sciart-card img { filter: saturate(.75); }
     @keyframes sciart-fly-r {
-      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.05) rotateY(0deg);  opacity: 0; }
-      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.07) rotateY(0deg);  opacity: 1; }
-      88%  { transform: translate(-50%,-50%) translateX(23vw) translateY(-22vh) scale(1.25) rotateY(-26deg); opacity: 0.85; }
-      100% { transform: translate(-50%,-50%) translateX(28vw) translateY(-28vh) scale(1.38) rotateY(-30deg); opacity: 0; }
+      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.05) rotateY(0deg); opacity: 0; }
+      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.07) rotateY(0deg); opacity: 1; }
+      88%  { transform: translate(-50%,-50%) translateX(23vw) translateY(var(--drop)) scale(1.25) rotateY(-26deg); opacity: .9; }
+      100% { transform: translate(-50%,-50%) translateX(28vw) translateY(calc(var(--drop) * 1.25)) scale(1.38) rotateY(-30deg); opacity: 0; }
     }
     @keyframes sciart-fly-l {
-      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.05) rotateY(0deg);  opacity: 0; }
-      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(0.07) rotateY(0deg);  opacity: 1; }
-      88%  { transform: translate(-50%,-50%) translateX(-23vw) translateY(-22vh) scale(1.25) rotateY(26deg); opacity: 0.85; }
-      100% { transform: translate(-50%,-50%) translateX(-28vw) translateY(-28vh) scale(1.38) rotateY(30deg); opacity: 0; }
+      0%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.05) rotateY(0deg); opacity: 0; }
+      5%   { transform: translate(-50%,-50%) translateX(0) translateY(0) scale(.07) rotateY(0deg); opacity: 1; }
+      88%  { transform: translate(-50%,-50%) translateX(-23vw) translateY(var(--drop)) scale(1.25) rotateY(26deg); opacity: .9; }
+      100% { transform: translate(-50%,-50%) translateX(-28vw) translateY(calc(var(--drop) * 1.25)) scale(1.38) rotateY(30deg); opacity: 0; }
     }
-    .sciart-hero-text {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 3.5rem 2rem 2.25rem;
-      background: linear-gradient(to top, var(--bg-1) 22%, transparent);
-      text-align: center;
-      pointer-events: none;
-      z-index: 10;
-    }
-    .sciart-hero-text .section-label { margin-bottom: 0.5rem; }
-    .sciart-hero-text .section-title { margin: 0; }
-    .sciart-gallery-section { padding: 3.5rem 0 8rem; }
-    @media (max-width: 600px) {
-      .sciart-hero-wrap { height: 250px; }
-      .sciart-gallery-section { padding: 2.5rem 0 6rem; }
-    }
+    @media (prefers-reduced-motion: reduce) { .corridor { display: none; } #sciart { padding-bottom: 4.5rem; } }
 
-    /* ── Speaking ────────────────────────────────────── */
-    #speaking {
-      padding: 9rem 0;
-      background: var(--bg);
-    }
-    .speaking-grid {
-      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem;
-    }
-    .speaking-card {
-      background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px;
-      padding: 2rem; cursor: none;
-      transition: border-color 300ms cubic-bezier(0.4,0,0.2,1), transform 400ms cubic-bezier(0.16,1,0.3,1);
-      position: relative; overflow: hidden;
-    }
-    .speaking-card::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--blue));
-      transform: scaleX(0); transform-origin: left; transition: transform 400ms cubic-bezier(0.16,1,0.3,1);
-    }
-    .speaking-card:hover::after { transform: scaleX(1); }
-    .speaking-card:hover { border-color: rgba(212,175,55,0.2); transform: translateY(-4px); }
-    @media (hover: none) { .speaking-card:active { border-color: rgba(212,175,55,0.2); transform: translateY(-2px); } }
-    .speaking-year { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.15em; font-weight: 600; margin-bottom: 1rem; }
-    .speaking-event { font-family: var(--ff-head); font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem; line-height: 1.3; }
-    .speaking-venue { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; }
-    .speaking-topic {
-      font-size: 0.8rem; color: var(--blue); padding: 0.4rem 0.8rem;
-      background: rgba(74,158,255,0.07); border: 1px solid rgba(74,158,255,0.15);
-      border-radius: 2px; display: inline-block;
-    }
+    /* ── Journal ──────────────────────────── */
+    .journal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+    .journal-cover { justify-self: center; width: min(100%, 360px); box-shadow:0 34px 60px -22px rgba(0,0,0,0.45); }
+    .journal .lead { margin: 1.5rem 0 2rem; }
 
-    /* ── YouTube ─────────────────────────────────────── */
-    #youtube {
-      padding: 9rem 0;
-      background: var(--bg-1);
-    }
-    .yt-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
-    .yt-channel-badge {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding: 0.6rem 1.25rem; border: 1px solid var(--border);
-      border-radius: 24px; transition: border-color 200ms cubic-bezier(0.4,0,0.2,1);
-      text-decoration: none; cursor: none; min-height: 44px;
-    }
-    .yt-channel-badge:hover { border-color: #ff4444; }
-    .yt-icon { width: 20px; height: 20px; }
-    .yt-channel-name { font-size: 0.8rem; color: var(--text); }
-    .yt-subs { font-size: 0.7rem; color: var(--muted); }
-    .yt-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
-    }
-    .yt-card {
-      background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px;
-      overflow: hidden; cursor: none;
-      transition: border-color 300ms cubic-bezier(0.4,0,0.2,1), transform 400ms cubic-bezier(0.16,1,0.3,1);
-      text-decoration: none;
-    }
-    .yt-card:hover { border-color: rgba(255,68,68,0.3); transform: translateY(-4px); }
-    @media (hover: none) { .yt-card:active { border-color: rgba(255,68,68,0.3); transform: translateY(-2px); } }
-    .yt-thumb {
-      aspect-ratio: 16/9; background: var(--bg); position: relative;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .yt-play {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: rgba(255,68,68,0.9); display: flex; align-items: center; justify-content: center;
-      transition: transform 300ms cubic-bezier(0.16,1,0.3,1), background 200ms cubic-bezier(0.4,0,0.2,1); z-index: 1;
-    }
-    .yt-card:hover .yt-play { transform: scale(1.1); background: #ff4444; }
-    .yt-play svg { width: 20px; height: 20px; fill: white; margin-left: 3px; }
-    .yt-duration {
-      position: absolute; bottom: 0.5rem; right: 0.5rem;
-      background: rgba(0,0,0,0.85); color: var(--text);
-      font-size: 0.65rem; padding: 0.2rem 0.45rem; border-radius: 2px;
-    }
-    .yt-info { padding: 1.25rem; }
-    .yt-title { font-size: 0.95rem; color: var(--text); line-height: 1.4; margin-bottom: 0.5rem; font-weight: 500; }
-    .yt-meta { font-size: 0.75rem; color: var(--muted); }
-    /* thumb placeholder gradients */
-    .yt-thumb.t1 { background: linear-gradient(135deg, #0d1b2a, #1e3a5f); }
-    .yt-thumb.t2 { background: linear-gradient(135deg, #1a1000, #3a2800); }
-    .yt-thumb.t3 { background: linear-gradient(135deg, #100010, #2a0030); }
-
-    /* ── My Mind (Blog) ──────────────────────────────── */
-    #blog {
-      padding: 9rem 0;
-      background: var(--bg);
-    }
-    .blog-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem;
-    }
-    .blog-featured {
-      grid-column: span 2;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
-      background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px;
-      padding: 3rem; cursor: none; transition: border-color 300ms cubic-bezier(0.4,0,0.2,1);
-      text-decoration: none;
-    }
-    .blog-featured:hover { border-color: rgba(212,175,55,0.25); }
-    .blog-featured-img {
-      aspect-ratio: 4/3; background: linear-gradient(135deg, #0d1b2a, #1e3a5f);
-      border-radius: 4px;
-    }
-    .blog-cat {
-      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--blue); font-weight: 600; margin-bottom: 0.75rem;
-    }
-    .blog-title {
-      font-family: var(--ff-head); font-size: 1.8rem; color: var(--text);
-      line-height: 1.2; margin-bottom: 1rem; font-weight: 500;
-    }
-    .blog-featured:hover .blog-title { color: var(--gold); }
-    .blog-excerpt { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
-    .blog-byline { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.75rem; }
-    .blog-byline-sep { width: 1px; height: 12px; background: var(--border); }
-    .blog-card {
-      background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px;
-      padding: 2rem; cursor: none;
-      transition: border-color 300ms cubic-bezier(0.4,0,0.2,1), transform 400ms cubic-bezier(0.16,1,0.3,1);
-      text-decoration: none; display: block;
-    }
-    .blog-card:hover { border-color: rgba(212,175,55,0.2); transform: translateY(-4px); }
-    @media (hover: none) { .blog-card:active { border-color: rgba(212,175,55,0.2); transform: translateY(-2px); } }
-    .blog-card-img { aspect-ratio: 16/9; border-radius: 4px; margin-bottom: 1.25rem; }
-    .bc1 { background: linear-gradient(135deg, #1a0a00, #3a1800); }
-    .bc2 { background: linear-gradient(135deg, #0a1a0a, #0f2a10); }
-    .blog-card-title {
-      font-family: var(--ff-head); font-size: 1.15rem; color: var(--text);
-      line-height: 1.35; margin-bottom: 0.6rem; font-weight: 500;
-    }
-    .blog-card:hover .blog-card-title { color: var(--gold); }
-    .blog-card-excerpt { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
-    .blog-card-footer { margin-top: 1.25rem; font-size: 0.75rem; color: var(--muted); }
-
-    /* ── LinkedIn Newsletters ────────────────────────── */
-    #newsletters {
-      padding: 9rem 0;
-      background: var(--bg-1);
-    }
-    .nl-intro { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 560px; margin-top: .75rem; }
-    .nl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
-    .nl-card {
-      background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px;
-      padding: 1.75rem 2rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;
-      transition: border-color 300ms cubic-bezier(0.4,0,0.2,1), transform 400ms cubic-bezier(0.16,1,0.3,1), box-shadow 400ms cubic-bezier(0.16,1,0.3,1);
-      position: relative; overflow: hidden;
-    }
-    .nl-card::before {
-      content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%;
-      background: #0a66c2; transform: scaleX(0.6); transform-origin: left;
-      transition: transform 400ms cubic-bezier(0.16,1,0.3,1);
-    }
-    .nl-card:hover { border-color: rgba(10,102,194,.35); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
-    .nl-card:hover::before { transform: scaleX(1); }
-    @media (hover: none) { .nl-card:active { border-color: rgba(10,102,194,.35); transform: translateY(-2px); } }
-    .nl-card-top { display: flex; align-items: center; justify-content: space-between; }
-    .nl-day { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
-    .nl-li-icon svg { width: 20px; height: 20px; opacity: .55; transition: opacity .2s; }
-    .nl-card:hover .nl-li-icon svg { opacity: 1; }
-    .nl-name {
-      font-family: var(--ff-head); font-size: 1.2rem; font-weight: 500;
-      color: var(--text); line-height: 1.2;
-    }
-    .nl-desc { font-size: .875rem; color: var(--muted); line-height: 1.8; flex: 1; }
-    .nl-topics { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .nl-topic {
-      font-size: .6rem; letter-spacing: .08em; text-transform: uppercase;
-      padding: .22rem .65rem; background: var(--glass); border: 1px solid var(--border);
-      border-radius: 20px; color: var(--muted);
-    }
-    .nl-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 1rem; border-top: 1px solid var(--border);
-    }
-    .nl-subs { font-size: .75rem; color: var(--muted); }
-    .nl-subs strong { color: var(--gold); font-size: .85rem; }
-    .nl-sub-btn {
-      display: inline-flex; align-items: center; gap: .4rem;
-      padding: .6rem 1rem; background: #0a66c2; color: #fff;
-      font-family: var(--ff-body); font-size: .68rem; letter-spacing: .08em;
-      text-transform: uppercase; font-weight: 600; border-radius: 2px;
-      text-decoration: none; transition: background 200ms cubic-bezier(0.4,0,0.2,1);
-      cursor: none; min-height: 44px;
-    }
-    .nl-sub-btn:hover { background: #0856a4; }
-
-    /* ── Newsletter Circular Carousel ─────────────────── */
-    .nl-carousel {
-      position: relative; width: 100%;
-      display: flex; flex-direction: column; align-items: center; gap: 0;
-      outline: none; padding-top: 3.5rem;
-    }
-    .nl-carousel-track {
-      position: relative; height: 300px; width: 100%; overflow: visible;
-    }
-    .nl-cc-card {
-      position: absolute; left: 50%; top: 50%;
-      width: 200px;
-      will-change: transform, opacity;
-      cursor: none;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 1.25rem 1.4rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-2);
-      text-align: left;
-      transition: box-shadow 300ms cubic-bezier(0.4,0,0.2,1), border-color 300ms;
-      backface-visibility: hidden;
-      pointer-events: auto;
-    }
-    .nl-cc-card.is-active {
-      box-shadow: 0 20px 60px -12px rgba(0,0,0,0.4);
-      border-color: rgba(10,102,194,0.35);
-    }
-    .nl-cc-day {
-      font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--gold); font-weight: 600;
-    }
-    .nl-cc-name {
-      font-family: var(--ff-head);
-      font-size: 0.92rem; font-weight: 500;
-      color: var(--text); line-height: 1.25;
-      margin-top: 0.6rem;
-      transition: color 300ms;
-    }
-    .nl-cc-card:not(.is-active) .nl-cc-name { color: var(--muted); }
-    .nl-cc-desc {
-      font-size: 0.67rem; color: var(--muted);
-      line-height: 1.55; margin-top: 0.4rem;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .nl-cc-li {
-      width: 14px; height: 14px; opacity: 0.4; margin-top: 0.6rem; flex-shrink: 0;
-    }
-    .nl-cc-card.is-active .nl-cc-li { opacity: 0.8; }
-    /* Detail panel */
-    .nl-carousel-detail {
-      width: 100%; max-width: 520px;
-      padding: 2.25rem 0 1.25rem;
-      min-height: 200px;
-      text-align: center;
-    }
-    .nl-detail-anim {
-      animation: nlDetailFade 0.4s cubic-bezier(0.16,1,0.3,1) both;
-    }
-    @keyframes nlDetailFade {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .nl-detail-name {
-      font-family: var(--ff-head); font-size: 1.5rem; font-weight: 500;
-      color: var(--text); margin-bottom: 0.75rem;
-    }
-    .nl-detail-desc {
-      font-size: 0.95rem; color: var(--muted); line-height: 1.8;
-      margin-bottom: 1.25rem; max-width: 460px; margin-left: auto; margin-right: auto;
-    }
-    .nl-detail-footer {
-      display: flex; align-items: center; justify-content: center; gap: 1.25rem;
-      margin-top: 1.25rem; flex-wrap: wrap;
-    }
-    /* Controls */
-    .nl-carousel-controls {
-      display: flex; align-items: center; gap: 1rem; padding-bottom: 0.25rem;
-    }
-    .nl-ctrl-btn {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--glass); color: var(--muted);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: background 200ms cubic-bezier(0.4,0,0.2,1), color 200ms, border-color 200ms;
-    }
-    .nl-ctrl-btn:hover { background: var(--bg-2); color: var(--text); border-color: rgba(10,102,194,0.5); }
-    .nl-ctrl-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .nl-dots-row { display: flex; align-items: center; gap: 6px; }
-    .nl-dot {
-      height: 6px; border-radius: 3px; border: none; padding: 0; cursor: pointer;
-      background: var(--border); width: 6px;
-      transition: width 300ms cubic-bezier(0.16,1,0.3,1), background 200ms;
-    }
-    .nl-dot.is-active { width: 24px; background: #0a66c2; }
-    /* Subscriber data holder (hidden, updated by CI) */
+    /* ── Newsletters ──────────────────────── */
+    .nl-intro { margin-top: 1rem; }
+    .nl-carousel { position: relative; display: flex; flex-direction: column; align-items: center; outline:none; }
+    .nl-carousel-track { position: relative; height: 250px; margin-top: -1.5rem; width: 100%; }
+    .nl-cc-card { position: absolute; left: 50%; top: 50%; width: 208px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem 1.3rem; border:1px solid var(--line); background:var(--surface); color:var(--text); text-align: left; font-family: var(--ff-body); cursor: pointer; will-change: transform, opacity; backface-visibility: hidden; }
+    .nl-cc-card.is-active { border-color:var(--crimson); box-shadow:0 24px 48px -20px rgba(0,0,0,0.3); }
+    .nl-cc-day { font-size: .6rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color:var(--accent-text); }
+    .nl-cc-name { font-family: var(--ff-head); font-size: 1.3rem; line-height: 1.15; margin-top: .6rem; }
+    .nl-cc-desc { margin-top: .4rem; font-size: .7rem; line-height: 1.55; color:var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .nl-cc-li { width: 14px; height: 14px; margin-top: .6rem; color:var(--muted); }
+    .nl-carousel-detail { width: 100%; max-width: 540px; min-height: 250px; padding: 2rem 0 1.25rem; text-align: center; }
+    .nl-detail-anim { animation: nlFade .4s ease both; }
+    @keyframes nlFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .nl-detail-name { font-family: var(--ff-head); font-size: 2rem; margin-bottom: .6rem; }
+    .nl-detail-desc { color:var(--muted); margin-bottom: 1.25rem; }
+    .nl-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+    .nl-topic { border:1px solid var(--line); padding: .3rem .75rem; font-size: .75rem; color:var(--muted); }
+    .nl-detail-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.5rem; }
+    .nl-subs { font-size: .82rem; color:var(--muted); }
+    .nl-subs strong { color:var(--text); }
+    .nl-cc-card:not(.is-active) { background:var(--bg); }
+    .nl-cc-card:not(.is-active) > * { opacity: .45; }
+    .nl-sub-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.5rem; background:var(--forest); color:var(--text); text-decoration: none; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .nl-sub-btn:hover { background:var(--crimson); }
+    .nl-carousel-controls { display: flex; align-items: center; gap: .5rem; }
+    .nl-ctrl-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border:1px solid var(--line); background:transparent; color:var(--text); cursor: pointer; }
+    .nl-ctrl-btn:hover { border-color:var(--line-strong); }
+    .nl-dots-row { display: flex; align-items: center; }
+    .nl-dot { position: relative; width: 24px; height: 44px; border:0; background:none; cursor: pointer; }
+    .nl-dot::after { content: ""; position: absolute; left: 9px; top: 19px; width: 6px; height: 6px; background:var(--line); border-radius:3px; }
+    .nl-dot.is-active::after { left: 2px; width: 20px; background:var(--crimson); }
     .nl-subs-store { display: none; }
-    @media (max-width: 900px) {
-      .nl-cc-card { cursor: auto; }
-      .nl-ctrl-btn { cursor: pointer; }
-    }
 
+    /* ── Contact ──────────────────────────── */
+    .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); }
+    .contact h2 { margin-bottom: 1.5rem; }
+    .email { display: inline-flex; align-items: center; min-height: 48px; margin: 1.75rem 0 1rem; font-family: var(--ff-head); font-size: clamp(1.4rem, 3vw, 2rem); color:var(--accent-text); text-underline-offset: 6px; overflow-wrap: anywhere; }
+    .social { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .social a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border:1px solid var(--line); color:var(--text); transition: color .2s, border-color .2s; }
+    .social a:hover { color:var(--accent-text); border-color:var(--crimson); }
+    .social svg { width: 20px; height: 20px; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-content: start; }
+    .field { display: flex; flex-direction: column; gap: .35rem; }
+    .field.full, .contact-form .btn-primary, .contact-form .form-note { grid-column: 1 / -1; }
+    .field label { font-size: .66rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color:rgba(243,240,234,0.72); }
+    .field input, .field textarea { width: 100%; min-height: 48px; padding: .6rem 0; background:transparent; color:var(--text); border:0; border-bottom:1px solid rgba(243,240,234,0.34); border-radius:0; font: inherit; font-size: 1rem; }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input:focus, .field textarea:focus { border-bottom-color:var(--crimson); }
+    .contact-form .btn-primary { justify-self: start; }
+    .contact-form .form-note { color:rgba(243,240,234,0.76); }
 
-    /* ── Shop ────────────────────────────────────────── */
-    #shop {
-      padding: 9rem 0;
-      background: var(--bg);
+    @media (max-width: 860px) {
+      .hero, .split, .journal, .contact { grid-template-columns: minmax(0, 1fr); }
+      .hero { min-height: 0; padding-top: calc(76px + 2rem); gap: 3.5rem; }
+      .portrait { justify-self: center; max-width: 360px; }
+      .portrait::before { inset: -10px -10px 10px 10px; }
+      .portrait figcaption { text-align: center; }
+      .row { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
     }
-    .shop-inner {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
-    }
-    .shop-visual {
-      position: relative; aspect-ratio: 1; max-width: 460px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .shop-ring {
-      position: absolute; border-radius: 50%; border: 1px solid var(--border);
-      animation: rotateRing 20s linear infinite;
-    }
-    .shop-ring:nth-child(1) { inset: 0; border-color: rgba(212,175,55,0.15); }
-    .shop-ring:nth-child(2) { inset: 10%; border-color: rgba(74,158,255,0.1); animation-duration: 14s; animation-direction: reverse; }
-    .shop-ring:nth-child(3) { inset: 22%; border-color: rgba(212,175,55,0.08); animation-duration: 10s; }
-    @keyframes rotateRing { to { transform: rotate(360deg); } }
-    .shop-center-text {
-      position: relative; z-index: 1; text-align: center;
-    }
-    .shop-cs-label {
-      font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
-      color: var(--gold); font-weight: 600; margin-bottom: 1rem;
-    }
-    .shop-cs-word {
-      font-family: var(--ff-head); font-size: 4rem; color: var(--text);
-      font-weight: 400; line-height: 1;
-    }
-    .shop-cs-word em { font-style: italic; color: var(--gold); }
-    .shop-text .section-title { margin-top: 0.5rem; }
-    .shop-desc { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
-    .shop-categories { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
-    .shop-cat {
-      padding: 0.4rem 1rem; border: 1px solid var(--border); border-radius: 20px;
-      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em;
-    }
-    .shop-email-form { display: flex; gap: 0; max-width: 400px; }
-    .shop-email-input {
-      flex: 1; padding: 0.85rem 1.25rem; background: var(--bg-2);
-      border: 1px solid var(--border); border-right: none; color: var(--text);
-      font-family: var(--ff-body); font-size: 0.9rem; border-radius: 2px 0 0 2px;
-      outline: none; transition: border-color 0.2s;
-    }
-    .shop-email-input:focus { border-color: rgba(212,175,55,0.4); }
-    .shop-email-input::placeholder { color: var(--muted); }
-    .shop-email-btn {
-      padding: 0.85rem 1.5rem; background: var(--gold); color: var(--bg);
-      border: none; font-family: var(--ff-body); font-size: 0.8rem;
-      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
-      cursor: none; border-radius: 0 2px 2px 0; transition: background 0.2s;
-      white-space: nowrap;
-    }
-    .shop-email-btn:hover { background: #e8c84a; }
-
-    /* ── Subscribe ───────────────────────────────────── */
-    #subscribe {
-      padding: 7rem 0;
-      background: linear-gradient(135deg, #0a0a0a 0%, #0d1520 50%, #0a0a0a 100%);
-      position: relative; overflow: hidden;
-    }
-    #subscribe::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(74,158,255,0.06) 0%, transparent 70%);
-    }
-    .subscribe-inner { max-width: 640px; margin: 0 auto; text-align: center; position: relative; }
-    .subscribe-inner .section-label { justify-content: center; }
-    .subscribe-inner .section-label::before { display: none; }
-    .subscribe-title {
-      font-family: var(--ff-head); font-size: clamp(2rem,4vw,3.2rem);
-      color: var(--text); line-height: 1.15; margin-bottom: 1rem; font-weight: 400;
-    }
-    .subscribe-title em { font-style: italic; color: var(--blue); }
-    .subscribe-desc { color: var(--muted); font-size: 1rem; line-height: 1.75; margin-bottom: 2.5rem; }
-    .subscribe-form { display: flex; gap: 0; max-width: 440px; margin: 0 auto; }
-    .subscribe-input {
-      flex: 1; padding: 1rem 1.4rem; background: var(--bg-2);
-      border: 1px solid var(--border); border-right: none; color: var(--text);
-      font-family: var(--ff-body); font-size: 0.95rem;
-      border-radius: 2px 0 0 2px; outline: none; transition: border-color 0.2s;
-    }
-    .subscribe-input:focus { border-color: rgba(74,158,255,0.4); }
-    .subscribe-input::placeholder { color: var(--muted); }
-    .subscribe-btn {
-      padding: 1rem 1.75rem; background: var(--blue); color: #fff;
-      border: none; font-family: var(--ff-body); font-size: 0.8rem;
-      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
-      cursor: none; border-radius: 0 2px 2px 0; transition: background 0.2s;
-    }
-    .subscribe-btn:hover { background: #6ab4ff; }
-    .subscribe-note { font-size: 0.75rem; color: var(--muted); margin-top: 1rem; }
-
-    /* ── Let's Connect ───────────────────────────────── */
-    #connect {
-      padding: 9rem 0;
-      background: var(--bg);
-    }
-    .connect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
-    .connect-intro .section-title { margin-top: 0.5rem; margin-bottom: 1.5rem; }
-    .connect-desc { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; }
-    .connect-email {
-      display: block; font-family: var(--ff-head); font-size: 1.6rem; color: var(--gold);
-      text-decoration: none; margin-bottom: 2.5rem;
-      transition: color 200ms cubic-bezier(0.4,0,0.2,1);
-      cursor: none; font-style: italic;
-    }
-    .connect-email:hover { color: #e8c84a; }
-    .social-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .social-link {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.7rem 1.1rem; border: 1px solid var(--border); border-radius: 24px;
-      text-decoration: none; color: var(--muted); font-size: 0.8rem;
-      transition: border-color 200ms cubic-bezier(0.4,0,0.2,1), color 200ms cubic-bezier(0.4,0,0.2,1);
-      cursor: none; min-height: 44px;
-    }
-    .social-link:hover { border-color: var(--gold); color: var(--gold); }
-    .social-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .social-link svg { width: 16px; height: 16px; }
-    .connect-form { display: flex; flex-direction: column; gap: 1rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-label {
-      display: block; font-size: 0.72rem; color: var(--muted);
-      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem;
-    }
-    .form-field input, .form-field textarea {
-      width: 100%; padding: 0.9rem 1.2rem; background: var(--bg-2);
-      border: 1px solid var(--border); color: var(--text);
-      font-family: var(--ff-body); font-size: 0.9rem; outline: none;
-      border-radius: 2px; transition: border-color 200ms cubic-bezier(0.4,0,0.2,1);
-    }
-    .form-field input:focus-visible, .form-field textarea:focus-visible {
-      border-color: rgba(212,175,55,0.4);
-      box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
-    }
-    .form-field input:focus, .form-field textarea:focus { border-color: rgba(212,175,55,0.4); }
-    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
-    .form-field textarea { resize: none; height: 140px; }
-    .form-submit {
-      padding: 1rem 2.5rem; background: var(--gold); color: var(--bg);
-      border: none; font-family: var(--ff-body); font-size: 0.8rem;
-      letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
-      cursor: none; border-radius: 2px; min-height: 44px;
-      transition: background 200ms cubic-bezier(0.4,0,0.2,1), transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1);
-      align-self: flex-start;
-    }
-    .form-submit:hover { background: #e8c84a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.25); }
-    .form-submit:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-
-    /* ── Footer ──────────────────────────────────────── */
-    footer {
-      padding: 2.5rem 0;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .footer-inner {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-logo img { height: 28px; filter: invert(1); opacity: 0.5; }
-    .footer-copy { font-size: 0.75rem; color: var(--muted); }
-    .footer-nav { display: flex; gap: 1.5rem; }
-    .footer-nav a { font-size: 0.75rem; color: var(--muted); text-decoration: none; transition: color 150ms cubic-bezier(0.4,0,0.2,1); cursor: none; }
-    .footer-nav a:hover { color: var(--text); }
-    .footer-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
-
-    /* ── Mobile ──────────────────────────────────────── */
-    @media (max-width: 900px) {
-      #navbar { padding: 1.25rem 1.5rem; }
-      #navbar.scrolled { padding: 0.85rem 1.5rem; }
-      .nav-links, .nav-cta { display: none; }
-      .nav-hamburger { display: flex; }
-      .about-grid, .connect-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .bento-grid { grid-template-columns: 1fr; }
-      .bento-card.featured, .bento-card.tall { grid-column: auto; grid-row: auto; }
-      .speaking-grid, .yt-grid, .nl-grid { grid-template-columns: 1fr; }
-      .blog-grid { grid-template-columns: 1fr; }
-      .blog-featured { grid-column: auto; grid-template-columns: 1fr; }
-      .shop-inner { grid-template-columns: 1fr; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-item.wide { grid-column: span 2; }
-      .gallery-item.tall { grid-row: auto; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
-      #cursor-dot, #cursor-ring { display: none; }
-      body { cursor: auto; }
-      .btn-primary, .btn-outline, .nav-cta, .shop-email-btn, .subscribe-btn, .form-submit, .shop-email-input, .subscribe-input, .form-field input, .form-field textarea, .form-field { cursor: auto; }
-      .about-stats { grid-template-columns: repeat(3,1fr); }
-    }
-    @media (max-width: 600px) {
-      .hero-name { font-size: clamp(3rem, 12vw, 5rem); }
-      .gallery-grid { grid-template-columns: 1fr; }
-      .gallery-item.wide { grid-column: auto; }
-      .about-stats { grid-template-columns: 1fr 1fr; }
-      .subscribe-form, .shop-email-form { flex-direction: column; }
-      .subscribe-input, .shop-email-input { border-right: 1px solid var(--border); border-bottom: none; border-radius: 2px 2px 0 0; }
-      .subscribe-btn, .shop-email-btn { border-radius: 0 0 2px 2px; }
-    }
-    /* ── Theme Switcher ────────────────────────────────────── */
-    .theme-switcher { display:flex; align-items:center; gap:2px; background:var(--glass); border:1px solid var(--border); border-radius:100px; padding:3px; margin-right:.5rem; }
-    .theme-btn {
-      width:44px; height:44px; border-radius:50%; border:none; background:transparent;
-      color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center;
-      transition: background 200ms cubic-bezier(0.4,0,0.2,1), color 200ms cubic-bezier(0.4,0,0.2,1);
-      flex-shrink: 0;
-    }
-    .theme-btn:hover { color:var(--text); }
-    .theme-btn.active { background:var(--gold); color:var(--bg); }
-    .theme-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .theme-btn svg { width:13px; height:13px; pointer-events:none; }
-
-    /* ── Light Mode ────────────────────────────────────────── */
-    :root[data-theme="light"] {
-      --bg:#fafaf8; --bg-1:#f0ece4; --bg-2:#e8e3d8;
-      --text:#1a1814; --muted:#6b6050;
-      --blue:#1e6bb8; --blue-dim:#dbeafe;
-      --gold:#b8921e; --gold-dim:#fef3d0;
-      --border:rgba(26,24,20,0.12); --glass:rgba(26,24,20,0.04);
-    }
-    :root[data-theme="light"] .nav-logo img { filter:none; }
-    :root[data-theme="light"] #navbar { background:rgba(250,250,248,0.92); border-bottom-color:rgba(26,24,20,0.08); }
-    :root[data-theme="light"] #navbar.scrolled { background:rgba(250,250,248,0.96); }
-
-    /* ── Read Mode ─────────────────────────────────────────── */
-    :root[data-theme="read"] {
-      --bg:#f5f0e4; --bg-1:#ece7d8; --bg-2:#e2dcc8;
-      --text:#2c2416; --muted:#7a6a4a;
-      --blue:#2c5f8a; --blue-dim:#d4e5f5;
-      --gold:#9e7620; --gold-dim:#f5e8c0;
-      --border:rgba(44,36,22,0.15); --glass:rgba(44,36,22,0.05);
-      --ff-body:'Playfair Display',Georgia,serif;
-    }
-    :root[data-theme="read"] body { line-height:1.85; }
-    :root[data-theme="read"] .nav-logo img { filter:none; }
-    :root[data-theme="read"] #navbar { background:rgba(245,240,228,0.95); border-bottom-color:rgba(44,36,22,0.1); }
-    :root[data-theme="light"] #subscribe,
-    :root[data-theme="read"] #subscribe {
-      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-1) 100%);
-    }
-    :root[data-theme="read"] #navbar.scrolled { background:rgba(245,240,228,0.98); }
-
-  
-    /* ── Nav Dropdown ───────────────────────────── */
-    .nav-dropdown { position: relative; }
-    .nav-dropdown-trigger { display: inline-flex !important; align-items: center; gap: .3rem; line-height: 1; }
-    .chev { width: 9px; height: 9px; margin-top: 1px; transition: transform 220ms cubic-bezier(0.4,0,0.2,1); opacity: .4; flex-shrink: 0; }
-    .nav-dropdown:hover > a .chev,
-    .nav-dropdown:focus-within > a .chev { transform: rotate(180deg); opacity: .85; }
-    .nav-dropdown-menu {
-      position: absolute; top: calc(100% + 1rem); left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      background: var(--bg-1); border: 1px solid var(--border);
-      border-radius: 6px; min-width: 248px; padding: .5rem 0;
-      list-style: none; opacity: 0; pointer-events: none;
-      transition: opacity 220ms cubic-bezier(0.4,0,0.2,1), transform 220ms cubic-bezier(0.16,1,0.3,1);
-      z-index: 1000; box-shadow: 0 16px 48px rgba(0,0,0,.55);
-    }
-    .nav-dropdown:hover .nav-dropdown-menu,
-    .nav-dropdown:focus-within .nav-dropdown-menu {
-      opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0);
-    }
-    .nav-dropdown-menu li a {
-      display: block; padding: .45rem 1.25rem;
-      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); text-decoration: none;
-      transition: color 150ms cubic-bezier(0.4,0,0.2,1), background 150ms cubic-bezier(0.4,0,0.2,1);
-      cursor: none; white-space: nowrap;
-    }
-    .nav-dropdown-menu li a:hover { color: var(--gold); background: var(--glass); }
-    .dd-nl-link { display: flex !important; flex-direction: column; gap: .1rem; padding: .55rem 1.25rem !important; }
-    .dd-nl-name { font-size: .72rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
-    .dd-sched {
-      font-size: .6rem; color: var(--gold); opacity: .6;
-      padding: 0 !important; letter-spacing: .07em;
-      display: block; font-weight: 500;
-    }
-    .dd-sep { border: none; border-top: 1px solid var(--border); margin: .5rem 0; }
-
-    /* ── Mobile Nav ─────────────────────────────── */
-    @media (max-width: 900px) {
-      .nav-dropdown-menu { display: none; }
-      #navbar.nav-open { background: var(--bg) !important; backdrop-filter: none !important; }
-      #navbar.nav-open .nav-links {
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        position: fixed; inset: 0; background: var(--bg); z-index: 800;
-        gap: 2rem; padding: 2rem;
-      }
-      #navbar.nav-open .nav-links a { font-size: 1.1rem; letter-spacing: 0.15em; cursor: auto; }
-      #navbar.nav-open .nav-cta { display: flex; margin-top: 1rem; cursor: auto; }
-      .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-      .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-      .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-    }
-    /* Eight nav items: tighten between the hamburger breakpoint and wide desktop. */
-    @media (min-width: 901px) and (max-width: 1240px) {
-      #navbar { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .nav-links { gap: .8rem; }
-      .nav-links a { font-size: .7rem; letter-spacing: .05em; white-space: nowrap; }
-      .nav-cta { padding-left: .7rem; padding-right: .7rem; white-space: nowrap; }
+    @media (max-width: 560px) {
+      .stats > div { padding: 1.75rem .35rem; }
+      .stat-label { letter-spacing: .08em; font-size: .6rem; }
+      .contact-form { grid-template-columns: minmax(0, 1fr); }
+      .nl-cc-card { width: 180px; }
     }
   </style>
 </head>
 <body>
-
-<!-- Custom Cursor -->
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-
-<!-- Skip Link -->
-<a href="#hero" class="skip-link">Skip to content</a>
-
-<!-- Navbar -->
-<nav id="navbar">
-  <a class="nav-logo" href="#hero">
-    <img src="rs-logo.png" alt="Ritika Sharma">
-  </a>
-  <ul class="nav-links">
+<a href="#main" class="skip-link">Skip to content</a>
+<nav id="navbar" aria-label="Main">
+  <a class="nav-logo" href="#top"><img src="rs-logo.png" alt="Ritika Sharma, home"></a>
+  <ul class="nav-links" id="nav-links">
     <li><a href="about.html">About</a></li>
-    <li><a href="projects.html">Projects</a></li>
     <li><a href="publications.html">Publications</a></li>
+    <li><a href="projects.html">Projects</a></li>
     <li><a href="sciart.html">Sci-Art</a></li>
     <li><a href="speaking.html">Speaking</a></li>
     <li class="nav-dropdown">
-      <a href="writing.html" class="nav-dropdown-trigger">Writing</a>
+      <a href="writing.html" class="nav-dropdown-trigger">Blog</a>
       <ul class="nav-dropdown-menu">
-        <li><a href="writing.html">All Writing</a></li>
+        <li><a href="writing.html"><span class="dd-nl-name">All posts</span></a></li>
         <li><hr class="dd-sep"></li>
-        <li>
-          <a href="https://www.linkedin.com/newsletters/bench-to-brain-7414488376021774338/" target="_blank" rel="noopener" class="dd-nl-link">
-            <span class="dd-sched">Mon · 8:30 AM CT</span>
-            <span class="dd-nl-name">Bench to Brain</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/newsletters/atomic-ambition-7456739889594683392/" target="_blank" rel="noopener" class="dd-nl-link">
-            <span class="dd-sched">Tue · 8:30 AM CT</span>
-            <span class="dd-nl-name">Atomic Ambition</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/newsletters/signal-over-noise-7421784782902153216/" target="_blank" rel="noopener" class="dd-nl-link">
-            <span class="dd-sched">Wed · 8:00 AM CT</span>
-            <span class="dd-nl-name">Signal Over Noise</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/newsletters/science-tales-7427433291634540546/" target="_blank" rel="noopener" class="dd-nl-link">
-            <span class="dd-sched">Fri · 9:00 AM CT</span>
-            <span class="dd-nl-name">Science Tales</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/newsletters/rendered-7434333824727060480/" target="_blank" rel="noopener" class="dd-nl-link">
-            <span class="dd-sched">Sat · 10:30 AM CT</span>
-            <span class="dd-nl-name">Rendered</span>
-          </a>
-        </li>
+        <li><a href="https://www.linkedin.com/newsletters/bench-to-brain-7414488376021774338/" target="_blank" rel="noopener"><span class="dd-sched">Mon</span><span class="dd-nl-name">Bench to Brain</span></a></li>
+        <li><a href="https://www.linkedin.com/newsletters/atomic-ambition-7456739889594683392/" target="_blank" rel="noopener"><span class="dd-sched">Tue</span><span class="dd-nl-name">Atomic Ambition</span></a></li>
+        <li><a href="https://www.linkedin.com/newsletters/signal-over-noise-7421784782902153216/" target="_blank" rel="noopener"><span class="dd-sched">Wed</span><span class="dd-nl-name">Signal Over Noise</span></a></li>
+        <li><a href="https://www.linkedin.com/newsletters/science-tales-7427433291634540546/" target="_blank" rel="noopener"><span class="dd-sched">Fri</span><span class="dd-nl-name">Science Tales</span></a></li>
+        <li><a href="https://www.linkedin.com/newsletters/rendered-7434333824727060480/" target="_blank" rel="noopener"><span class="dd-sched">Sat</span><span class="dd-nl-name">Rendered</span></a></li>
       </ul>
     </li>
     <li><a href="adapt.html">Book</a></li>
-    <li><a href="https://shop.ritikasharma.com/">Shop</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li class="nav-mobile-only"><a href="#connect">Let's Connect</a></li>
   </ul>
-  <button class="nav-cta" onclick="document.getElementById('connect').scrollIntoView({behavior:'smooth'})">Let's Connect</button>
-  <div class="theme-switcher" id="themeSwitcher">
-    <button class="theme-btn" data-theme="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-    <button class="theme-btn" data-theme="light" aria-label="Light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
-    <button class="theme-btn" data-theme="read" aria-label="Reading mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button>
-  </div>
-  <button class="nav-hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+  <a href="#connect" class="nav-cta">Let's Connect</a>
+  <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 
-<!-- ══ HERO ══════════════════════════════════════════════ -->
-<section id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-content">
-    <p class="hero-eyebrow" id="hero-eyebrow">Researcher · Sci-Artist · Speaker · Creator</p>
-    <h1 class="hero-name" id="hero-name">
-      <span class="line"><span>Ritika</span></span>
-      <span class="line"><span>Sharma</span></span>
-    </h1>
-    <p class="hero-tagline" id="hero-tagline">
-      Bridging <strong>science</strong> and <strong>art</strong> — turning complex ideas into
-      visual stories, publishing research that matters, and building community at the
-      intersection of <strong>curiosity and creativity</strong>.
-    </p>
-    <div class="hero-ctas" id="hero-ctas">
-      <a href="#projects" class="btn-primary">Explore Work</a>
-      <a href="#connect" class="btn-outline btn-liquid">Get in Touch</a>
-    </div>
-  </div>
-  <div class="scroll-indicator" id="scroll-indicator">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- ══ ABOUT ═════════════════════════════════════════════ -->
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-image-wrap reveal">
-        <div class="about-image-frame">
-          <img src="ritika-portrait.png" alt="Ritika Sharma" class="about-img">
-          <div class="about-tag">Based in India &amp; Beyond</div>
-        </div>
-      </div>
-      <div class="about-text">
-        <div class="section-label reveal">About</div>
-        <h2 class="section-title reveal">Where <em>science</em><br>meets story.</h2>
-        <p class="about-bio reveal">
-          I'm Ritika Sharma — a researcher, science communicator, and visual artist who believes
-          <strong>the most powerful ideas deserve the most compelling presentation.</strong>
-        </p>
-        <p class="about-bio reveal">
-          My work spans nanoscience research, data-driven science art, academic publishing,
-          and public education. I write, I speak, I create — always with the goal of making
-          <strong>complex science feel human and beautiful.</strong>
-        </p>
-        <div class="about-stats reveal">
-          <div>
-            <div class="stat-num">27+</div>
-            <div class="stat-label">Publications</div>
-          </div>
-          <div>
-            <div class="stat-num">30+</div>
-            <div class="stat-label">Talks Given</div>
-          </div>
-          <div>
-            <div class="stat-num">5K+</div>
-            <div class="stat-label">Community</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ PROJECTS ══════════════════════════════════════════ -->
-<section id="projects">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label reveal">Projects</div>
-      <h2 class="section-title reveal">Research &amp; <em>initiatives</em></h2>
-    </div>
-    <div class="bento-grid">
-
-      <div class="bento-card featured reveal" data-tilt>
-        <div class="card-tag">Flagship Research</div>
-        <h3 class="card-title">Neural Plasticity &amp; Cognitive Mapping</h3>
-        <p class="card-desc">Investigating how the brain reorganizes spatial memory networks under stress — combining fMRI data with behavioral paradigms to reveal hidden patterns of neural adaptation.</p>
-        <div class="card-footer">
-          <div class="card-tech">
-            <span class="tech-badge">Nanoscience</span>
-            <span class="tech-badge">fMRI</span>
-            <span class="tech-badge">Python</span>
-          </div>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bento-card reveal" data-tilt>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        </div>
-        <div class="card-tag">Science Communication</div>
-        <h3 class="card-title">Visualizing the Invisible</h3>
-        <p class="card-desc">A public science initiative turning peer-reviewed research into accessible visual narratives — posters, reels, and interactive media.</p>
-        <div class="card-footer">
-          <div class="card-tech">
-            <span class="tech-badge">Design</span>
-            <span class="tech-badge">Education</span>
-          </div>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bento-card tall reveal" data-tilt>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
-        <div class="card-tag">Knowledge Platform</div>
-        <h3 class="card-title">The Science Shelf</h3>
-        <p class="card-desc">Curating the best in science literature, research tools, and educational resources — building a library for curious minds at every level of expertise.</p>
-        <p class="card-desc" style="margin-top:0.75rem">Monthly curations, expert recommendations, and annotated reading lists across nanoscience, materials science, and biophysics.</p>
-        <div class="card-footer">
-          <div class="card-tech">
-            <span class="tech-badge">Curation</span>
-            <span class="tech-badge">Community</span>
-          </div>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bento-card reveal" data-tilt>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <div class="card-tag">Workshop Series</div>
-        <h3 class="card-title">Science Art Bootcamp</h3>
-        <p class="card-desc">Teaching researchers how to create publication-quality visual abstracts, infographics, and science posters that actually get noticed.</p>
-        <div class="card-footer">
-          <div class="card-tech">
-            <span class="tech-badge">Education</span>
-            <span class="tech-badge">Design</span>
-          </div>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bento-card reveal" data-tilt>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div class="card-tag">Community</div>
-        <h3 class="card-title">Early Researcher Network</h3>
-        <p class="card-desc">A peer support community for students and early-career researchers navigating academia — mentorship, resources, and real talk.</p>
-        <div class="card-footer">
-          <div class="card-tech">
-            <span class="tech-badge">Mentorship</span>
-          </div>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ══ PUBLICATIONS ══════════════════════════════════════ -->
-<section id="publications">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label reveal">Research</div>
-      <h2 class="section-title reveal">Publications &amp; <em>work</em></h2>
-    </div>
-    <!-- Featured Publication -->
-    <div class="reveal" style="background:linear-gradient(135deg,rgba(212,175,55,.07) 0%,rgba(212,175,55,.02) 100%);border:1px solid rgba(212,175,55,.3);border-radius:6px;padding:2rem 2.25rem;margin-bottom:2.5rem;position:relative;overflow:hidden;">
-      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);"></div>
-      <div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem;"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Featured Publication · 2026</div>
-      <div style="font-family:var(--ff-head);font-size:1.2rem;color:var(--text);line-height:1.45;margin-bottom:.6rem;">Mechanistic insights into dinitrogen reduction to ammonia in light-controlled nanocrystal:nitrogenase complexes</div>
-      <div style="font-size:.82rem;color:var(--muted);margin-bottom:1.25rem;"><em>Accounts of Chemical Research</em> · 2026 · Sharma R. et al.</div>
-      <a href="https://doi.org/10.1021/acs.accounts.5c00763" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.5rem;" target="_blank" rel="noopener">Read Paper →</a>
-    </div>
-
-    <div class="pub-list">
-
-      <a class="pub-item reveal" href="https://doi.org/10.21769/BioProtoc.5041" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
-        <span class="pub-num">2024</span>
-        <div class="pub-body">
-          <div class="pub-title">Microscale thermophoresis (MST) as a tool to study binding interactions of oxygen-sensitive biohybrids</div>
-          <div class="pub-meta"><em>Bio-protocol</em> · 2024 · Jagilinki B. P., Willis M. A., Mus F., Sharma R. et al.</div>
-        </div>
-        <span class="pub-badge badge-journal">Protocol</span>
-      </a>
-
-      <a class="pub-item reveal" href="https://doi.org/10.1016/j.photochem.2024.115800" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
-        <span class="pub-num">2024</span>
-        <div class="pub-body">
-          <div class="pub-title">Investigating AgCl-SnO₂ nanocomposite photocatalytic degradation of azo dye, associated reaction pathways, and its antibacterial activity</div>
-          <div class="pub-meta"><em>Journal of Photochemistry and Photobiology A: Chemistry</em> · 2024 · Sharma R. et al.</div>
-        </div>
-        <span class="pub-badge badge-journal">Research</span>
-      </a>
-
-      <a class="pub-item reveal" href="https://doi.org/10.1016/j.scp.2024.101630" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
-        <span class="pub-num">2024</span>
-        <div class="pub-body">
-          <div class="pub-title">Advances in metallopolymers: synthesis strategies, catalytic insights, and environmental remediation applications</div>
-          <div class="pub-meta"><em>Sustainable Chemistry and Pharmacy</em> · 2024 · Aslam M., Rani A., Sharma R. et al.</div>
-        </div>
-        <span class="pub-badge badge-journal">Review</span>
-      </a>
-
-      <a class="pub-item reveal" href="https://doi.org/10.1021/bk-2024-1468.ch009" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
-        <span class="pub-num">2024</span>
-        <div class="pub-body">
-          <div class="pub-title">Bismuth oxyhalide photocatalysts: pioneering efficiency in hydrogen generation</div>
-          <div class="pub-meta"><em>ACS Symposium Series 1468</em> · 2024 · Bhawna, Sharma R. et al.</div>
-        </div>
-        <span class="pub-badge badge-preprint">Book Chapter</span>
-      </a>
-
-    </div>
-    <div style="margin-top:2.5rem; text-align:center;" class="reveal">
-      <a href="publications.html" class="btn-outline btn-liquid">View All Publications</a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SCI-ART & POSTERS ═════════════════════════════════ -->
-<section id="sciart">
-
-  <!-- Corridor hero -->
-  <div class="sciart-hero-wrap">
-    <div class="sciart-scene" id="sciart-scene"></div>
-    <div class="sciart-hero-text">
-      <div class="section-label">Sci-Art &amp; Posters</div>
-      <h2 class="section-title">Science as <em>art</em></h2>
-    </div>
-  </div>
-
-  <!-- Gallery -->
-  <div class="sciart-gallery-section">
-  <div class="container">
-    <div class="gallery-grid">
-
-      <div class="gallery-item wide gp-1 reveal">
-        <div class="gallery-placeholder">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <div class="gallery-overlay">
-          <div class="gallery-info">
-            <div class="gallery-item-title">Neural Constellations</div>
-            <div class="gallery-item-sub">Digital Art · 2024</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-
-      <div class="gallery-item gp-2 reveal">
-        <div class="gallery-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <div class="gallery-overlay">
-          <div class="gallery-info">
-            <div class="gallery-item-title">Synaptic Maps</div>
-            <div class="gallery-item-sub">Research Poster · 2024</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-
-      <div class="gallery-item tall gp-3 reveal">
-        <div class="gallery-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(74,158,255,0.3)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <div class="gallery-overlay">
-          <div class="gallery-info">
-            <div class="gallery-item-title">The Thinking Machine</div>
-            <div class="gallery-item-sub">Digital Illustration · 2023</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-
-      <div class="gallery-item gp-4 reveal">
-        <div class="gallery-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <div class="gallery-overlay">
-          <div class="gallery-info">
-            <div class="gallery-item-title">Cortical Waves</div>
-            <div class="gallery-item-sub">Conference Poster · 2023</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-
-      <div class="gallery-item gp-5 reveal">
-        <div class="gallery-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(74,158,255,0.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <div class="gallery-overlay">
-          <div class="gallery-info">
-            <div class="gallery-item-title">Memory Fragments</div>
-            <div class="gallery-item-sub">Science Art · 2023</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-
-      <div class="gallery-item gp-6 reveal">
-        <div class="gallery-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>
-        <div class="gallery-overlay">
-          <div class="gallery-info">
-            <div class="gallery-item-title">Limbic Landscape</div>
-            <div class="gallery-item-sub">Visual Abstract · 2022</div>
-          </div>
-        </div>
-        <div class="gallery-zoom">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-
-    </div>
-    <div style="margin-top:2.5rem; text-align:center;" class="reveal">
-      <a href="sciart.html" class="btn-outline btn-liquid">View Full Gallery</a>
-    </div>
-  </div>
-  </div><!-- /sciart-gallery-section -->
-</section>
-
-<!-- ══ SPEAKING ══════════════════════════════════════════ -->
-<section id="speaking">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label reveal">Speaking</div>
-      <h2 class="section-title reveal">On stage &amp; <em>on record</em></h2>
-    </div>
-    <div class="speaking-grid">
-
-      <div class="speaking-card reveal">
-        <div class="speaking-year">2024</div>
-        <div class="speaking-event">TED-Style Talk: Science in the Age of Distraction</div>
-        <div class="speaking-venue">BioComm Global Summit · Bangalore, India</div>
-        <span class="speaking-topic">Science Communication</span>
-      </div>
-
-      <div class="speaking-card reveal">
-        <div class="speaking-year">2024</div>
-        <div class="speaking-event">The Art of the Visual Abstract</div>
-        <div class="speaking-venue">ResearchGate Academic Conference · Online</div>
-        <span class="speaking-topic">Science Art</span>
-      </div>
-
-      <div class="speaking-card reveal">
-        <div class="speaking-year">2023</div>
-        <div class="speaking-event">Keynote: Building Science Communities Online</div>
-        <div class="speaking-venue">SciCommIndia · Mumbai</div>
-        <span class="speaking-topic">Community Building</span>
-      </div>
-
-      <div class="speaking-card reveal">
-        <div class="speaking-year">2023</div>
-        <div class="speaking-event">Panel: Women in Nanoscience Research</div>
-        <div class="speaking-venue">MRS International Conference on Nanoscience</div>
-        <span class="speaking-topic">Nanoscience</span>
-      </div>
-
-      <div class="speaking-card reveal">
-        <div class="speaking-year">2022</div>
-        <div class="speaking-event">Workshop: Storytelling for Researchers</div>
-        <div class="speaking-venue">Indian Institute of Science · Bengaluru</div>
-        <span class="speaking-topic">Research Skills</span>
-      </div>
-
-      <div class="speaking-card reveal">
-        <div class="speaking-year">2022</div>
-        <div class="speaking-event">Talk: Social Media as a Science Tool</div>
-        <div class="speaking-venue">National Science Communicators Meet</div>
-        <span class="speaking-topic">Digital Science</span>
-      </div>
-
-    </div>
-    <div style="margin-top:2.5rem; text-align:center;" class="reveal">
-      <a href="speaking.html" class="btn-primary">Book a Talk</a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ YOUTUBE ═══════════════════════════════════════════ -->
-<section id="youtube">
-  <div class="container">
-    <div class="yt-header">
+<main id="main">
+  <!-- ══ HERO ══ -->
+  <section id="top">
+    <div class="wrap hero">
       <div>
-        <div class="section-label reveal">YouTube</div>
-        <h2 class="section-title reveal" style="margin-bottom:0">Science on <em>screen</em></h2>
+        <p class="section-label">Researcher · Sci-Artist · Speaker · Creator</p>
+        <h1><span>Ritika</span> <span>Sharma</span></h1>
+        <p class="hero-tagline">Bridging <strong>science</strong> and <strong>art</strong> — turning complex ideas into visual stories, publishing research that matters, and building community at the intersection of curiosity and creativity.</p>
+        <div class="hero-ctas">
+          <a href="#publications" class="btn-primary">Explore the research</a>
+          <a href="#connect" class="btn-outline">Get in touch</a>
+        </div>
       </div>
-      <a href="https://www.youtube.com/@iritikasharma1" class="yt-channel-badge reveal" target="_blank" rel="noopener">
-        <svg class="yt-icon" viewBox="0 0 24 24" fill="#FF0000">
-          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8z"/>
-          <polygon fill="#fff" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
-        </svg>
+      <figure class="portrait">
+        <img src="assets/portrait.jpg" alt="Ritika Sharma seated in a patterned armchair" width="1100" height="1609" fetchpriority="high">
+        <figcaption>Based in India &amp; beyond</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══ NUMBERS ══ -->
+  <div class="dark">
+    <div class="wrap stats">
+      <div>
+        <div class="stat-num">27+</div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Talks Given</div>
+      </div>
+      <div>
+        <div class="stat-num">5K+</div>
+        <div class="stat-label">Community</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="band">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="section-label">About</p>
+        <h2>Where <em>science</em> meets story.</h2>
+      </div>
+      <div class="about-copy reveal">
+        <p>I'm Ritika Sharma — a researcher, science communicator, and visual artist who believes the most powerful ideas deserve the most compelling presentation.</p>
+        <p>My work spans nanoscience research, data-driven science art, academic publishing, and public education. I write, I speak, I create — always with the goal of making complex science feel human and beautiful.</p>
+        <a href="about.html" class="text-link"><span>More about me</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RESEARCH ══ -->
+  <section id="publications" class="band tint">
+    <div class="wrap">
+      <div class="head-row reveal">
         <div>
-          <div class="yt-channel-name">Ritika Sharma</div>
-          <div class="yt-subs">Subscribe for science content</div>
+          <p class="section-label">Research</p>
+          <h2>Publications &amp; <em>work</em></h2>
         </div>
-      </a>
+        <a href="publications.html" class="text-link"><span>All publications</span></a>
+      </div>
+      <article class="feature reveal">
+        <p class="section-label">Featured · Accounts of Chemical Research, 2026</p>
+        <h3>Mechanistic insights into dinitrogen reduction to ammonia in light-controlled nanocrystal:nitrogenase complexes</h3>
+        <p>Sharma R. et al.</p>
+        <a href="https://doi.org/10.1021/acs.accounts.5c00763" class="btn-primary" target="_blank" rel="noopener">Read the paper</a>
+      </article>
+      <ul class="rows reveal">
+        <li><a class="row" href="https://doi.org/10.21769/BioProtoc.5041" target="_blank" rel="noopener">
+          <span class="row-key">2024</span>
+          <span><span class="row-title">Microscale thermophoresis (MST) as a tool to study binding interactions of oxygen-sensitive biohybrids</span><span class="row-sub"><em>Bio-protocol</em> · Jagilinki B. P., Willis M. A., Mus F., Sharma R. et al.</span></span>
+          <span class="row-tag">Protocol</span>
+        </a></li>
+        <li><a class="row" href="https://doi.org/10.1016/j.jphotochem.2024.115800" target="_blank" rel="noopener">
+          <span class="row-key">2024</span>
+          <span><span class="row-title">Investigating AgCl-SnO₂ nanocomposite photocatalytic degradation of azo dye, associated reaction pathways, and its antibacterial activity</span><span class="row-sub"><em>Journal of Photochemistry and Photobiology A: Chemistry</em> · Sharma R. et al.</span></span>
+          <span class="row-tag">Research</span>
+        </a></li>
+        <li><a class="row" href="https://doi.org/10.1016/j.scp.2024.101630" target="_blank" rel="noopener">
+          <span class="row-key">2024</span>
+          <span><span class="row-title">Advances in metallopolymers: synthesis strategies, catalytic insights, and environmental remediation applications</span><span class="row-sub"><em>Sustainable Chemistry and Pharmacy</em> · Aslam M., Rani A., Sharma R. et al.</span></span>
+          <span class="row-tag">Review</span>
+        </a></li>
+        <li><a class="row" href="https://doi.org/10.1021/bk-2024-1468.ch009" target="_blank" rel="noopener">
+          <span class="row-key">2024</span>
+          <span><span class="row-title">Bismuth oxyhalide photocatalysts: pioneering efficiency in hydrogen generation</span><span class="row-sub"><em>ACS Symposium Series 1468</em> · Bhawna, Sharma R. et al.</span></span>
+          <span class="row-tag">Book chapter</span>
+        </a></li>
+      </ul>
     </div>
-    <div class="yt-grid">
+  </section>
 
-      <a href="#" class="yt-card reveal" target="_blank" rel="noopener">
-        <div class="yt-thumb t1">
-          <div class="yt-play">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-          <span class="yt-duration">12:34</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-title">How Your Brain Actually Forms Memories (The Science)</div>
-          <div class="yt-meta">48K views · 3 weeks ago</div>
-        </div>
-      </a>
-
-      <a href="#" class="yt-card reveal" target="_blank" rel="noopener">
-        <div class="yt-thumb t2">
-          <div class="yt-play">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-          <span class="yt-duration">08:17</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-title">I Made Research Posters for 30 Days — Here's What I Learned</div>
-          <div class="yt-meta">32K views · 1 month ago</div>
-        </div>
-      </a>
-
-      <a href="#" class="yt-card reveal" target="_blank" rel="noopener">
-        <div class="yt-thumb t3">
-          <div class="yt-play">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-          <span class="yt-duration">15:02</span>
-        </div>
-        <div class="yt-info">
-          <div class="yt-title">A Day in the Life: Nanoscience Researcher &amp; Science Communicator</div>
-          <div class="yt-meta">61K views · 2 months ago</div>
-        </div>
-      </a>
-
+  <!-- ══ SCI-ART ══ -->
+  <section id="sciart">
+    <div class="wrap reveal">
+      <p class="section-label">Sci-Art &amp; Posters</p>
+      <h2>Science as <em>art</em></h2>
+      <a href="sciart.html" class="text-link"><span>View the gallery</span></a>
     </div>
-  </div>
-</section>
-
-<!-- ══ BLOG / MY MIND ════════════════════════════════════ -->
-<section id="blog">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label reveal">Writing</div>
-      <h2 class="section-title reveal"><em>On My Mind</em> — essays &amp; ideas</h2>
+    <div class="corridor">
+      <div class="sciart-scene" id="sciart-scene" aria-hidden="true"></div>
     </div>
-    <div class="blog-grid">
+  </section>
 
-      <a href="#" class="blog-featured reveal" target="_blank" rel="noopener">
-        <div class="blog-featured-img"></div>
+  <!-- ══ PROJECTS ══ -->
+  <section id="projects" class="band tint">
+    <div class="wrap">
+      <div class="head-row reveal">
         <div>
-          <div class="blog-cat">Featured Essay</div>
-          <h3 class="blog-title">Why Scientists Need to Learn to Be Artists</h3>
-          <p class="blog-excerpt">The best papers in the world go unread because they're presented without beauty. Here's what happens when you treat your research like a canvas — and why it changes everything about how science spreads.</p>
-          <div class="blog-byline">
-            <span>Ritika Sharma</span>
-            <span class="blog-byline-sep"></span>
-            <span>8 min read</span>
-            <span class="blog-byline-sep"></span>
-            <span>May 2025</span>
-          </div>
+          <p class="section-label">Projects</p>
+          <h2>Research &amp; <em>initiatives</em></h2>
         </div>
-      </a>
-
-      <a href="#" class="blog-card reveal" target="_blank" rel="noopener">
-        <div class="blog-card-img bc1"></div>
-        <div class="blog-cat">Nanoscience</div>
-        <div class="blog-card-title">The Default Mode Network and the Science of Daydreaming</div>
-        <p class="blog-card-excerpt">What the brain does when you think it's doing nothing — and why that might be the most important thing it does.</p>
-        <div class="blog-card-footer">5 min read · April 2025</div>
-      </a>
-
-      <a href="#" class="blog-card reveal" target="_blank" rel="noopener">
-        <div class="blog-card-img bc2"></div>
-        <div class="blog-cat">Academia &amp; Life</div>
-        <div class="blog-card-title">On Burnout, Rest, and Returning to Research With Fresh Eyes</div>
-        <p class="blog-card-excerpt">A personal essay on stepping away, recovering, and coming back with a new relationship to the work.</p>
-        <div class="blog-card-footer">6 min read · March 2025</div>
-      </a>
-
-    </div>
-    <div style="margin-top:2.5rem; text-align:center;" class="reveal">
-      <a href="writing.html" class="btn-outline btn-liquid">Read the Blog</a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ LINKEDIN NEWSLETTERS ══════════════════════════════ -->
-<section id="newsletters">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label reveal">LinkedIn Newsletters</div>
-      <h2 class="section-title reveal">Weekly <em>dispatches</em></h2>
-      <p class="nl-intro reveal">Five newsletters. Five lenses on science, ambition, and the future. Delivered to your LinkedIn feed — pick the ones that match your obsessions.</p>
-    </div>
-    <!-- Subscriber count store: hidden spans updated by CI workflow -->
-    <div class="nl-subs-store" aria-hidden="true">
-      <span data-nl="bench-to-brain">—</span>
-      <span data-nl="atomic-ambition">—</span>
-      <span data-nl="signal-over-noise">—</span>
-      <span data-nl="science-tales">—</span>
-      <span data-nl="rendered">—</span>
-    </div>
-
-    <!-- Circular carousel (driven by JS below) -->
-    <div id="nl-carousel" class="nl-carousel reveal"
-         tabindex="0" role="region"
-         aria-label="Newsletter carousel" aria-roledescription="carousel">
-
-      <!-- Arc track — cards injected by JS -->
-      <div class="nl-carousel-track" id="nl-track"></div>
-
-      <!-- Active newsletter detail -->
-      <div class="nl-carousel-detail" id="nl-detail"></div>
-
-      <!-- Prev / dots / Next -->
-      <div class="nl-carousel-controls">
-        <button class="nl-ctrl-btn" id="nl-prev" aria-label="Previous newsletter">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="nl-dots-row" id="nl-dots" role="tablist" aria-label="Select newsletter"></div>
-        <button class="nl-ctrl-btn" id="nl-next" aria-label="Next newsletter">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
+        <a href="projects.html" class="text-link"><span>All projects</span></a>
       </div>
-
+      <ul class="rows reveal">
+        <li><a class="row" href="projects.html">
+          <span class="row-key">Flagship</span>
+          <span><span class="row-title">Neural Plasticity &amp; Cognitive Mapping</span><span class="row-sub">Investigating how the brain reorganizes spatial memory networks under stress — combining fMRI data with behavioral paradigms to reveal hidden patterns of neural adaptation.</span></span>
+          <span class="row-tag">Research</span>
+        </a></li>
+        <li><a class="row" href="projects.html">
+          <span class="row-key">Initiative</span>
+          <span><span class="row-title">Visualizing the Invisible</span><span class="row-sub">A public science initiative turning peer-reviewed research into accessible visual narratives — posters, reels, and interactive media.</span></span>
+          <span class="row-tag">Science communication</span>
+        </a></li>
+        <li><a class="row" href="projects.html">
+          <span class="row-key">Platform</span>
+          <span><span class="row-title">The Science Shelf</span><span class="row-sub">Curating science literature, research tools, and educational resources, with monthly reading lists across nanoscience, materials science, and biophysics.</span></span>
+          <span class="row-tag">Knowledge</span>
+        </a></li>
+        <li><a class="row" href="projects.html">
+          <span class="row-key">Workshop</span>
+          <span><span class="row-title">Science Art Bootcamp</span><span class="row-sub">Teaching researchers how to create publication-quality visual abstracts, infographics, and science posters that actually get noticed.</span></span>
+          <span class="row-tag">Education</span>
+        </a></li>
+        <li><a class="row" href="projects.html">
+          <span class="row-key">Network</span>
+          <span><span class="row-title">Early Researcher Network</span><span class="row-sub">A peer support community for students and early-career researchers navigating academia — mentorship, resources, and real talk.</span></span>
+          <span class="row-tag">Community</span>
+        </a></li>
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══ SHOP COMING SOON ══════════════════════════════════ -->
-<section id="shop">
-  <div class="container">
-    <div class="shop-inner">
-      <div class="shop-visual reveal">
-        <div class="shop-ring"></div>
-        <div class="shop-ring"></div>
-        <div class="shop-ring"></div>
-        <div class="shop-center-text">
-          <div class="shop-cs-label">Something is coming</div>
-          <div class="shop-cs-word">Shop<br><em>Soon</em></div>
+  <!-- ══ SHOP ══ -->
+  <section id="shop" class="band">
+    <div class="wrap journal">
+      <img class="journal-cover reveal" src="assets/journal-cover.jpg" alt="Cover of Small Promises, Steady Steps: The 75-Day Journal" width="1224" height="1584" loading="lazy">
+      <div class="reveal">
+        <p class="section-label">Journal · Coming soon</p>
+        <h2>Small Promises, <em>Steady Steps</em></h2>
+        <p class="lead">An undated 75-day journal for keeping realistic promises to yourself, without restarts or perfect streaks.</p>
+        <a class="btn-primary" href="mailto:contact@ritikasharma.com?subject=Tell%20me%20when%20the%20journal%20is%20out">Email me to hear first</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SPEAKING ══ -->
+  <section id="speaking" class="band tint">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <p class="section-label">Speaking</p>
+          <h2>On stage &amp; <em>on record</em></h2>
+        </div>
+        <a href="speaking.html" class="text-link"><span>Book a talk</span></a>
+      </div>
+      <ul class="rows reveal">
+        <li><div class="row"><span class="row-key">2024</span><span><span class="row-title">TED-Style Talk: Science in the Age of Distraction</span><span class="row-sub">BioComm Global Summit · Bangalore, India</span></span><span class="row-tag">Science communication</span></div></li>
+        <li><div class="row"><span class="row-key">2024</span><span><span class="row-title">The Art of the Visual Abstract</span><span class="row-sub">ResearchGate Academic Conference · Online</span></span><span class="row-tag">Science art</span></div></li>
+        <li><div class="row"><span class="row-key">2023</span><span><span class="row-title">Keynote: Building Science Communities Online</span><span class="row-sub">SciCommIndia · Mumbai</span></span><span class="row-tag">Community building</span></div></li>
+        <li><div class="row"><span class="row-key">2023</span><span><span class="row-title">Panel: Women in Nanoscience Research</span><span class="row-sub">MRS International Conference on Nanoscience</span></span><span class="row-tag">Nanoscience</span></div></li>
+        <li><div class="row"><span class="row-key">2022</span><span><span class="row-title">Workshop: Storytelling for Researchers</span><span class="row-sub">Indian Institute of Science · Bengaluru</span></span><span class="row-tag">Research skills</span></div></li>
+        <li><div class="row"><span class="row-key">2022</span><span><span class="row-title">Talk: Social Media as a Science Tool</span><span class="row-sub">National Science Communicators Meet</span></span><span class="row-tag">Digital science</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ WRITING ══ -->
+  <section id="newsletters" class="band">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <p class="section-label">Blog · LinkedIn newsletters</p>
+          <h2>Weekly <em>dispatches</em></h2>
+          <p class="lead nl-intro">Five newsletters. Five lenses on science, ambition, and the future. Delivered to your LinkedIn feed — pick the ones that match your obsessions.</p>
+        </div>
+        <div>
+          <a href="writing.html" class="text-link"><span>Visit the blog</span></a>
+          &nbsp;&nbsp;&nbsp;
+          <a href="https://www.youtube.com/@iritikasharma1" class="text-link" target="_blank" rel="noopener"><span>YouTube channel</span></a>
         </div>
       </div>
-      <div class="shop-text">
-        <div class="section-label reveal">Shop</div>
-        <h2 class="section-title reveal">Science art,<br><em>for your walls.</em></h2>
-        <p class="shop-desc reveal">
-          Prints, posters, and visual abstracts — science made beautiful enough to hang.
-          Curated digital downloads and limited-edition physical prints coming soon.
-        </p>
-        <div class="shop-categories reveal">
-          <span class="shop-cat">Art Prints</span>
-          <span class="shop-cat">Research Posters</span>
-          <span class="shop-cat">Digital Downloads</span>
-          <span class="shop-cat">Workshops</span>
-          <span class="shop-cat">Templates</span>
-        </div>
-        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;" class="reveal">Get early access &amp; launch discount:</p>
-        <div class="shop-email-form reveal">
-          <input type="email" class="shop-email-input" placeholder="your@email.com" aria-label="Email for shop notifications">
-          <button class="shop-email-btn">Notify Me</button>
+      <!-- Subscriber count store: hidden spans updated by CI workflow -->
+      <div class="nl-subs-store" aria-hidden="true">
+        <span data-nl="bench-to-brain">—</span>
+        <span data-nl="atomic-ambition">—</span>
+        <span data-nl="signal-over-noise">—</span>
+        <span data-nl="science-tales">—</span>
+        <span data-nl="rendered">—</span>
+      </div>
+      <div id="nl-carousel" class="nl-carousel" tabindex="0" role="region" aria-label="Newsletters" aria-roledescription="carousel">
+        <div class="nl-carousel-track" id="nl-track"></div>
+        <div class="nl-carousel-detail" id="nl-detail"></div>
+        <div class="nl-carousel-controls">
+          <button class="nl-ctrl-btn" type="button" id="nl-prev" aria-label="Previous newsletter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="nl-dots-row" id="nl-dots" role="group" aria-label="Choose newsletter"></div>
+          <button class="nl-ctrl-btn" type="button" id="nl-next" aria-label="Next newsletter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ══ SUBSCRIBE ═════════════════════════════════════════ -->
-<section id="subscribe">
-  <div class="container">
-    <div class="subscribe-inner">
-      <div class="section-label reveal">Newsletter</div>
-      <h2 class="subscribe-title reveal">Stay in the <em>loop</em></h2>
-      <p class="subscribe-desc reveal">
-        Science, art, research, and honest reflections — delivered to your inbox.
-        No noise, no spam. Just the good stuff, when it's ready.
-      </p>
-      <div class="subscribe-form reveal">
-        <input type="email" class="subscribe-input" placeholder="your@email.com" aria-label="Subscribe to newsletter">
-        <button class="subscribe-btn">Subscribe</button>
+  <!-- ══ CONTACT ══ -->
+  <section id="connect" class="band dark">
+    <div class="wrap contact">
+      <div class="reveal">
+        <p class="section-label">Contact</p>
+        <h2>Let's <em>connect.</em></h2>
+        <p class="lead">Whether you're looking for a speaker, a collaborator, a workshop facilitator, or just want to talk science and art — my inbox is open.</p>
+        <a href="mailto:contact@ritikasharma.com" class="email">contact@ritikasharma.com</a>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/iritikasharma1/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://www.youtube.com/@iritikasharma1" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.instagram.com/iritikasharma1/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=4iq6z48AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+        </div>
       </div>
-      <p class="subscribe-note reveal">Join 8,000+ curious minds. Unsubscribe anytime.</p>
+      <form class="contact-form reveal" data-mailto data-subject="Website enquiry">
+        <div class="field"><label for="c-name">Name</label><input id="c-name" type="text" aria-label="Name" autocomplete="name" required></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" aria-label="Email" autocomplete="email" required></div>
+        <div class="field full"><label for="c-subject">Subject</label><input id="c-subject" type="text" aria-label="Subject"></div>
+        <div class="field full"><label for="c-message">Message</label><textarea id="c-message" aria-label="Message" required></textarea></div>
+        <button type="submit" class="btn-primary">Send by email</button>
+        <p class="form-note" role="status"></p>
+      </form>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- ══ LET'S CONNECT ═════════════════════════════════════ -->
-<section id="connect">
-  <div class="container">
-    <div class="connect-grid">
-      <div class="connect-intro">
-        <div class="section-label reveal">Contact</div>
-        <h2 class="section-title reveal">Let's <em>connect.</em></h2>
-        <p class="connect-desc reveal">
-          Whether you're looking for a speaker, a collaborator, a workshop facilitator,
-          or just want to talk science and art — my inbox is open.
-        </p>
-        <a href="mailto:contact@ritikasharma.com" class="connect-email reveal">contact@ritikasharma.com</a>
-        <div class="social-links reveal">
-          <a href="https://www.linkedin.com/in/iritikasharma1/" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://twitter.com" class="social-link" target="_blank" rel="noopener" aria-label="X / Twitter">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            Twitter / X
-          </a>
-          <a href="https://www.youtube.com/@iritikasharma1" class="social-link" target="_blank" rel="noopener" aria-label="YouTube">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8z"/><polygon fill="#0a0a0a" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
-            YouTube
-          </a>
-          <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            Instagram
-          </a>
-        </div>
-      </div>
-      <div class="connect-form reveal">
-        <div class="form-row">
-          <div class="form-field">
-            <label for="contact-name" class="form-label">Name</label>
-            <input id="contact-name" type="text" placeholder="Your Name" aria-label="Name">
-          </div>
-          <div class="form-field">
-            <label for="contact-email" class="form-label">Email</label>
-            <input id="contact-email" type="email" placeholder="Your Email" aria-label="Email">
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="contact-subject" class="form-label">Subject</label>
-          <input id="contact-subject" type="text" placeholder="Subject" aria-label="Subject">
-        </div>
-        <div class="form-field">
-          <label for="contact-message" class="form-label">Message</label>
-          <textarea id="contact-message" placeholder="Your message…" aria-label="Message"></textarea>
-        </div>
-        <button class="form-submit">Send Message</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FOOTER ════════════════════════════════════════════ -->
 <footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-logo">
-        <img src="rs-logo.png" alt="Ritika Sharma">
-      </div>
-      <p class="footer-copy">© 2026 Ritika Sharma. All rights reserved.</p>
-      <nav class="footer-nav">
-        <a href="projects.html">Work</a>
-        <a href="publications.html">Research</a>
-        <a href="writing.html">Writing</a>
-        <a href="#connect">Contact</a>
-      </nav>
-    </div>
+  <div class="footer-inner">
+    <a href="#top" class="footer-logo"><img src="rs-logo.png" alt="Ritika Sharma, home"></a>
+    <p class="footer-copy">© 2026 Ritika Sharma. All rights reserved.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="projects.html">Work</a>
+      <a href="publications.html">Research</a>
+      <a href="writing.html">Blog</a>
+      <a href="#connect">Contact</a>
+    </nav>
   </div>
 </footer>
 
-<!-- Scripts -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
 <script>
-// ── Custom Cursor ────────────────────────────────────────
-const dot  = document.getElementById('cursor-dot');
-const ring = document.getElementById('cursor-ring');
-let mx = 0, my = 0, rx = 0, ry = 0;
-
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  dot.style.left = mx + 'px';
-  dot.style.top  = my + 'px';
-});
-
-function animRing() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  ring.style.left = rx + 'px';
-  ring.style.top  = ry + 'px';
-  requestAnimationFrame(animRing);
-}
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { animRing(); }
-
-document.querySelectorAll('a, button, [data-tilt], .bento-card, .gallery-item, .speaking-card, .yt-card, .blog-card, .blog-featured, .nl-card, .pub-item').forEach(el => {
-  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-});
-
-// ── Navbar scroll ────────────────────────────────────────
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// ── Mobile nav toggle ─────────────────────────────────────
-const hamburger = document.getElementById('hamburger');
-function toggleNav(force) {
-  const isOpen = force !== undefined ? force : !navbar.classList.contains('nav-open');
-  navbar.classList.toggle('nav-open', isOpen);
-  hamburger.classList.toggle('open', isOpen);
-  hamburger.setAttribute('aria-expanded', isOpen);
-  hamburger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-  document.body.style.overflow = isOpen ? 'hidden' : '';
-}
-hamburger.addEventListener('click', () => toggleNav());
-document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleNav(false); });
-navbar.querySelectorAll('.nav-links a').forEach(a => {
-  a.addEventListener('click', () => toggleNav(false));
-});
-
-// ── Three.js Hero ────────────────────────────────────────
-(function initHero() {
-  const canvas = document.getElementById('hero-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 300;
-
-  // Particles
-  const N = 120;
-  const positions = new Float32Array(N * 3);
-  const velocities = [];
-  const points = [];
-
-  for (let i = 0; i < N; i++) {
-    const x = (Math.random() - 0.5) * 600;
-    const y = (Math.random() - 0.5) * 400;
-    const z = (Math.random() - 0.5) * 200;
-    positions[i*3]   = x;
-    positions[i*3+1] = y;
-    positions[i*3+2] = z;
-    velocities.push({
-      x: (Math.random() - 0.5) * 0.18,
-      y: (Math.random() - 0.5) * 0.18,
-      z: (Math.random() - 0.5) * 0.06
-    });
-    points.push({ x, y, z });
-  }
-
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  const mat = new THREE.PointsMaterial({ color: 0xd4af37, size: 2.2, transparent: true, opacity: 0.7 });
-  const particleMesh = new THREE.Points(geo, mat);
-  scene.add(particleMesh);
-
-  // Connection lines
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x4a9eff, transparent: true, opacity: 0.12 });
-  const lineGroup = new THREE.Group();
-  scene.add(lineGroup);
-
-  const CONN_DIST = 90;
-
-  function updateLines() {
-    while (lineGroup.children.length) lineGroup.remove(lineGroup.children[0]);
-    for (let i = 0; i < N; i++) {
-      for (let j = i + 1; j < N; j++) {
-        const dx = points[i].x - points[j].x;
-        const dy = points[i].y - points[j].y;
-        const dz = points[i].z - points[j].z;
-        const d = Math.sqrt(dx*dx + dy*dy + dz*dz);
-        if (d < CONN_DIST) {
-          const lg = new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(points[i].x, points[i].y, points[i].z),
-            new THREE.Vector3(points[j].x, points[j].y, points[j].z)
-          ]);
-          const opacity = (1 - d / CONN_DIST) * 0.2;
-          const lm = new THREE.LineBasicMaterial({ color: 0x4a9eff, transparent: true, opacity });
-          lineGroup.add(new THREE.Line(lg, lm));
-        }
-      }
-    }
-  }
-
-  // Mouse parallax
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', e => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 40;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 30;
-  });
-
-  let frameCount = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    frameCount++;
-
-    const pos = geo.attributes.position.array;
-    for (let i = 0; i < N; i++) {
-      points[i].x += velocities[i].x;
-      points[i].y += velocities[i].y;
-      points[i].z += velocities[i].z;
-      if (Math.abs(points[i].x) > 320) velocities[i].x *= -1;
-      if (Math.abs(points[i].y) > 220) velocities[i].y *= -1;
-      if (Math.abs(points[i].z) > 120) velocities[i].z *= -1;
-      pos[i*3]   = points[i].x;
-      pos[i*3+1] = points[i].y;
-      pos[i*3+2] = points[i].z;
-    }
-    geo.attributes.position.needsUpdate = true;
-
-    if (frameCount % 3 === 0) updateLines();
-
-    camera.position.x += (mouseX - camera.position.x) * 0.04;
-    camera.position.y += (-mouseY - camera.position.y) * 0.04;
-    camera.lookAt(scene.position);
-
-    renderer.render(scene, camera);
-  }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    updateLines();
-    renderer.render(scene, camera);
-  } else {
-    animate();
-  }
-
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach(function (el) { io.observe(el); });
 })();
 
-// ── GSAP Animations ──────────────────────────────────────
-gsap.registerPlugin(ScrollTrigger);
-
-// Hero entrance
-const tl = gsap.timeline({ delay: 0.3 });
-tl.to('#hero-eyebrow', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
-  .to('#hero-name', { opacity: 1, duration: 0 }, '-=0.4')
-  .from('#hero-name .line span', {
-    y: '110%', duration: 1, stagger: 0.12, ease: 'power4.out'
-  }, '-=0.2')
-  .to('#hero-tagline', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
-  .to('#hero-ctas', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
-  .to('#scroll-indicator', { opacity: 1, duration: 0.6 }, '-=0.2');
-
-// Scroll reveals
-gsap.utils.toArray('.reveal').forEach(el => {
-  gsap.to(el, {
-    opacity: 1,
-    y: 0,
-    duration: 0.7,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: el,
-      start: 'top 88%',
-      toggleActions: 'play none none none'
-    }
-  });
-});
-
-// ── 3D Card Tilt ─────────────────────────────────────────
-document.querySelectorAll('[data-tilt]').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
-    const rx2 = (e.clientY - cy) / (r.height / 2) * -6;
-    const ry2 = (e.clientX - cx) / (r.width / 2) * 6;
-    card.style.transform = `perspective(800px) rotateX(${rx2}deg) rotateY(${ry2}deg) translateZ(6px)`;
-    // Gradient follow
-    const px = ((e.clientX - r.left) / r.width) * 100;
-    const py = ((e.clientY - r.top) / r.height) * 100;
-    card.style.setProperty('--mx', px + '%');
-    card.style.setProperty('--my', py + '%');
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
-
-// ── Bento card gradient follow ────────────────────────────
-document.querySelectorAll('.bento-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const px = ((e.clientX - r.left) / r.width) * 100;
-    const py = ((e.clientY - r.top) / r.height) * 100;
-    card.style.setProperty('--mx', px + '%');
-    card.style.setProperty('--my', py + '%');
-  });
-});
-
-// ── Section parallax ─────────────────────────────────────
-gsap.utils.toArray('section').forEach(section => {
-  const overlay = section.querySelector('.gallery-placeholder');
-  if (!overlay) return;
-  gsap.to(overlay, {
-    yPercent: -15,
-    ease: 'none',
-    scrollTrigger: { trigger: section, scrub: true }
-  });
-});
-
-// ── Pub item hover ───────────────────────────────────────
-document.querySelectorAll('.pub-item').forEach(item => {
-  item.addEventListener('mouseenter', () => {
-    gsap.to(item, { x: 8, duration: 0.2, ease: 'power2.out' });
-  });
-  item.addEventListener('mouseleave', () => {
-    gsap.to(item, { x: 0, duration: 0.3, ease: 'power2.out' });
-  });
-});
-
-// ── Form feedback ────────────────────────────────────────
-document.querySelectorAll('.shop-email-btn, .subscribe-btn, .form-submit').forEach(btn => {
-  btn.addEventListener('click', function() {
-    const input = this.closest('form, div')?.querySelector('input[type="email"], input, textarea');
-    const orig = this.textContent;
-    this.textContent = 'Sent!';
-    this.style.background = '#2a9d5c';
-    setTimeout(() => {
-      this.textContent = orig;
-      this.style.background = '';
-    }, 2500);
-  });
-});
-
-// ── Stat counter animation ────────────────────────────────
-const statNums = document.querySelectorAll('.stat-num');
-const statObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const el = entry.target;
-      const text = el.textContent;
-      const num = parseInt(text);
-      const suffix = text.replace(/[0-9]/g,'');
-      let current = 0;
-      const step = num / 40;
-      const timer = setInterval(() => {
-        current = Math.min(current + step, num);
-        el.textContent = Math.floor(current) + suffix;
-        if (current >= num) clearInterval(timer);
-      }, 30);
-      statObserver.unobserve(el);
-    }
-  });
-}, { threshold: 0.5 });
-statNums.forEach(n => statObserver.observe(n));
   // ── Newsletter Circular Carousel ─────────────────────────
   (function initNLCarousel() {
-    const LI_ICON = '<svg class="nl-cc-li" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
+    const LI_ICON = '<svg class="nl-cc-li" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
 
     const NL = [
-      { key:'bench-to-brain',   name:'Bench to Brain',   day:'Mon · 8:30 AM CT',
+      { key:'bench-to-brain',   name:'Bench to Brain',   day:'Mon',
         desc:'Real science, no jargon. One breakthrough from the frontier of research — what it means, why it matters, and what the abstract didn\'t tell you.',
         topics:['New Papers','Lab Life','Science Explainers'],
         url:'https://www.linkedin.com/newsletters/bench-to-brain-7414488376021774338/' },
-      { key:'atomic-ambition',  name:'Atomic Ambition',  day:'Tue · 8:30 AM CT',
+      { key:'atomic-ambition',  name:'Atomic Ambition',  day:'Tue',
         desc:'How to position yourself at the intersection of AI, biotech, and ambition — and build work the algorithms can\'t replace.',
         topics:['AI & Industry','Career Strategy','Biotech Trends'],
         url:'https://www.linkedin.com/newsletters/atomic-ambition-7456739889594683392/' },
-      { key:'signal-over-noise',name:'Signal Over Noise', day:'Wed · 8:00 AM CT',
+      { key:'signal-over-noise',name:'Signal Over Noise', day:'Wed',
         desc:'The frameworks, systems, and ideas that cut through the flood — so you can think better and move faster.',
         topics:['Focus Systems','Mental Models','Productivity'],
         url:'https://www.linkedin.com/newsletters/signal-over-noise-7421784782902153216/' },
-      { key:'science-tales',    name:'Science Tales',    day:'Fri · 9:00 AM CT',
+      { key:'science-tales',    name:'Science Tales',    day:'Fri',
         desc:'A story from the lab — the accidents, the arguments, the 3 AM moments when everything clicked.',
         topics:['Discovery Stories','Lab Culture','Science History'],
         url:'https://www.linkedin.com/newsletters/science-tales-7427433291634540546/' },
-      { key:'rendered',         name:'Rendered',         day:'Sat · 10:30 AM CT',
+      { key:'rendered',         name:'Rendered',         day:'Sat',
         desc:'One lesson in the craft of science communication — how to make research visible in ways that actually stop people scrolling.',
         topics:['Visual Design','Science Illustration','Figures & Posters'],
         url:'https://www.linkedin.com/newsletters/rendered-7434333824727060480/' }
@@ -2191,7 +512,7 @@ statNums.forEach(n => statObserver.observe(n));
     const prevBtn  = document.getElementById('nl-prev');
     const nextBtn  = document.getElementById('nl-next');
     const rootEl   = document.getElementById('nl-carousel');
-    if (!trackEl) return;
+    if (!trackEl || !window.gsap) return;
 
     function radii() {
       return window.innerWidth < 700
@@ -2213,7 +534,7 @@ statNums.forEach(n => statObserver.observe(n));
         x:       Math.sin(angle) * rx,
         y:      -Math.cos(angle) * ry,
         scale:   Math.max(0.62, 1 - (dist / max) * 0.34),
-        opacity: Math.max(0.22, 1 - (dist / max) * 0.76),
+        opacity: 1,
         zIndex:  VISIBLE - dist
       };
     }
@@ -2222,9 +543,9 @@ statNums.forEach(n => statObserver.observe(n));
     const cards = NL.map((item, i) => {
       const el = document.createElement('button');
       el.className = 'nl-cc-card';
-      el.setAttribute('role', 'option');
+      el.type = 'button';
       el.setAttribute('aria-label', item.name);
-      el.setAttribute('aria-selected', 'false');
+      el.setAttribute('aria-pressed', 'false');
       el.innerHTML = `
         <span class="nl-cc-day">${item.day}</span>
         <div>
@@ -2242,7 +563,7 @@ statNums.forEach(n => statObserver.observe(n));
     const dots = NL.map((item, i) => {
       const el = document.createElement('button');
       el.className = 'nl-dot';
-      el.setAttribute('role', 'tab');
+      el.type = 'button';
       el.setAttribute('aria-label', item.name);
       el.addEventListener('click', () => goTo(i));
       dotsEl.appendChild(el);
@@ -2261,7 +582,7 @@ statNums.forEach(n => statObserver.observe(n));
             ${item.topics.map(t => `<span class="nl-topic">${t}</span>`).join('')}
           </div>
           <div class="nl-detail-footer">
-            <span class="nl-subs"><strong>${subs}</strong> subscribers</span>
+            ${/\d/.test(subs) ? `<span class="nl-subs"><strong>${subs}</strong> subscribers</span>` : ""}
             <a href="${item.url}" class="nl-sub-btn" target="_blank" rel="noopener">Subscribe →</a>
           </div>
         </div>`;
@@ -2272,7 +593,7 @@ statNums.forEach(n => statObserver.observe(n));
         const pos    = getPos(i);
         const isAct  = i === active;
         card.classList.toggle('is-active', isAct);
-        card.setAttribute('aria-selected', isAct);
+        card.setAttribute('aria-pressed', isAct);
         if (pos) {
           gsap.to(card, {
             x: pos.x, y: pos.y, scale: pos.scale,
@@ -2286,7 +607,7 @@ statNums.forEach(n => statObserver.observe(n));
       });
       dots.forEach((dot, i) => {
         dot.classList.toggle('is-active', i === active);
-        dot.setAttribute('aria-selected', i === active);
+        dot.setAttribute('aria-current', i === active);
       });
       renderDetail();
     }
@@ -2310,7 +631,7 @@ statNums.forEach(n => statObserver.observe(n));
       if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
     });
 
-    timer = setInterval(() => { if (!paused) next(); }, 4200);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!paused) next(); }, 4200);
     window.addEventListener('resize', render);
 
     render();
@@ -2318,11 +639,8 @@ statNums.forEach(n => statObserver.observe(n));
 
   // ── Sci-Art Corridor ───────────────────────────────────────
   (function initSciArtCorridor() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var scene = document.getElementById('sciart-scene');
-    if (!scene) return;
-    var CARDS = 9, SPEED = 24;
-    // Science-art themed Unsplash images (space, cells, chemistry, light phenomena)
+    // PICTURES: replace these with your own artwork, e.g. 'assets/sciart/neurons.jpg'.
+    // Portrait shape (3:4) looks best. They are stock photos for now.
     var images = [
       'https://images.unsplash.com/photo-1446776899648-aa78eefe8ed0?w=320&h=420&fit=crop&q=80',
       'https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=320&h=420&fit=crop&q=80',
@@ -2332,8 +650,11 @@ statNums.forEach(n => statObserver.observe(n));
       'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=320&h=420&fit=crop&q=80',
       'https://images.unsplash.com/photo-1464802686167-b939a6910659?w=320&h=420&fit=crop&q=80',
       'https://images.unsplash.com/photo-1628863353691-0071c8c1874c?w=320&h=420&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=320&h=420&fit=crop&q=80',
     ];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var scene = document.getElementById('sciart-scene');
+    if (!scene) return;
+    var CARDS = 8, SPEED = 24;
     function makeCard(anim, delay, src) {
       var card = document.createElement('div');
       card.className = 'sciart-card';
@@ -2353,17 +674,6 @@ statNums.forEach(n => statObserver.observe(n));
       var lDelay = (-((i + 0.5) / CARDS) * SPEED).toFixed(2);
       scene.appendChild(makeCard('sciart-fly-l', lDelay, images[(i + 4) % images.length]));
     }
-  })();
-
-  // ── Theme switcher ─────────────────────────────────────────
-  (function(){
-    function applyTheme(t){
-      document.documentElement.setAttribute('data-theme',t);
-      localStorage.setItem('rs-theme',t);
-      document.querySelectorAll('.theme-btn').forEach(function(b){ b.classList.toggle('active',b.dataset.theme===t); });
-    }
-    applyTheme(localStorage.getItem('rs-theme')||'dark');
-    document.querySelectorAll('.theme-btn').forEach(function(b){ b.addEventListener('click',function(){ applyTheme(this.dataset.theme); }); });
   })();
 </script>
 </body>
